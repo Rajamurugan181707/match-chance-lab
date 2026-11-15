@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Match Chance Lab</title>
+<meta name="description" content="Learn probability with 150 years of real international football results. Pick two teams, see the chances, play the forecaster game. No betting, no money.">
+<meta name="theme-color" content="#0A0E13">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0E13'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23fff'/%3E%3Cpath d='M32 20l8 6-3 9h-10l-3-9z' fill='%230A0E13'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0A0E13; --bg2:#0F151C; --panel:#141C25; --panel2:#1A242F; --raise:#1F2C39;
+  --line:#25323F; --line2:#35485E;
+  --a:#3FA7FF; --b:#FF9F35; --draw:#8A99AB; --gold:#F5D33B; --cyan:#26D7C8;
+  --disp:"Avenir Next Condensed","HelveticaNeue-CondensedBold","Arial Narrow",system-ui,sans-serif;
+  --body:Charter,"Bitstream Charter","Iowan Old Style",Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body,body *{color:#FFFFFF}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;background:var(--gold);padding:6px 10px;z-index:9;color:#06121C!important}
+h1,h2,h3{font-family:var(--disp);font-weight:800;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,7vw,64px);line-height:.98;font-style:italic;text-transform:uppercase}
+h2{font-size:clamp(26px,4vw,34px);margin-bottom:8px}
+h3{font-size:19px;margin-bottom:6px}
+p{max-width:68ch;margin:0 0 14px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 8px}
+header.top{background:radial-gradient(1200px 400px at 80% -10%,#1B3A5C55,transparent),var(--bg2);border-bottom:1px solid var(--line)}
+header.top .wrap{padding-top:46px;padding-bottom:30px}
+.lede{font-size:19px;margin-top:14px}
+.pledge{display:inline-flex;gap:10px;flex-wrap:wrap;margin:6px 0 0;padding:0;list-style:none;font-family:var(--mono);font-size:13px}
+.pledge li{border:1px solid var(--line2);border-radius:999px;padding:4px 12px;background:var(--raise)}
+nav.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+nav.jump a{font-family:var(--mono);font-size:13px;text-decoration:none;border:1px solid var(--line2);padding:6px 11px;border-radius:6px;background:var(--panel)}
+nav.jump a:hover{border-color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:24px}
+.stat{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:12px 14px}
+.stat .k{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.stat .v{font-family:var(--disp);font-size:30px;font-weight:800;line-height:1.15;margin-top:2px}
+.stat .u{font-family:var(--mono);font-size:12px}
+section{padding-top:56px}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:16px 0;overflow:hidden}
+.card>.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--panel2);border-bottom:1px solid var(--line);padding:10px 16px}
+.card>.hd .t{font-family:var(--disp);font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:15px}
+.card>.hd .hint{font-family:var(--mono);font-size:12px}
+.card>.bd{padding:18px 16px}
+.card>.note{border-top:1px solid var(--line);padding:10px 16px;font-size:15px;background:#ffffff05}
+label.f{display:grid;gap:4px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+select,input[type=search],input[type=number]{font-family:var(--mono);font-size:15px;background:var(--bg2);border:1px solid var(--line2);border-radius:7px;padding:9px 10px;min-width:0}
+.pick{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:end}
+.pick .vs{font-family:var(--disp);font-weight:800;font-size:22px;padding-bottom:8px;font-style:italic}
+@media (max-width:640px){.pick{grid-template-columns:1fr}.pick .vs{padding:0}}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.btn{font-family:var(--disp);font-weight:700;font-size:16px;padding:9px 16px;border-radius:8px;border:2px solid var(--line2);background:var(--raise);cursor:pointer}
+.btn:hover{border-color:var(--gold)}
+.btn[aria-pressed="true"],.btn.primary{background:var(--gold);border-color:var(--gold);color:#06121C!important}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bars{display:grid;gap:10px;margin-top:18px}
+.bar{display:grid;grid-template-columns:minmax(110px,26%) 1fr 74px;gap:10px;align-items:center}
+.bar .name{font-family:var(--disp);font-weight:700;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .track{height:26px;background:var(--bg2);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.bar .fill{height:100%;transition:width .5s ease}
+.bar .pct{font-family:var(--mono);font-weight:700;font-size:18px;text-align:right;font-variant-numeric:tabular-nums}
+.fill.a{background:var(--a)} .fill.b{background:var(--b)}
+.fill.d{background:repeating-linear-gradient(45deg,var(--draw) 0 6px,#6A7888 6px 12px)}
+.say{font-size:18px;margin-top:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-family:var(--mono);font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{background:var(--panel2);font-weight:700}
+.scroll{overflow-x:auto}
+.heat td{text-align:center;border:1px solid var(--bg);min-width:42px;padding:6px 4px;font-weight:700}
+.heat th{text-align:center}
+.sim{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.sim div{border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg2);text-align:center}
+.sim b{display:block;font-family:var(--disp);font-size:28px}
+.sim span{font-family:var(--mono);font-size:12px}
+.dots{display:flex;flex-wrap:wrap;gap:2px;margin-top:12px;min-height:20px}
+.dots i{width:7px;height:7px;border-radius:2px;display:block}
+.dots i.a{background:var(--a)}.dots i.b{background:var(--b)}.dots i.d{background:var(--draw);border-radius:50%}
+.game-match{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center;margin:8px 0 6px}
+.game-match .tm{font-family:var(--disp);font-weight:800;font-size:clamp(22px,4vw,32px);line-height:1.1}
+.game-match .tm small{display:block;font-family:var(--mono);font-size:12px;font-weight:400;margin-top:4px}
+.game-match .vs{font-family:var(--disp);font-size:22px;font-style:italic}
+.meta{font-family:var(--mono);font-size:13px;text-align:center}
+.sliders{display:grid;gap:12px;margin-top:16px}
+.sl{display:grid;grid-template-columns:minmax(100px,24%) 1fr 64px;gap:10px;align-items:center}
+.sl .name{font-family:var(--disp);font-weight:700;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--gold);height:28px}
+.sl output{font-family:var(--mono);font-weight:700;font-size:17px;text-align:right}
+.reveal{border:2px solid var(--gold);border-radius:10px;padding:14px;margin-top:16px;background:var(--bg2)}
+.reveal .score{font-family:var(--disp);font-size:34px;font-weight:800;text-align:center}
+.score-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.score-row div{border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center}
+.score-row b{display:block;font-family:var(--disp);font-size:24px}
+.score-row span{font-family:var(--mono);font-size:12px}
+.chart{width:100%;height:auto;display:block}
+.chart text{fill:#FFFFFF;font-family:var(--mono)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;margin-top:8px}
+.sw{display:inline-block;width:20px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+tr.click{cursor:pointer} tr.click:hover td{background:var(--raise)}
+tr.sel td{background:#3FA7FF22;font-weight:700}
+.learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.learn article{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--panel)}
+.learn article p{font-size:16px;margin:0}
+.honest{border:1px solid var(--gold);border-radius:10px;padding:12px 16px;background:#F5D33B0d;margin-top:16px}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:22px 0 40px;font-family:var(--mono);font-size:12.5px}
+footer p{max-width:none}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <p class="eyebrow">Probability · data science · real football history</p>
+  <h1>Match Chance Lab</h1>
+  <p class="lede">How likely is a win, really? Pick any two national teams and see the chances, worked out from
+  <span id="nMatches">all the</span> real international matches since 1872. Then test your own judgement against the model in the forecaster game.</p>
+  <ul class="pledge" aria-label="What this site is">
+    <li>No betting</li><li>No money</li><li>No ads or tracking</li><li>Free for everyone</li>
+  </ul>
+  <div class="stats" id="stats"></div>
+  <nav class="jump" aria-label="Sections">
+    <a href="#predict">Match chances</a><a href="#game">Forecaster game</a><a href="#rank">Team ratings</a><a href="#learn">Learn</a><a href="#how">How it works</a>
+  </nav>
+</div></header>
+
+<main id="main" class="wrap">
+
+<section id="predict" aria-labelledby="predictH">
+  <h2 id="predictH">Match chances</h2>
+  <p>Choose two teams and where they play. The chances come from each team's rating and a goal model tested on thousands of matches it had never seen.</p>
+  <div class="card">
+    <div class="hd"><span class="t">Pick a match</span><span class="hint" id="ratingsDate"></span></div>
+    <div class="bd">
+      <div class="pick">
+        <label class="f">Team A (blue)<select id="ta"></select></label>
+        <span class="vs" aria-hidden="true">vs</span>
+        <label class="f">Team B (orange)<select id="tb"></select></label>
+      </div>
+      <div class="seg" role="group" aria-label="Venue">
+        <button class="btn" data-venue="n" aria-pressed="true">Neutral ground</button>
+        <button class="btn" data-venue="a" aria-pressed="false" id="vA">Team A at home</button>
+        <button class="btn" data-venue="b" aria-pressed="false" id="vB">Team B at home</button>
+        <button class="btn" id="swap" type="button">Swap teams</button>
+      </div>
+      <div class="bars" id="bars" aria-live="polite"></div>
+      <p class="say" id="say"></p>
+    </div>
+    <div class="note" id="xg"></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="hd"><span class="t">Most likely scores</span><span class="hint">chance of each final score</span></div>
+      <div class="bd scroll"><table class="heat" id="heat"></table></div>
+      <div class="note">Rows are Team A's goals, columns are Team B's. Brighter cells are more likely. Even the single most likely score usually happens less than 1 time in 5.</div>
+    </div>
+    <div class="card">
+      <div class="hd"><span class="t">Play it 1,000 times</span><span class="hint">random draws from the model</span></div>
+      <div class="bd">
+        <p style="font-size:16px">One match is one roll of the dice. Play the same match many times and the results settle near the chances above. This is the law of large numbers.</p>
+        <div class="seg" style="margin-top:0"><button class="btn primary" id="simBtn">Play 1,000 matches</button><button class="btn" id="sim1">Play 1 match</button></div>
+        <div class="sim" id="sim" aria-live="polite"></div>
+        <div class="dots" id="dots" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="game" aria-labelledby="gameH">
+  <h2 id="gameH">Forecaster game</h2>
+  <p>A real match from 2018 to 2026 appears, with both teams' ratings before kick-off. Set your chances, lock them in, and see what happened.
+  You score with the <b>Brier score</b>, the same measure weather forecasters use. Lower is better, and it rewards being honest about uncertainty, not lucky guesses.</p>
+  <div class="card">
+    <div class="hd"><span class="t" id="roundTag">Round 1 of 10</span><span class="hint" id="gameTotals"></span></div>
+    <div class="bd">
+      <div class="meta" id="gMeta"></div>
+      <div class="game-match"><div class="tm" id="gA"></div><div class="vs">vs</div><div class="tm" id="gB"></div></div>
+      <div class="sliders" id="sliders"></div>
+      <div class="seg"><button class="btn primary" id="lock">Lock in my forecast</button><button class="btn" id="even" type="button">Reset to even</button></div>
+      <div class="reveal" id="reveal" hidden aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="rank" aria-labelledby="rankH">
+  <h2 id="rankH">Team ratings</h2>
+  <p>Every team starts at 1,500 points. A win takes points from the loser, more for a surprise win, a big margin or an important match. Click a team to see its history.</p>
+  <div class="grid2">
+    <div class="card">
+      <div class="hd"><span class="t">Ratings</span><label class="f" style="text-transform:none;letter-spacing:0"><span class="sr" style="position:absolute;left:-999px">Search teams</span><input type="search" id="q" placeholder="Search a team" aria-label="Search teams"></label></div>
+      <div class="bd scroll" style="max-height:520px;overflow:auto;padding-top:0"><table id="rankTable"></table></div>
+    </div>
+    <div class="card">
+      <div class="hd"><span class="t" id="teamTitle">Team</span><span class="hint" id="teamSub"></span></div>
+      <div class="bd">
+        <svg class="chart" id="histChart" viewBox="0 0 520 240" role="img" aria-label="Rating history chart"></svg>
+        <h3 style="margin-top:14px">Last 10 matches</h3>
+        <div class="scroll"><table id="formTable"></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="learn" aria-labelledby="learnH">
+  <h2 id="learnH">Learn: what the numbers mean</h2>
+  <div class="learn" id="learnCards"></div>
+  <div class="card">
+    <div class="hd"><span class="t">Does "70%" really mean 70%?</span><span class="hint">calibration on matches the model never saw</span></div>
+    <div class="bd"><svg class="chart" id="calChart" viewBox="0 0 640 320" role="img" aria-label="Calibration chart: predicted chance against how often it happened"></svg>
+      <div class="legend"><span><i class="sw" style="border-color:#fff;border-top-style:dashed"></i>Perfect forecaster</span><span><i class="sw" style="border-color:var(--a)"></i>This model</span></div></div>
+    <div class="note" id="calNote"></div>
+  </div>
+</section>
+
+<section id="how" aria-labelledby="howH">
+  <h2 id="howH">How it works</h2>
+  <ol style="max-width:70ch;padding-left:22px">
+    <li><b>Ratings.</b> An Elo rating is updated after every match since 1872, in date order. The change is bigger for World Cup matches than friendlies and for wider margins. The home side gets +100 points of advantage when not on neutral ground.</li>
+    <li><b>Goals.</b> Each side's goals follow a Poisson distribution whose average depends on the rating gap. Its two numbers were fitted only on 2000–2017 matches, plus a small correction so draws are not under-counted.</li>
+    <li><b>Chances.</b> Adding up every scoreline from 0–0 to 10–10 gives win, draw and loss chances.</li>
+    <li><b>Honest test.</b> Every match from 2018 on was predicted using only information from before kick-off, then compared with what happened.</li>
+  </ol>
+  <div class="card">
+    <div class="hd"><span class="t">Accuracy on <span id="nTest"></span> unseen matches (2018–2026)</span><span class="hint">lower log loss and Brier are better</span></div>
+    <div class="bd scroll"><table id="evalTable"></table></div>
+  </div>
+  <div class="honest"><b>Limits.</b> Ratings know only results: not injuries, line-ups, form within a match, or weather. Women's internationals and clubs are not included.
+    Penalty shoot-outs count as draws. Chances describe uncertainty; they are not promises.
+    <b>This site is for learning.</b> It shows no betting odds, has no links to betting, and should not be used to gamble.</div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p>Match Chance Lab · data: international football results 1872–<span id="upd"></span> by Mart Jürisoo (CC0, github.com/martj42/international_results) · everything runs in your browser.</p>
+</div></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const fmt=n=>Math.round(n).toLocaleString("en-IN");
+const pc=(p,d=0)=>(100*p).toFixed(d)+"%";
+const pcs=p=>p<.001?"under 0.1%":p<.01?(100*p).toFixed(1)+"%":pc(p);
+let D, TEAM={}, venue="n";
+
+fetch("data.json").then(r=>r.json()).then(d=>{D=d;init();}).catch(()=>{$("#stats").innerHTML='<div class="stat"><div class="k">Error</div><div class="v">Data did not load</div><div class="u">Please refresh the page.</div></div>';});
+
+/* ---------- model (same maths as src/build.py) ---------- */
+function pois(k,l){ let p=Math.exp(-l); for(let i=1;i<=k;i++) p*=l/i; return p; }
+function grid(gap){
+  const M=D.model, la=Math.exp(M.a+M.b*gap/400), lb=Math.exp(M.a-M.b*gap/400), n=M.maxg+1, r=M.rho;
+  const g=[]; let s=0;
+  for(let i=0;i<n;i++){ g.push([]); for(let j=0;j<n;j++){ let v=pois(i,la)*pois(j,lb);
+    if(i===0&&j===0) v*=1-la*lb*r; else if(i===0&&j===1) v*=1+la*r; else if(i===1&&j===0) v*=1+lb*r; else if(i===1&&j===1) v*=1-r;
+    g[i].push(v); s+=v; } }
+  for(const row of g) for(let j=0;j<n;j++) row[j]/=s;
+  return {g,la,lb};
+}
+function chances(gap){ const {g,la,lb}=grid(gap); let w=0,d=0,l=0;
+  g.forEach((row,i)=>row.forEach((v,j)=>{ if(i>j) w+=v; else if(i===j) d+=v; else l+=v; }));
+  return {w,d,l,g,la,lb}; }
+const gapFor=(ra,rb,v)=>ra-rb+(v==="a"?D.model.home_adv:v==="b"?-D.model.home_adv:0);
+const oneIn=p=>p>=.5?"":p>0?` (about 1 in ${Math.max(2,Math.round(1/p))})`:"";
+
+function init(){
+  D.teams.forEach(t=>TEAM[t.name]=t);
+  $("#nMatches").textContent=fmt(D.n_matches);
+  $("#upd").textContent=D.updated.slice(0,4);
+  $("#ratingsDate").textContent="ratings after matches up to "+new Date(D.updated+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+  const E=D.eval, m=E.metrics;
+  const tiles=[["Real matches",fmt(D.n_matches),"men's internationals since 1872"],
+    ["Unseen test matches",fmt(E.n_test),"2018–2026, predicted before kick-off"],
+    ["Favourite picked right",pc(m.model.accuracy,1),"vs "+pc(m.base_rates.accuracy,1)+" by always picking the home or first-named side"],
+    ["When it said 70%+",pc(1-E.big_favourite_miss_rate,0),"the favourite won. Upsets are real."],
+    ["Top rated now",D.teams[0].name,fmt(D.teams[0].rating)+" points"]];
+  $("#stats").innerHTML=tiles.map(t=>`<div class="stat"><div class="k">${t[0]}</div><div class="v">${t[1]}</div><div class="u">${t[2]}</div></div>`).join("");
+  const opts=[...D.teams].sort((a,b)=>a.name.localeCompare(b.name)).map(t=>`<option>${t.name}</option>`).join("");
+  $("#ta").innerHTML=opts; $("#tb").innerHTML=opts;
+  const h=new URLSearchParams(location.hash.slice(1));
+  $("#ta").value=TEAM[h.get("a")]?h.get("a"):"Argentina"; $("#tb").value=TEAM[h.get("b")]?h.get("b"):"France";
+  if(["n","a","b"].includes(h.get("v"))) venue=h.get("v");
+  ["#ta","#tb"].forEach(s=>$(s).addEventListener("change",predict));
+  document.querySelectorAll("[data-venue]").forEach(b=>b.addEventListener("click",()=>{venue=b.dataset.venue;predict();}));
+  $("#swap").addEventListener("click",()=>{const a=$("#ta").value;$("#ta").value=$("#tb").value;$("#tb").value=a;venue=venue==="a"?"b":venue==="b"?"a":"n";predict();});
+  $("#simBtn").addEventListener("click",()=>simulate(1000)); $("#sim1").addEventListener("click",()=>simulate(1));
+  predict(); rankTable(); showTeam(D.teams[0].name); learn(); calChart(); evalTable(); gameStart();
+  $("#q").addEventListener("input",rankTable);
+}
+
+let current=null, simTimer=null;
+function predict(){
+  const A=TEAM[$("#ta").value], B=TEAM[$("#tb").value];
+  document.querySelectorAll("[data-venue]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.venue===venue));
+  $("#vA").textContent=A.name+" at home"; $("#vB").textContent=B.name+" at home";
+  history.replaceState(null,"",`#a=${encodeURIComponent(A.name)}&b=${encodeURIComponent(B.name)}&v=${venue}`);
+  if(A===B){ $("#bars").innerHTML=""; $("#say").textContent="Pick two different teams."; $("#xg").textContent=""; $("#heat").innerHTML=""; return; }
+  const c=chances(gapFor(A.rating,B.rating,venue)); current={A,B,c};
+  const rows=[[A.name,c.w,"a"],["Draw",c.d,"d"],[B.name,c.l,"b"]];
+  $("#bars").innerHTML=rows.map(r=>`<div class="bar"><div class="name">${r[0]}${r[2]==="d"?"":" win"}</div><div class="track" role="img" aria-label="${r[0]} ${pc(r[1])}"><div class="fill ${r[2]}" style="width:${(100*r[1]).toFixed(1)}%"></div></div><div class="pct">${pcs(r[1]).replace("under ","<")}</div></div>`).join("");
+  const fav=c.w>=c.l?[A.name,c.w,B.name,c.l]:[B.name,c.l,A.name,c.w];
+  $("#say").innerHTML=Math.abs(c.w-c.l)<.06?`A close match: neither side is a clear favourite, and a draw is a real chance${oneIn(c.d)}.`
+    :`<b>${fav[0]}</b> is the favourite, but <b>${fav[2]}</b> still wins about ${pcs(fav[3])} of the time${oneIn(fav[3])}${fav[3]<.02?". Rare, but":". That is"} not "never".`;
+  $("#xg").innerHTML=`Ratings: ${A.name} ${fmt(A.rating)} (rank ${A.rank}), ${B.name} ${fmt(B.rating)} (rank ${B.rank})${venue==="n"?"":`, plus ${D.model.home_adv} for playing at home`}.
+    Expected goals: ${A.name} ${c.la.toFixed(2)}, ${B.name} ${c.lb.toFixed(2)}.`;
+  // heat map 0..5
+  const N=6, mx=Math.max(...c.g.slice(0,N).flatMap(r=>r.slice(0,N)));
+  let h=`<tr><th>${A.name.slice(0,10)} ↓ / ${B.name.slice(0,10)} →</th>`+Array.from({length:N},(_,j)=>`<th>${j}${j===N-1?"+":""}</th>`).join("")+"</tr>";
+  for(let i=0;i<N;i++){ h+=`<tr><th>${i}${i===N-1?"+":""}</th>`;
+    for(let j=0;j<N;j++){ let v=0; for(let ii=i;ii<(i===N-1?c.g.length:i+1);ii++) for(let jj=j;jj<(j===N-1?c.g.length:j+1);jj++) v+=c.g[ii][jj];
+      const a=Math.min(1,v/mx); h+=`<td style="background:rgba(63,167,255,${(.08+.72*a).toFixed(2)})" title="${i}–${j}: ${pc(v,1)}">${pc(v,v<.1?1:0)}</td>`; }
+    h+="</tr>"; }
+  $("#heat").innerHTML=h;
+  $("#sim").innerHTML=""; $("#dots").innerHTML=""; clearInterval(simTimer);
+}
+
+function sampleScore(g){ let u=Math.random(); for(let i=0;i<g.length;i++) for(let j=0;j<g.length;j++){ u-=g[i][j]; if(u<=0) return [i,j]; } return [0,0]; }
+function simulate(n){
+  if(!current) return; clearInterval(simTimer);
+  const {A,B,c}=current, cnt=[0,0,0], dots=$("#dots"), sim=$("#sim"), reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  dots.innerHTML=""; let done=0, lastScore=null;
+  const show=()=>{ sim.innerHTML=[[A.name+" won",cnt[0],c.w],["Draws",cnt[1],c.d],[B.name+" won",cnt[2],c.l]].map(r=>`<div><b>${fmt(r[1])}</b><span>${r[0]}<br>${done?pc(r[1]/done,1):"–"} (model ${pc(r[2],1)})</span></div>`).join("")+
+    (n===1&&lastScore?`<div style="grid-column:1/-1"><span>Final score</span><b>${A.name} ${lastScore[0]} – ${lastScore[1]} ${B.name}</b></div>`:""); };
+  const step=k=>{ let html=""; for(let i=0;i<k&&done<n;i++,done++){ const s=sampleScore(c.g); lastScore=s; const o=s[0]>s[1]?0:s[0]===s[1]?1:2; cnt[o]++; if(done<600) html+=`<i class="${["a","d","b"][o]}"></i>`; } dots.insertAdjacentHTML("beforeend",html); show(); };
+  if(n===1||reduce){ step(n); return; }
+  simTimer=setInterval(()=>{ step(25); if(done>=n) clearInterval(simTimer); },30);
+}
+
+/* ---------- rankings ---------- */
+let selTeam=null;
+function rankTable(){
+  const q=$("#q").value.trim().toLowerCase();
+  const rows=D.teams.filter(t=>!q||t.name.toLowerCase().includes(q));
+  $("#rankTable").innerHTML="<tr><th>#</th><th style='text-align:left'>Team</th><th>Rating</th><th>Matches</th></tr>"+
+    (rows.length?rows.map(t=>`<tr class="click${t.name===selTeam?" sel":""}" tabindex="0" data-t="${t.name}"><td>${t.rank}</td><td style="text-align:left">${t.name}</td><td>${fmt(t.rating)}</td><td>${fmt(t.played)}</td></tr>`).join(""):"<tr><td colspan=4>No team matches that search.</td></tr>");
+  $("#rankTable").querySelectorAll("tr[data-t]").forEach(r=>{ r.addEventListener("click",()=>showTeam(r.dataset.t)); r.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); showTeam(r.dataset.t);} }); });
+}
+function showTeam(name){
+  const t=TEAM[name]; selTeam=name; rankTable();
+  $("#teamTitle").textContent=t.name; $("#teamSub").textContent=`rank ${t.rank} · best ${fmt(t.best[1])} in ${t.best[0].slice(0,4)}`;
+  const H=t.hist, W=520, Hh=240, L=48, R=12, T=12, B=30;
+  const ys=H.map(p=>p[1]), lo=Math.floor((Math.min(...ys)-40)/100)*100, hi=Math.ceil((Math.max(...ys)+40)/100)*100;
+  const x0=H[0][0], x1=H[H.length-1][0], x=y=>L+(W-L-R)*((y-x0)/Math.max(1,x1-x0)), y=v=>T+(Hh-T-B)*(1-(v-lo)/(hi-lo));
+  let g="";
+  for(let v=lo; v<=hi; v+=Math.max(100,Math.round((hi-lo)/5/100)*100)) g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#25323F"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="11">${v}</text>`;
+  for(let yr=Math.ceil(x0/10)*10; yr<=x1; yr+=10) g+=`<text x="${x(yr)}" y="${Hh-10}" text-anchor="middle" font-size="11">${yr}</text>`;
+  g+=`<line x1="${L}" x2="${W-R}" y1="${y(1500)}" y2="${y(1500)}" stroke="#8A99AB" stroke-dasharray="3 4"/>`;
+  g+=`<polyline fill="none" stroke="#3FA7FF" stroke-width="2.5" stroke-linejoin="round" points="${H.map(p=>`${x(p[0])},${y(p[1])}`).join(" ")}"/>`;
+  g+=`<circle cx="${x(x1)}" cy="${y(ys[ys.length-1])}" r="4" fill="#F5D33B"/>`;
+  $("#histChart").innerHTML=g; $("#histChart").setAttribute("aria-label",`${t.name} rating from ${x0} to ${x1}: now ${fmt(t.rating)}`);
+  $("#formTable").innerHTML="<tr><th>Date</th><th style='text-align:left'>Opponent</th><th>Score</th><th>Result</th><th style='text-align:left'>Match type</th></tr>"+
+    [...t.form].reverse().map(f=>`<tr><td>${f[0]}</td><td style="text-align:left">${f[1]}</td><td>${f[2]}–${f[3]}</td><td>${f[2]>f[3]?"Won":f[2]===f[3]?"Draw":"Lost"}</td><td style="text-align:left">${f[4]}</td></tr>`).join("");
+}
+
+/* ---------- forecaster game ---------- */
+const G={round:0,of:10,you:[],model:[],picks:[],cur:null,vals:[34,33,33],locked:false};
+function gameStart(){ G.round=0; G.you=[]; G.model=[]; const pool=[...D.game]; for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; } G.picks=pool.slice(0,G.of); nextRound(); }
+function nextRound(){
+  G.cur=G.picks[G.round]; G.locked=false; G.vals=[34,33,33];
+  const [date,h,a,neu,tour,city,country,hs,as,ph,pd,pa,eh,ea]=G.cur;
+  $("#roundTag").textContent=`Round ${G.round+1} of ${G.of}`;
+  $("#gMeta").textContent=`${new Date(date+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"})} · ${tour} · ${city}, ${country}${neu?" · neutral ground":""}`;
+  $("#gA").innerHTML=`${h}<small>rating ${fmt(eh)}${neu?"":" · at home"}</small>`; $("#gB").innerHTML=`${a}<small>rating ${fmt(ea)}</small>`;
+  const names=[h+" win","Draw",a+" win"];
+  $("#sliders").innerHTML=names.map((n,i)=>`<div class="sl"><div class="name">${n}</div><input type="range" min="0" max="100" step="1" value="${G.vals[i]}" data-i="${i}" aria-label="Your chance for ${n}"><output id="o${i}">${G.vals[i]}%</output></div>`).join("");
+  $("#sliders").querySelectorAll("input").forEach(r=>r.addEventListener("input",()=>balance(+r.dataset.i,+r.value)));
+  $("#reveal").hidden=true; $("#lock").disabled=false; $("#lock").textContent="Lock in my forecast"; totals();
+}
+function balance(i,v){
+  // keep the three chances adding to 100: the other two share the change in proportion
+  const others=[0,1,2].filter(k=>k!==i), rest=100-v, sum=others.reduce((s,k)=>s+G.vals[k],0);
+  G.vals[i]=v;
+  if(sum<=0){ G.vals[others[0]]=Math.round(rest/2); G.vals[others[1]]=rest-Math.round(rest/2); }
+  else { const first=Math.round(rest*G.vals[others[0]]/sum); G.vals[others[0]]=first; G.vals[others[1]]=rest-first; }
+  $("#sliders").querySelectorAll("input").forEach((r,k)=>{ r.value=G.vals[k]; $("#o"+k).textContent=G.vals[k]+"%"; });
+}
+const brier=(p,o)=>p.reduce((s,v,k)=>s+(v-(k===o?1:0))**2,0);
+function lock(){
+  if(G.locked){ G.round++; if(G.round>=G.of) return finishGame(); return nextRound(); }
+  G.locked=true;
+  const [date,h,a,neu,tour,city,country,hs,as,ph,pd,pa]=G.cur, o=hs>as?0:hs===as?1:2;
+  const you=G.vals.map(v=>v/100), mod=[ph,pd,pa], by=brier(you,o), bm=brier(mod,o);
+  G.you.push(by); G.model.push(bm);
+  const res=o===0?`${h} won`:o===1?"It was a draw":`${a} won`;
+  $("#reveal").hidden=false;
+  $("#reveal").innerHTML=`<div class="score">${h} ${hs} – ${as} ${a}</div><p style="text-align:center;margin:4px auto 0">${res}. You gave that ${pc(you[o])}; the model gave it ${pc(mod[o])}.</p>
+    <div class="score-row"><div><b>${by.toFixed(3)}</b><span>your Brier score</span></div><div><b>${bm.toFixed(3)}</b><span>model's Brier score</span></div><div><b>${by<bm-.001?"You":by>bm+.001?"Model":"Tie"}</b><span>closer this round</span></div></div>
+    <p style="font-size:15px;margin:10px 0 0">Model's forecast: ${h} ${pc(ph)}, draw ${pc(pd)}, ${a} ${pc(pa)}. A Brier score of 0 is perfect; saying 1/3 each always scores 0.667.</p>`;
+  $("#lock").textContent=G.round+1>=G.of?"See my final score":"Next match →"; totals();
+}
+function totals(){ if(!G.you.length){ $("#gameTotals").textContent="average Brier: lower is better"; return; }
+  const av=a=>a.reduce((s,v)=>s+v,0)/a.length;
+  $("#gameTotals").textContent=`you ${av(G.you).toFixed(3)} · model ${av(G.model).toFixed(3)} after ${G.you.length}`; }
+function finishGame(){
+  const av=a=>a.reduce((s,v)=>s+v,0)/a.length, y=av(G.you), m=av(G.model);
+  const verdict=y<m-.005?"You beat the model. Excellent forecasting!":y<.6667?"You beat guessing 1/3 each, but the model was sharper. Try again?":"The model and plain guessing both did better. Be bolder when ratings differ a lot, and humbler when they are close.";
+  $("#reveal").hidden=false;
+  $("#reveal").innerHTML=`<div class="score">Final: you ${y.toFixed(3)} · model ${m.toFixed(3)}</div><p style="text-align:center;margin:6px auto 0">${verdict}</p>
+    <p style="font-size:15px;margin:10px auto 0;text-align:center">Over all ${fmt(D.eval.n_test)} test matches the model averages ${D.eval.metrics.model.brier.toFixed(3)}. Ten matches is a small sample, so luck matters a lot.</p>`;
+  $("#lock").textContent="Play 10 new matches"; G.locked=false; G.round=-1;
+  $("#lock").onclick=()=>{ $("#lock").onclick=null; gameStart(); };
+}
+$("#lock").addEventListener("click",()=>{ if(G.round>=0) lock(); });
+$("#even").addEventListener("click",()=>{ if(G.locked) return; G.vals=[34,33,33]; $("#sliders").querySelectorAll("input").forEach((r,k)=>{ r.value=G.vals[k]; $("#o"+k).textContent=G.vals[k]+"%"; }); });
+
+/* ---------- learn + evidence ---------- */
+function learn(){
+  const E=D.eval, sh=E.outcome_share_test;
+  const cards=[
+    ["A favourite is not a certainty",`When the model gave a team 70% or more, that team still failed to win ${pc(E.big_favourite_miss_rate)} of the time, in ${fmt(Math.round(E.big_favourite_share*E.n_test))} real matches. Upsets are part of the maths.`],
+    ["Draws are common",`About ${pc(sh[1])} of international matches since 2018 ended level. A forecast that ignores draws is wrong about 1 match in 4.`],
+    ["Home advantage is real",`Playing at home is worth about ${D.model.home_adv} rating points here. In a match between equal teams that moves the home side's chance from about ${pc(chances(0).w)} to ${pc(chances(D.model.home_adv).w)}.`],
+    ["One result proves little","A 30% team that wins did not make the forecast wrong. Forecasts are judged over many matches, which is why the game scores you over 10 rounds and the model over thousands."],
+    ["Why a Brier score?","It is the squared distance between your chances and what happened. Saying 100% and being wrong costs a lot, so it rewards honest uncertainty instead of bold guesses."],
+  ];
+  $("#learnCards").innerHTML=cards.map(c=>`<article><h3>${c[0]}</h3><p>${c[1]}</p></article>`).join("");
+}
+function calChart(){
+  const C=D.eval.calibration, W=640, H=320, L=56, R=16, T=14, B=44;
+  const x=v=>L+(W-L-R)*v, y=v=>T+(H-T-B)*(1-v);
+  let g="";
+  for(let v=0; v<=1.001; v+=.2){ g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#25323F"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="11">${Math.round(v*100)}%</text><text x="${x(v)}" y="${H-24}" text-anchor="middle" font-size="11">${Math.round(v*100)}%</text>`; }
+  g+=`<text x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle" font-size="12">model's predicted chance</text>`;
+  g+=`<text x="14" y="${(T+H-B)/2}" text-anchor="middle" font-size="12" transform="rotate(-90 14 ${(T+H-B)/2})">how often it happened</text>`;
+  g+=`<line x1="${x(0)}" y1="${y(0)}" x2="${x(1)}" y2="${y(1)}" stroke="#FFFFFF" stroke-dasharray="5 5"/>`;
+  g+=`<polyline fill="none" stroke="#3FA7FF" stroke-width="3" points="${C.map(c=>`${x(c.pred)},${y(c.obs)}`).join(" ")}"/>`;
+  C.forEach(c=>{ g+=`<circle cx="${x(c.pred)}" cy="${y(c.obs)}" r="5" fill="#3FA7FF" stroke="#fff" stroke-width="1.5"><title>predicted ${pc(c.pred,1)}, happened ${pc(c.obs,1)}, ${fmt(c.n)} cases</title></circle>`; });
+  $("#calChart").innerHTML=g;
+  const c7=C.find(c=>c.lo===.7);
+  $("#calNote").textContent=`Each dot groups forecasts of similar size. A dot on the dashed line means "said 70%, happened 70%". For example, forecasts between 70% and 80% averaged ${pc(c7.pred,1)}, and those outcomes happened ${pc(c7.obs,1)} of the time across ${fmt(c7.n)} cases.`;
+}
+function evalTable(){
+  const M=D.eval.metrics, names={model:"Match Chance Lab model",model_no_draw_adjust:"Same, without the draw correction",base_rates:"Base rates (how often home, draw, away happened before 2018)",uniform:"1/3 each, every match"};
+  $("#nTest").textContent=fmt(D.eval.n_test);
+  $("#evalTable").innerHTML="<tr><th>Forecast</th><th>Log loss</th><th>Brier</th><th>Most likely outcome right</th></tr>"+
+    Object.keys(names).map(k=>`<tr${k==="model"?' style="font-weight:700"':""}><td style="text-align:left">${names[k]}</td><td>${M[k].log_loss.toFixed(3)}</td><td>${M[k].brier.toFixed(3)}</td><td>${pc(M[k].accuracy,1)}</td></tr>`).join("");
+}
+</script>
+</body>
+</html>
