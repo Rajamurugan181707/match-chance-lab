@@ -654,6 +654,7 @@ footer p{max-width:none;color:var(--muted)}
     </a>
     <nav class="nav-links" aria-label="Primary">
       <a href="#matchday">Live Feed</a>
+      <a href="#leagues">Leagues</a>
       <a href="#predict">Match Lab</a>
       <a href="#h2h">H2H</a>
       <a href="#pitch">Pitch Map</a>
@@ -662,7 +663,6 @@ footer p{max-width:none;color:var(--muted)}
       <a href="#bracket">Cup Sim</a>
       <a href="#shootout">Penalties</a>
       <a href="#era">Era Compare</a>
-      <a href="#game">Game</a>
     </nav>
     <button id="fx-toggle" class="fx-btn" type="button" title="Switch 3D Vanta Background">
       <span>FX:</span><span id="fx-label">3D Net</span>
@@ -805,6 +805,31 @@ footer p{max-width:none;color:var(--muted)}
         <button class="chip" type="button" data-mf="Serie A">Serie A</button>
       </div>
       <div class="md-grid" id="mdGrid"><p style="color:var(--muted);font-family:var(--mono);font-size:13px">Loading live fixtures...</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 00B: LIVE GLOBAL LEAGUE STANDINGS & CLUB STATS HUB -->
+<section id="leagues" aria-labelledby="lgH">
+  <div class="sec-head">
+    <div><span class="sec-num">00B // LIVE CLUB TELEMETRY</span><h2 id="lgH">Global League Tables &amp; Stats</h2></div>
+  </div>
+  <p>Live standings, points-per-game, goal difference, best attack, and best defense across Europe's top leagues and the UEFA Champions League.</p>
+  <div class="card reveal-card">
+    <div class="hd"><span class="t" id="lgTitle">Premier League Standings</span><span class="hint" id="lgSeason">Loading live table...</span></div>
+    <div class="bd">
+      <div class="presets" id="lgTabs">
+        <button class="chip" type="button" data-lg="eng.1" style="border-color:var(--volt);color:var(--volt)">Premier League</button>
+        <button class="chip" type="button" data-lg="esp.1">La Liga</button>
+        <button class="chip" type="button" data-lg="ita.1">Serie A</button>
+        <button class="chip" type="button" data-lg="ger.1">Bundesliga</button>
+        <button class="chip" type="button" data-lg="fra.1">Ligue 1</button>
+        <button class="chip" type="button" data-lg="uefa.champions">Champions League</button>
+      </div>
+      <div class="h2h-kpis" id="lgKpis"></div>
+      <div class="scroll" style="max-height:520px;overflow:auto">
+        <table id="lgTable"></table>
+      </div>
     </div>
   </div>
 </section>
@@ -1547,6 +1572,14 @@ function init(){
   loadLiveMatches();
   setInterval(loadLiveMatches,60000);
 
+  // Live League Tables Hub bindings
+  $("#lgTabs").querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
+    $("#lgTabs").querySelectorAll(".chip").forEach(x=>{ x.style.borderColor=""; x.style.color=""; });
+    b.style.borderColor="var(--volt)"; b.style.color="var(--volt)";
+    loadLeagueStats(b.dataset.lg);
+  }));
+  loadLeagueStats("eng.1");
+
   predict(); rankTable(); showTeam(D.teams[0].name); renderHOF(); runGroup(1); runCup(1); renderEraChart(); learn(); calChart(); evalTable(); gameStart();
   $("#q").addEventListener("input",rankTable);
 }
@@ -1677,6 +1710,51 @@ function renderLiveMatches(){
     renderLive90();
     if(lenisScroll) lenisScroll.scrollTo("#live",{offset:-72}); else location.hash="#live";
   }));
+}
+
+/* ---------- LIVE GLOBAL LEAGUE TABLES & STATS HUB ---------- */
+const lgCache={};
+async function loadLeagueStats(code){
+  $("#lgSeason").textContent="Fetching live standings...";
+  try{
+    let data=lgCache[code];
+    if(!data){
+      const res=await fetch(`/api/league-stats?league=${encodeURIComponent(code)}`);
+      if(res.ok){ data=await res.json(); }
+      else {
+        // Fallback direct ESPN standings when running locally without Netlify Functions
+        const r2=await fetch(`https://site.api.espn.com/apis/v2/sports/soccer/${code}/standings`);
+        const j=await r2.json();
+        const entries=j.children?.[0]?.standings?.entries||[];
+        const sv=(st,n)=>{ const s=(st||[]).find(x=>x.name===n||x.type===n); return s?Number(s.value??s.displayValue??0):0; };
+        const table=entries.map((e,idx)=>{
+          const st=e.stats||[], p=sv(st,"gamesPlayed"), gf=sv(st,"pointsFor"), ga=sv(st,"pointsAgainst"), pts=sv(st,"points");
+          return {rank:sv(st,"rank")||idx+1,team:e.team?.shortDisplayName||"Club",played:p,wins:sv(st,"wins"),draws:sv(st,"ties"),losses:sv(st,"losses"),gf,ga,gd:sv(st,"pointDifferential")||(gf-ga),pts,ppg:p>0?+(pts/p).toFixed(2):0};
+        }).sort((a,b)=>a.rank-b.rank);
+        const totM=Math.max(1,table.reduce((s,r)=>s+r.played,0)/2), totG=table.reduce((s,r)=>s+r.gf,0);
+        const ba=[...table].sort((a,b)=>b.gf-a.gf)[0], bd=[...table].filter(r=>r.played>0).sort((a,b)=>a.ga-b.ga)[0];
+        data={league:code.toUpperCase(),season:"Current Season",summary:{leader:table[0]?`${table[0].team} (${table[0].pts} pts)`:"N/A",best_attack:ba?`${ba.team} (${ba.gf} GF)`:"N/A",best_defense:bd?`${bd.team} (${bd.ga} GA)`:"N/A",goals_per_match:+(totG/totM).toFixed(2)},table};
+      }
+      lgCache[code]=data;
+    }
+    $("#lgTitle").textContent=`${data.league} Standings`;
+    $("#lgSeason").textContent=`${data.season} · ${data.table.length} clubs`;
+    const s=data.summary||{};
+    $("#lgKpis").innerHTML=[
+      [s.leader||"—","League Leader","var(--volt)"],
+      [s.best_attack||"—","Best Attack","#22D3EE"],
+      [s.best_defense||"—","Best Defense","#C084FC"],
+      [s.goals_per_match??"—","Avg Goals / Match","#fff"]
+    ].map(x=>`<div class="h2h-kpi"><b style="font-size:20px;color:${x[2]}">${x[0]}</b><span>${x[1]}</span></div>`).join("");
+    $("#lgTable").innerHTML=`<tr><th>#</th><th style="text-align:left">Club</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>PPG</th><th style="color:var(--volt)">Pts</th></tr>`+
+      (data.table||[]).map(r=>{
+        const topZone=r.rank<=4?' style="background:rgba(210,255,0,0.05)"':(r.rank>=data.table.length-2&&data.table.length>=18?' style="background:rgba(255,92,57,0.06)"':"");
+        return `<tr${topZone}><td style="font-weight:700;color:${r.rank<=4?"var(--volt)":"inherit"}">${r.rank}</td><td style="text-align:left;font-weight:700;color:#fff">${r.team}</td><td>${r.played}</td><td>${r.wins}</td><td>${r.draws}</td><td>${r.losses}</td><td>${r.gf}</td><td>${r.ga}</td><td style="color:${r.gd>=0?"var(--volt)":"var(--b)"}">${r.gd>=0?"+":""}${r.gd}</td><td>${r.ppg.toFixed(2)}</td><td style="color:var(--volt);font-weight:700">${r.pts}</td></tr>`;
+      }).join("");
+  }catch(_){
+    $("#lgSeason").textContent="Standings unavailable";
+    $("#lgTable").innerHTML=`<tr><td style="text-align:left;color:var(--muted)">Could not load league standings right now.</td></tr>`;
+  }
 }
 
 /* ---------- 4-TEAM WORLD CUP GROUP STAGE SIMULATOR ---------- */

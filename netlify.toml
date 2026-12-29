@@ -6,3 +6,8 @@
   from = "/api/live-matches"
   to = "/.netlify/functions/live-matches"
   status = 200
+
+[[redirects]]
+  from = "/api/league-stats"
+  to = "/.netlify/functions/league-stats"
+  status = 200
