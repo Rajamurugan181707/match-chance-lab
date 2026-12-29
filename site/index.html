@@ -177,43 +177,18 @@ header.hero{
   background:radial-gradient(ellipse 75% 75% at 50% 45%,rgba(5,7,13,0.12) 0%,rgba(5,7,13,0.82) 100%);
 }
 
-/* Full-Screen Edge-to-Edge Layer 2: HIDDEN Trophy Stadium (Revealed by Scroll-Scrubbed Iris Portal!) */
-.hero-trophy-layer{
-  position:absolute;inset:0;z-index:4;overflow:hidden;pointer-events:none;
-  clip-path:circle(0% at 50% 52%);
-  -webkit-clip-path:circle(0% at 50% 52%);
-  will-change:clip-path;
+/* Full-Screen Edge-to-Edge Layer 2: Dual-Image Liquid Blob & Organic Scroll-Wave Canvas (Reveals Hidden hero-trophy.jpg!) */
+#liquidCanvas{
+  position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;
 }
-.hero-trophy-layer img{
-  width:100%;height:100%;object-fit:cover;object-position:center 55%;display:block;
-  transform:scale(1.28);
-  filter:contrast(1.1) saturate(1.12);
-  will-change:transform;
-}
-.hero-trophy-layer::after{
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(5,7,13,0.45) 0%,rgba(5,7,13,0.1) 45%,rgba(5,7,13,0.86) 100%);
-}
-
-/* Glowing Acid-Volt Portal Ring synced to the exact expanding clip-path radius! */
-#portalRing{
-  position:absolute;left:50%;top:52%;z-index:5;pointer-events:none;
-  width:0px;height:0px;border-radius:50%;
-  transform:translate(-50%,-50%);
-  border:3px solid #D2FF00;
-  box-shadow:0 0 38px rgba(210,255,0,0.9),inset 0 0 28px rgba(210,255,0,0.45);
-  opacity:0;
-  will-change:width,height,opacity;
+.hero-trophy-vignette{
+  position:absolute;inset:0;z-index:5;pointer-events:none;
+  background:linear-gradient(180deg,rgba(5,7,13,0.42) 0%,rgba(5,7,13,0.05) 45%,rgba(5,7,13,0.84) 100%);
 }
 
 /* Background Topographic / Football Contour Field Canvas */
 #contourCanvas{
-  position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:.65;
-}
-
-/* Liquid Football Tactical Overlay Canvas (full-screen over KDB!) */
-#liquidCanvas{
-  position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;
+  position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;opacity:.55;
 }
 
 /* Two Velocity-Reactive Streaming Typography Lines */
@@ -655,21 +630,15 @@ footer p{max-width:none;color:var(--muted)}
 <div class="hero-scroll-stage" id="heroScrollStage">
 <header id="top" class="hero">
   <!-- Full-Screen Base Image (Kevin De Bruyne) -->
-  <div class="hero-fs-base" id="heroPortrait" title="Move cursor to stir tactical vision · Scroll to reveal the Champions Trophy">
+  <div class="hero-fs-base" id="heroPortrait" title="Move cursor to stir liquid reveal · Scroll to wipe open the Champions Trophy">
     <img id="heroImg" src="assets/hero-kdb.jpg" alt="Kevin De Bruyne full-screen neon football hero">
     <div class="hero-fs-vignette"></div>
   </div>
 
-  <!-- Interactive Topographic Pitch Contour Canvas & Liquid Football Tactical Trail -->
+  <!-- Interactive Topographic Pitch Contour Canvas + Dual-Image Liquid Reveal Canvas (reveals hidden hero-trophy.jpg!) -->
   <canvas id="contourCanvas" aria-hidden="true"></canvas>
   <canvas id="liquidCanvas" aria-hidden="true"></canvas>
-
-  <!-- HIDDEN Trophy Stadium Image — Revealed Dynamically by Scroll-Scrubbed Portal! -->
-  <div class="hero-trophy-layer" id="trophyLayer" aria-hidden="true">
-    <img id="trophyImg" src="assets/hero-trophy.jpg" alt="Champions Trophy illuminated inside stadium with fireworks">
-  </div>
-  <!-- Glowing Acid-Volt Portal Ring expanding in sync with the scrub reveal -->
-  <div id="portalRing" aria-hidden="true"></div>
+  <div class="hero-trophy-vignette" aria-hidden="true"></div>
 
   <!-- Two Velocity-Reactive Streaming Typography Lines -->
   <div class="hero-stream-wrap" aria-hidden="true">
@@ -1091,46 +1060,50 @@ function initMotion(){
 
   // 2. Velocity-Reactive Opposite Streaming Text (EXACT Lando!)
   let streamX1=0, streamX2=0, scrollVel=0, lastSy=window.scrollY;
-  // 3. Liquid Football Trail Canvas + Auto S-Curve Idle Sweep + Full Wipe Trigger
+  // 3. Exact Lando Dual-Image Liquid Blob Trail + Auto S-Curve Sweep + Organic Arched Scroll Wipe!
   const liqCanvas=$("#liquidCanvas"), lctx=liqCanvas?liqCanvas.getContext("2d"):null;
   const contCanvas=$("#contourCanvas"), cctx=contCanvas?contCanvas.getContext("2d"):null;
-  const trails=[]; let lastInteract=0, fullWipe=0, wipeTarget=0;
-  let cursorX=0.5, cursorY=0.5, mouseGlobalX=-999, mouseGlobalY=-999;
+  const trophyPhoto=new Image(); trophyPhoto.src="assets/hero-trophy.jpg";
+  let trophyReady=false; trophyPhoto.onload=()=>{ trophyReady=true; };
+  const trails=[]; let lastInteract=0, fullWipe=0, wipeTarget=0, scrollProgress=0;
+  let mouseGlobalX=-999, mouseGlobalY=-999;
 
   const resizeCanvases=()=>{
-    if(liqCanvas&&pWrap){ liqCanvas.width=pWrap.clientWidth; liqCanvas.height=pWrap.clientHeight; }
+    if(liqCanvas&&heroEl){ liqCanvas.width=heroEl.clientWidth; liqCanvas.height=heroEl.clientHeight; }
     if(contCanvas&&heroEl){ contCanvas.width=heroEl.clientWidth; contCanvas.height=heroEl.clientHeight; }
   };
   resizeCanvases();
   window.addEventListener("resize",resizeCanvases);
 
-  if(pWrap&&!reduce){
-    pWrap.addEventListener("mousemove",e=>{
-      const r=pWrap.getBoundingClientRect();
-      const x=e.clientX-r.left, y=e.clientY-r.top;
-      cursorX=x/r.width; cursorY=y/r.height;
-      lastInteract=performance.now();
-      trails.push({x,y,r:48,life:1});
-      if(trails.length>28) trails.shift();
-    });
-  }
   if(heroEl&&!reduce){
     heroEl.addEventListener("mousemove",e=>{
       const r=heroEl.getBoundingClientRect();
-      mouseGlobalX=e.clientX-r.left; mouseGlobalY=e.clientY-r.top;
+      const x=e.clientX-r.left, y=e.clientY-r.top;
+      mouseGlobalX=x; mouseGlobalY=y;
+      lastInteract=performance.now();
+      trails.push({x,y,r:72,life:1});
+      if(trails.length>34) trails.shift();
     });
   }
   const wipeBtn=$("#wipeTrigger");
   if(wipeBtn){
+    wipeBtn.textContent="HOVER: REVEAL TROPHY WIPE";
     wipeBtn.addEventListener("mouseenter",()=>{ wipeTarget=1; });
     wipeBtn.addEventListener("mouseleave",()=>{ wipeTarget=0; });
     wipeBtn.addEventListener("click",()=>{ wipeTarget=wipeTarget>0.5?0:1; });
   }
 
-  // Render Loop: Contour Ripples + Liquid Football Tactical Trail + Auto S-Curve Sweep + Streaming Text
+  // Helper: draw image with CSS object-fit: cover + subtle zoom
+  const drawCover=(ctx,img,W,H,zoom=1)=>{
+    const ir=img.naturalWidth/img.naturalHeight, cr=W/H;
+    let dw,dh;
+    if(cr>ir){ dw=W*zoom; dh=dw/ir; } else { dh=H*zoom; dw=dh*ir; }
+    ctx.drawImage(img,(W-dw)/2,(H-dh)/2,dw,dh);
+  };
+
+  // Render Loop: Contour Ripples + Dual-Image Liquid Blob Mask Revealing Real Trophy Photo + Streaming Text
   const animLoop=(now)=>{
     if(!reduce){
-      // Velocity-boosted opposite streaming lines
       const boost=1+Math.min(10,Math.abs(scrollVel)*0.22);
       streamX1=(streamX1-0.65*boost)%1400;
       streamX2=(streamX2+0.65*boost)%1400;
@@ -1138,11 +1111,11 @@ function initMotion(){
       if(stream1) stream1.style.transform=`translate3d(${streamX1.toFixed(1)}px,0,0)`;
       if(stream2) stream2.style.transform=`translate3d(${(streamX2-700).toFixed(1)}px,0,0)`;
 
-      // Background Topographic Football Contour Lines displaced by cursor
+      // Background Topographic Pitch Contour Lines displaced outward by cursor
       if(cctx&&contCanvas.width){
         const W=contCanvas.width, H=contCanvas.height, t=now*0.0005;
         cctx.clearRect(0,0,W,H);
-        cctx.strokeStyle="rgba(210,255,0,0.12)";
+        cctx.strokeStyle="rgba(210,255,0,0.14)";
         cctx.lineWidth=1.1;
         for(let row=0;row<11;row++){
           const baseY=(row+0.5)*(H/11);
@@ -1150,57 +1123,70 @@ function initMotion(){
           for(let x=0;x<=W;x+=28){
             let dy=Math.sin(x*0.006+t+row*0.7)*14 + Math.cos(x*0.003-t*1.2+row)*8;
             const dxM=x-mouseGlobalX, dyM=baseY-mouseGlobalY, dist=Math.hypot(dxM,dyM);
-            if(dist<190) dy+=(1-dist/190)*36*Math.sin(dist*0.04);
+            if(dist<200) dy+=(1-dist/200)*38*Math.sin(dist*0.04);
             if(x===0) cctx.moveTo(x,baseY+dy); else cctx.lineTo(x,baseY+dy);
           }
           cctx.stroke();
         }
       }
 
-      // Auto S-Curve Idle Sweep across portrait after 2s idle (EXACT Lando!)
-      if(lctx&&liqCanvas.width){
-        const W=liqCanvas.width, H=liqCanvas.height;
-        if(now-lastInteract>2000){
+      // Dual-Image Liquid Mask Canvas: Cursor Trails + Auto S-Curve Sweep + Organic Scroll Wave Wipe!
+      if(lctx&&liqCanvas.width&&trophyReady){
+        const W=liqCanvas.width, H=liqCanvas.height, t=now*0.0018;
+        // Auto S-Curve Idle Sweep across full hero after 2s idle (EXACT Lando!)
+        if(now-lastInteract>2000&&scrollProgress<0.65){
           const cyc=((now-lastInteract-2000)%5200)/5200;
           if(cyc<0.52){
             const s=cyc/0.52;
-            const sx=W*(0.5+0.28*Math.sin(s*Math.PI*2));
-            const sy=H*(0.16+0.68*s);
-            trails.push({x:sx,y:sy,r:44,life:0.95});
-            if(trails.length>28) trails.shift();
+            const sx=W*(0.5+0.24*Math.sin(s*Math.PI*2));
+            const sy=H*(0.18+0.64*s);
+            trails.push({x:sx,y:sy,r:68,life:0.95});
+            if(trails.length>34) trails.shift();
           }
         }
         fullWipe+=(wipeTarget-fullWipe)*0.08;
+        const waveReveal=Math.max(fullWipe, Math.min(1, scrollProgress/0.78));
+
         lctx.clearRect(0,0,W,H);
-        // Build liquid alpha mask on canvas
         lctx.save();
-        lctx.beginPath();
-        if(fullWipe>0.01){
-          const wy=H*(1-fullWipe);
-          lctx.moveTo(0,H); lctx.lineTo(0,wy);
-          lctx.quadraticCurveTo(W/2,wy-46*Math.sin(fullWipe*Math.PI),W,wy);
-          lctx.lineTo(W,H); lctx.closePath();
-        }
+        lctx.globalCompositeOperation="source-over";
+
+        // 1) Draw soft feathered liquid cursor trails into alpha channel
         for(let i=trails.length-1;i>=0;i--){
-          const tr=trails[i]; tr.life-=0.02; tr.r+=0.45;
+          const tr=trails[i]; tr.life-=0.018; tr.r+=0.65;
           if(tr.life<=0){ trails.splice(i,1); continue; }
-          lctx.moveTo(tr.x+tr.r,tr.y);
-          lctx.arc(tr.x,tr.y,tr.r*tr.life,0,Math.PI*2);
+          const rad=tr.r*(0.45+tr.life*0.75);
+          const grad=lctx.createRadialGradient(tr.x,tr.y,rad*0.2,tr.x,tr.y,rad);
+          grad.addColorStop(0,`rgba(255,255,255,${Math.min(1,tr.life*1.25)})`);
+          grad.addColorStop(0.65,`rgba(255,255,255,${(tr.life*0.7).toFixed(2)})`);
+          grad.addColorStop(1,"rgba(255,255,255,0)");
+          lctx.fillStyle=grad;
+          lctx.beginPath(); lctx.arc(tr.x,tr.y,rad,0,Math.PI*2); lctx.fill();
         }
-        lctx.clip();
-        // Inside the liquid reveal: Neon Acid-Lime Football Tactical Grid + Hex Ball + Pass Vectors!
-        lctx.fillStyle="rgba(18,28,10,0.68)";
-        lctx.fillRect(0,0,W,H);
-        lctx.strokeStyle="rgba(210,255,0,0.65)";
-        lctx.lineWidth=1.2;
-        // Tactical pitch grid & center circle
-        for(let gx=24;gx<W;gx+=36){ lctx.beginPath(); lctx.moveTo(gx,0); lctx.lineTo(gx,H); lctx.stroke(); }
-        for(let gy=24;gy<H;gy+=36){ lctx.beginPath(); lctx.moveTo(0,gy); lctx.lineTo(W,gy); lctx.stroke(); }
-        lctx.beginPath(); lctx.arc(W/2,H*0.42,Math.min(W,H)*0.24,0,Math.PI*2); lctx.strokeStyle="#D2FF00"; lctx.lineWidth=2; lctx.stroke();
-        // Passing vectors & xG nodes
-        lctx.beginPath(); lctx.moveTo(W*0.18,H*0.75); lctx.quadraticCurveTo(W*0.5,H*0.2,W*0.84,H*0.32); lctx.strokeStyle="#22D3EE"; lctx.lineWidth=2.5; lctx.stroke();
-        lctx.fillStyle="#D2FF00"; lctx.font="700 11px 'JetBrains Mono'";
-        lctx.fillText("PLAYMAKER xG VISION // #17",20,H*0.42-6);
+
+        // 2) Draw organic arched liquid wave rising from bottom to top as user scrolls (or hovers wipe)!
+        if(waveReveal>0.005){
+          const eased=waveReveal<0.5?2*waveReveal*waveReveal:1-Math.pow(-2*waveReveal+2,2)/2;
+          const baseLineY=H*(1.08-eased*1.24);
+          const amp=Math.sin(eased*Math.PI)*78;
+          lctx.fillStyle="#ffffff";
+          lctx.beginPath();
+          lctx.moveTo(0,H+40);
+          lctx.lineTo(0,baseLineY);
+          for(let x=0;x<=W;x+=32){
+            const arch=-Math.sin((x/W)*Math.PI)*amp;
+            const ripple=Math.sin(x*0.009+t*2.4)*18*Math.sin(eased*Math.PI)+Math.cos(x*0.016-t*1.8)*10*Math.sin(eased*Math.PI);
+            lctx.lineTo(x,baseLineY+arch+ripple);
+          }
+          lctx.lineTo(W,H+40);
+          lctx.closePath();
+          lctx.fill();
+        }
+
+        // 3) Composite the REAL hidden Champions Trophy Stadium image strictly inside the liquid mask!
+        lctx.globalCompositeOperation="source-in";
+        const trophyZoom=1.14-waveReveal*0.14;
+        drawCover(lctx,trophyPhoto,W,H,trophyZoom);
         lctx.restore();
       }
     }
@@ -1208,8 +1194,8 @@ function initMotion(){
   };
   requestAnimationFrame(animLoop);
 
-  // 4. Full-Screen Scroll-Scrubbed Portal Reveal: Hidden Trophy Stadium Expands Edge-to-Edge on Scroll!
-  const trophyLayer=$("#trophyLayer"), trophyImg=$("#trophyImg"), portalRing=$("#portalRing"), trophyHud=$("#trophyHud");
+  // 4. Scroll-Scrubbed Driver (updates scrollProgress for the organic liquid wave + signature draw!)
+  const trophyHud=$("#trophyHud");
   const splitPanels=document.querySelectorAll(".split-panel");
   const updateScrollFX=()=>{
     const sy=window.scrollY;
@@ -1221,46 +1207,22 @@ function initMotion(){
     if(stage&&heroEl){
       const maxS=Math.max(1,stage.offsetHeight-window.innerHeight);
       const p=Math.max(0,Math.min(1,sy/maxS));
+      scrollProgress=p;
       if(pctTag) pctTag.textContent=`TROPHY REVEAL · ${Math.round(p*100)}%`;
 
-      // Base full-screen KDB image zooms slightly & dims as portal opens
+      // Base full-screen KDB image zooms gently as the liquid wave rises over him
       if(heroImg){
-        const kScale=(1+p*0.16).toFixed(3);
-        const kBright=(0.82-p*0.38).toFixed(2);
-        heroImg.style.transform=`scale(${kScale})`;
-        heroImg.style.filter=`contrast(1.08) saturate(1.08) brightness(${kBright})`;
+        heroImg.style.transform=`scale(${(1+p*0.14).toFixed(3)})`;
       }
 
-      // HIDDEN Trophy Stadium Image expands from 0% -> 130% circle via scroll scrub!
-      const revealP=Math.max(0,Math.min(1,p/0.78));
-      const easedReveal=revealP<0.5?2*revealP*revealP:1-Math.pow(-2*revealP+2,2)/2;
-      const radiusPct=(easedReveal*132).toFixed(2);
-      if(trophyLayer){
-        trophyLayer.style.clipPath=`circle(${radiusPct}% at 50% 52%)`;
-        trophyLayer.style.webkitClipPath=`circle(${radiusPct}% at 50% 52%)`;
-      }
-      if(trophyImg){
-        // Dramatic IMAX camera pull-back zoom (1.28 -> 1.0) as the trophy becomes visible
-        const tScale=(1.28-easedReveal*0.28).toFixed(3);
-        trophyImg.style.transform=`scale(${tScale})`;
-      }
-      // Glowing Acid-Volt Portal Ring synced to exact expanding circle diameter
-      if(portalRing){
-        const diag=Math.hypot(window.innerWidth,window.innerHeight);
-        const diam=easedReveal*diag*1.32;
-        portalRing.style.width=`${diam.toFixed(0)}px`;
-        portalRing.style.height=`${diam.toFixed(0)}px`;
-        portalRing.style.opacity=(p>0.01&&p<0.78)?Math.min(1,Math.sin(revealP*Math.PI)*1.25).toFixed(2):"0";
-      }
-
-      // Trophy HUD + Neon-Lime Signature draws stroke-by-stroke once trophy is visible (50% -> 96%)
+      // Trophy HUD + Neon-Lime Signature draws stroke-by-stroke once trophy wave covers the screen (52% -> 96%)
       if(trophyHud){
-        const hudOp=Math.max(0,Math.min(1,(p-0.46)/0.22));
+        const hudOp=Math.max(0,Math.min(1,(p-0.48)/0.22));
         trophyHud.style.opacity=hudOp.toFixed(2);
         trophyHud.style.transform=`translate(-50%,calc(-50% + ${((1-hudOp)*22).toFixed(1)}px))`;
       }
       if(sigPath&&sigLen){
-        const sp=Math.max(0,Math.min(1,(p-0.50)/0.44));
+        const sp=Math.max(0,Math.min(1,(p-0.52)/0.44));
         sigPath.style.strokeDashoffset=(sigLen*(1-sp)).toFixed(1);
       }
 
