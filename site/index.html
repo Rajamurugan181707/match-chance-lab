@@ -574,6 +574,23 @@ input[type=range]{width:100%;accent-color:var(--volt);height:28px}
 .score-row b{display:block;font-family:var(--disp);font-size:26px;color:var(--volt)}
 .score-row span{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
 
+/* Group Stage & Penalty Shootout Lab Styles */
+.pen-board{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;margin:16px 0;text-align:center}
+@media(max-width:640px){.pen-board{grid-template-columns:1fr}}
+.pen-kicks{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.pen-dot{
+  width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:13px;font-weight:700;border:1px solid var(--line2);background:#0C0E13;
+}
+.pen-dot.hit{background:rgba(210,255,0,0.2);border-color:var(--volt);color:var(--volt)}
+.pen-dot.miss{background:rgba(255,92,57,0.2);border-color:var(--b);color:var(--b)}
+.era-picks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+@media(max-width:760px){.era-picks{grid-template-columns:repeat(2,1fr)}}
+.qual-badge{
+  display:inline-block;padding:2px 7px;border-radius:4px;font-size:10px;font-weight:700;
+  background:rgba(210,255,0,0.18);color:var(--volt);margin-left:6px;
+}
+
 /* Charts & Learn */
 .chart{width:100%;height:auto;display:block}
 .chart text{fill:#D4DAE3;font-family:var(--mono)}
@@ -621,10 +638,12 @@ footer p{max-width:none;color:var(--muted)}
       <a href="#h2h">H2H</a>
       <a href="#pitch">Pitch Map</a>
       <a href="#live">Live 90'</a>
+      <a href="#group">Group Sim</a>
       <a href="#bracket">Cup Sim</a>
-      <a href="#game">Forecaster</a>
+      <a href="#shootout">Penalties</a>
+      <a href="#era">Era Compare</a>
+      <a href="#game">Game</a>
       <a href="#rank">Rankings</a>
-      <a href="#hof">Hall of Fame</a>
     </nav>
     <button id="fx-toggle" class="fx-btn" type="button" title="Switch 3D Vanta Background">
       <span>FX:</span><span id="fx-label">3D Net</span>
@@ -766,6 +785,7 @@ footer p{max-width:none;color:var(--muted)}
         <button class="btn" data-venue="a" aria-pressed="false" id="vA">Team A at home</button>
         <button class="btn" data-venue="b" aria-pressed="false" id="vB">Team B at home</button>
         <button class="btn" id="swap" type="button">Swap teams</button>
+        <button class="btn" id="randMatch" type="button">Random Matchup</button>
         <button class="btn" id="copyReport" type="button" style="margin-left:auto">Copy Match Telemetry</button>
       </div>
       <div class="bars" id="bars" aria-live="polite"></div>
@@ -884,10 +904,36 @@ footer p{max-width:none;color:var(--muted)}
   </div>
 </section>
 
-<!-- 03C: 8-TEAM KNOCKOUT CUP BRACKET SIMULATOR -->
+<!-- 03C: 4-TEAM WORLD CUP GROUP STAGE SIMULATOR -->
+<section id="group" aria-labelledby="groupH">
+  <div class="sec-head">
+    <div><span class="sec-num">05 // ROUND-ROBIN ENGINE</span><h2 id="groupH">4-Team World Cup Group Simulator</h2></div>
+  </div>
+  <p>Simulate a full 6-match World Cup group stage with points, goal difference, and top-2 qualification — or run 1,000 groups to see exact qualification probabilities.</p>
+  <div class="card reveal-card">
+    <div class="hd"><span class="t">Group Stage Table &amp; Fixtures</span><span class="hint">Top 2 nations qualify for knockouts</span></div>
+    <div class="bd">
+      <div class="era-picks">
+        <label class="f">Pot 1<select id="grp0"></select></label>
+        <label class="f">Pot 2<select id="grp1"></select></label>
+        <label class="f">Pot 3<select id="grp2"></select></label>
+        <label class="f">Pot 4<select id="grp3"></select></label>
+      </div>
+      <div class="seg" style="margin-top:0">
+        <button class="btn primary" id="grpRun1" type="button">Simulate 1 Group</button>
+        <button class="btn" id="grpRun1000" type="button">Simulate 1,000 Groups (Qualify %)</button>
+        <button class="btn" id="grpDeath" type="button">Group of Death</button>
+        <button class="btn" id="grpRand" type="button">Random 4</button>
+      </div>
+      <div id="grpOutput" style="margin-top:16px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03D: 8-TEAM KNOCKOUT CUP BRACKET SIMULATOR -->
 <section id="bracket" aria-labelledby="bracketH">
   <div class="sec-head">
-    <div><span class="sec-num">05 // KNOCKOUT TOURNAMENT ENGINE</span><h2 id="bracketH">8-Team Knockout Cup Simulator</h2></div>
+    <div><span class="sec-num">06 // KNOCKOUT TOURNAMENT ENGINE</span><h2 id="bracketH">8-Team Knockout Cup Simulator</h2></div>
   </div>
   <p>Simulate a full Quarterfinals → Semifinals → Final knockout tournament with Extra Time &amp; Penalty Shootout tiebreakers, or run 1,000 full cups to compute each nation's exact title probability.</p>
   <div class="card reveal-card">
@@ -901,6 +947,54 @@ footer p{max-width:none;color:var(--muted)}
         <button class="btn" id="cupRandom" type="button">Random 8</button>
       </div>
       <div id="cupOutput"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03E: INTERACTIVE PENALTY SHOOTOUT LAB -->
+<section id="shootout" aria-labelledby="penH">
+  <div class="sec-head">
+    <div><span class="sec-num">07 // NERVE &amp; VARIANCE LAB</span><h2 id="penH">Penalty Shootout Simulator</h2></div>
+  </div>
+  <p>Using both selected teams' real all-time international penalty shootout record (from <code>shootouts.csv</code>) and Elo composure, play a 5-kick + sudden-death shootout kick by kick or run 1,000 shootouts.</p>
+  <div class="card reveal-card">
+    <div class="hd"><span class="t" id="penTitle">Penalty Shootout</span><span class="hint" id="penHistHint">Real shootout history loaded</span></div>
+    <div class="bd">
+      <div class="seg" style="margin-top:0">
+        <button class="btn primary" id="penKick" type="button">Kick Next Penalty</button>
+        <button class="btn" id="penFull" type="button">Finish Shootout</button>
+        <button class="btn" id="penReset" type="button">Reset</button>
+        <button class="btn" id="penSim1000" type="button">Simulate 1,000 Shootouts</button>
+      </div>
+      <div class="pen-board" id="penBoard"></div>
+      <div id="penStatus" style="text-align:center;font-family:var(--mono);font-size:13px;color:var(--volt)"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03F: 4-NATION ELO ERA COMPARATOR (1990-2026) -->
+<section id="era" aria-labelledby="eraH">
+  <div class="sec-head">
+    <div><span class="sec-num">08 // MULTI-NATION TRAJECTORY</span><h2 id="eraH">4-Nation Elo Era Comparator (1990–2026)</h2></div>
+  </div>
+  <p>Overlay up to four national teams across 36 years of Elo history to compare golden generations, World Cup peaks, and rebuilds side by side.</p>
+  <div class="card reveal-card">
+    <div class="hd"><span class="t">Multi-Nation Elo Overlay</span><span class="hint">1990–2026 yearly Elo curve</span></div>
+    <div class="bd">
+      <div class="era-picks">
+        <label class="f" style="color:#D2FF00">Nation 1 (Volt)<select id="era0"></select></label>
+        <label class="f" style="color:#FF5C39">Nation 2 (Coral)<select id="era1"></select></label>
+        <label class="f" style="color:#22D3EE">Nation 3 (Cyan)<select id="era2"></select></label>
+        <label class="f" style="color:#C084FC">Nation 4 (Violet)<select id="era3"></select></label>
+      </div>
+      <div class="presets">
+        <button class="chip" type="button" data-era="Argentina|Brazil|France|Spain">SA vs Europe Giants</button>
+        <button class="chip" type="button" data-era="England|Germany|Italy|Portugal">European Titans</button>
+        <button class="chip" type="button" data-era="Belgium|Croatia|Netherlands|Morocco">Golden Generations</button>
+        <button class="chip" type="button" data-era="Japan|South Korea|United States|Mexico">Global Challengers</button>
+      </div>
+      <svg class="chart" id="eraSvg" viewBox="0 0 680 290" role="img" aria-label="4-Nation Elo comparison chart"></svg>
+      <div class="legend" id="eraLegend"></div>
     </div>
   </div>
 </section>
@@ -1303,6 +1397,13 @@ function init(){
   ["#ta","#tb"].forEach(s=>$(s).addEventListener("change",predict));
   document.querySelectorAll("[data-venue]").forEach(b=>b.addEventListener("click",()=>{venue=b.dataset.venue;predict();}));
   $("#swap").addEventListener("click",()=>{const a=$("#ta").value;$("#ta").value=$("#tb").value;$("#tb").value=a;venue=venue==="a"?"b":venue==="b"?"a":"n";predict();});
+  $("#randMatch").addEventListener("click",()=>{
+    const pool=D.teams.slice(0,60);
+    const a=pool[Math.floor(Math.random()*pool.length)].name;
+    let b=pool[Math.floor(Math.random()*pool.length)].name;
+    while(b===a) b=pool[Math.floor(Math.random()*pool.length)].name;
+    $("#ta").value=a; $("#tb").value=b; venue=["n","a","b"][Math.floor(Math.random()*3)]; predict();
+  });
   $("#simBtn").addEventListener("click",()=>simulate(1000)); $("#sim1").addEventListener("click",()=>simulate(1));
   $("#pmHeat").addEventListener("click",()=>{pitchMode="heat";$("#pmHeat").setAttribute("aria-pressed","true");$("#pmShot").setAttribute("aria-pressed","false");renderPitch();});
   $("#pmShot").addEventListener("click",()=>{pitchMode="shot";$("#pmShot").setAttribute("aria-pressed","true");$("#pmHeat").setAttribute("aria-pressed","false");renderPitch();});
@@ -1352,7 +1453,47 @@ function init(){
   $("#cupRun1000").addEventListener("click",()=>runCup(1000));
   cupTeams=D.teams.slice(0,8).map(t=>t.name);
 
-  predict(); rankTable(); showTeam(D.teams[0].name); renderHOF(); runCup(1); learn(); calChart(); evalTable(); gameStart();
+  // 4-Team World Cup Group Simulator bindings
+  ["#grp0","#grp1","#grp2","#grp3"].forEach((s,i)=>{
+    $(s).innerHTML=opts;
+    const def=["Argentina","Germany","Japan","Morocco"];
+    $(s).value=TEAM[def[i]]?def[i]:D.teams[i].name;
+    $(s).addEventListener("change",()=>runGroup(1));
+  });
+  $("#grpRun1").addEventListener("click",()=>runGroup(1));
+  $("#grpRun1000").addEventListener("click",()=>runGroup(1000));
+  $("#grpDeath").addEventListener("click",()=>{
+    const d=["Spain","Brazil","Germany","Japan"];
+    d.forEach((n,i)=>{ if(TEAM[n]) $("#grp"+i).value=n; });
+    runGroup(1);
+  });
+  $("#grpRand").addEventListener("click",()=>{
+    const pool=D.teams.slice(0,48).map(t=>t.name);
+    for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
+    for(let i=0;i<4;i++) $("#grp"+i).value=pool[i];
+    runGroup(1);
+  });
+
+  // Penalty Shootout Lab bindings
+  $("#penKick").addEventListener("click",()=>penStep(false));
+  $("#penFull").addEventListener("click",()=>penStep(true));
+  $("#penReset").addEventListener("click",penReset);
+  $("#penSim1000").addEventListener("click",penSim1000);
+
+  // 4-Nation Elo Era Comparator bindings
+  ["#era0","#era1","#era2","#era3"].forEach((s,i)=>{
+    $(s).innerHTML=opts;
+    const def=["Argentina","Brazil","France","Spain"];
+    $(s).value=TEAM[def[i]]?def[i]:D.teams[i].name;
+    $(s).addEventListener("change",renderEraChart);
+  });
+  document.querySelectorAll("[data-era]").forEach(b=>b.addEventListener("click",()=>{
+    const arr=b.dataset.era.split("|");
+    arr.forEach((n,i)=>{ if(TEAM[n]) $("#era"+i).value=n; });
+    renderEraChart();
+  }));
+
+  predict(); rankTable(); showTeam(D.teams[0].name); renderHOF(); runGroup(1); runCup(1); renderEraChart(); learn(); calChart(); evalTable(); gameStart();
   $("#q").addEventListener("input",rankTable);
 }
 
@@ -1403,6 +1544,157 @@ function predict(){
   renderRadar(A,B);
   renderEloShift();
   renderLive90();
+  penReset();
+}
+
+/* ---------- 4-TEAM WORLD CUP GROUP STAGE SIMULATOR ---------- */
+function runGroup(iters){
+  const names=[0,1,2,3].map(i=>$("#grp"+i).value);
+  const out=$("#grpOutput");
+  if(new Set(names).size<4){ out.innerHTML=`<p style="color:var(--b)">Please pick 4 different nations.</p>`; return; }
+  const pairs=[[0,1],[2,3],[0,2],[1,3],[0,3],[1,2]];
+  const grids=pairs.map(([i,j])=>chances(TEAM[names[i]].rating-TEAM[names[j]].rating).g);
+  if(iters===1){
+    const tbl=names.map(n=>({n,p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0}));
+    const fix=[];
+    pairs.forEach(([i,j],idx)=>{
+      const [sA,sB]=sampleScore(grids[idx]);
+      fix.push([names[i],sA,sB,names[j]]);
+      tbl[i].p++; tbl[j].p++; tbl[i].gf+=sA; tbl[i].ga+=sB; tbl[j].gf+=sB; tbl[j].ga+=sA;
+      if(sA>sB){ tbl[i].w++; tbl[i].pts+=3; tbl[j].l++; }
+      else if(sB>sA){ tbl[j].w++; tbl[j].pts+=3; tbl[i].l++; }
+      else { tbl[i].d++; tbl[j].d++; tbl[i].pts++; tbl[j].pts++; }
+    });
+    tbl.sort((a,b)=>(b.pts-a.pts)||((b.gf-b.ga)-(a.gf-a.ga))||(b.gf-a.gf));
+    out.innerHTML=`
+      <div class="grid2">
+        <div class="scroll"><table><tr><th>Pos</th><th style="text-align:left">Nation</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr>`+
+          tbl.map((r,idx)=>`<tr${idx<2?' style="background:rgba(210,255,0,0.06)"':""}><td>${idx+1}</td><td style="text-align:left;font-weight:700;color:#fff">${r.n}${idx<2?'<span class="qual-badge">Q</span>':""}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.gf-r.ga>=0?"+":""}${r.gf-r.ga}</td><td style="color:var(--volt);font-weight:700">${r.pts}</td></tr>`).join("")+`</table></div>
+        <div class="scroll"><table><tr><th style="text-align:left">Group Fixtures</th><th>Score</th></tr>`+
+          fix.map(f=>`<tr><td style="text-align:left">${f[0]} vs ${f[3]}</td><td style="color:var(--volt);font-weight:700">${f[1]} – ${f[2]}</td></tr>`).join("")+`</table></div>
+      </div>`;
+  } else {
+    const stat=names.map(n=>({n,first:0,qual:0,pts:0}));
+    for(let k=0;k<iters;k++){
+      const pts=[0,0,0,0], gd=[0,0,0,0], gf=[0,0,0,0];
+      pairs.forEach(([i,j],idx)=>{
+        const [sA,sB]=sampleScore(grids[idx]);
+        gf[i]+=sA; gf[j]+=sB; gd[i]+=sA-sB; gd[j]+=sB-sA;
+        if(sA>sB) pts[i]+=3; else if(sB>sA) pts[j]+=3; else { pts[i]++; pts[j]++; }
+      });
+      const ord=[0,1,2,3].sort((a,b)=>(pts[b]-pts[a])||(gd[b]-gd[a])||(gf[b]-gf[a]));
+      stat[ord[0]].first++; stat[ord[0]].qual++; stat[ord[1]].qual++;
+      for(let i=0;i<4;i++) stat[i].pts+=pts[i];
+    }
+    stat.sort((a,b)=>b.qual-a.qual);
+    out.innerHTML=`<div class="scroll"><table><tr><th>#</th><th style="text-align:left">Nation</th><th>Elo</th><th>Avg Pts</th><th>Win Group</th><th style="color:var(--volt)">Qualify (Top 2)</th></tr>`+
+      stat.map((s,i)=>`<tr><td>${i+1}</td><td style="text-align:left;font-weight:700;color:#fff">${s.n}</td><td>${fmt(TEAM[s.n].rating)}</td><td>${(s.pts/iters).toFixed(2)}</td><td>${pc(s.first/iters,1)}</td><td style="color:var(--volt);font-weight:700">${pc(s.qual/iters,1)}</td></tr>`).join("")+`</table></div>`;
+  }
+}
+
+/* ---------- PENALTY SHOOTOUT LAB ---------- */
+const PEN={kA:[],kB:[],turn:0,over:false};
+function penConvProb(t){
+  // Base international conversion ~75.5%, nudged by real shootout record & Elo
+  const [w,l]=t.pen||[0,0];
+  const histNudge=(w+l>=3)?((w/(w+l)-0.5)*0.07):0;
+  const eloNudge=((t.rating-1600)/4000);
+  return Math.max(0.66,Math.min(0.84,0.755+histNudge+eloNudge));
+}
+function penReset(){
+  PEN.kA=[]; PEN.kB=[]; PEN.turn=0; PEN.over=false;
+  if(!current) return;
+  const {A,B}=current;
+  const [wa,la]=A.pen||[0,0], [wb,lb]=B.pen||[0,0];
+  $("#penTitle").textContent=`Penalty Shootout: ${A.name} vs ${B.name}`;
+  $("#penHistHint").textContent=`All-time shootouts: ${A.name} ${wa}W-${la}L · ${B.name} ${wb}W-${lb}L`;
+  renderPenBoard("Ready — click 'Kick Next Penalty' to begin 5-round shootout.");
+}
+function penCheckOver(){
+  const sA=PEN.kA.filter(Boolean).length, sB=PEN.kB.filter(Boolean).length;
+  const nA=PEN.kA.length, nB=PEN.kB.length;
+  if(nA<=5&&nB<=5){
+    if(sA>sB+(5-nB)) return current.A.name;
+    if(sB>sA+(5-nA)) return current.B.name;
+    return null;
+  }
+  if(nA===nB&&sA!==sB) return sA>sB?current.A.name:current.B.name;
+  return null;
+}
+function penStep(finishAll){
+  if(!current) return;
+  if(PEN.over) penReset();
+  const {A,B}=current, pA=penConvProb(A), pB=penConvProb(B);
+  const doOne=()=>{
+    if(PEN.turn%2===0) PEN.kA.push(Math.random()<pA);
+    else PEN.kB.push(Math.random()<pB);
+    PEN.turn++;
+    const w=penCheckOver();
+    if(w){ PEN.over=true; return w; }
+    return null;
+  };
+  let winner=null;
+  if(finishAll){ while(!winner&&PEN.turn<40) winner=doOne(); }
+  else { winner=doOne(); }
+  const sA=PEN.kA.filter(Boolean).length, sB=PEN.kB.filter(Boolean).length;
+  const msg=winner?`${winner.toUpperCase()} WINS THE SHOOTOUT ${sA} – ${sB}!`
+    :(PEN.kA.length>=5&&PEN.kB.length>=5?`SUDDEN DEATH · Round ${Math.floor(PEN.turn/2)+1}`:`Round ${Math.min(5,Math.floor(PEN.turn/2)+1)} of 5 · Next kick: ${PEN.turn%2===0?A.name:B.name}`);
+  renderPenBoard(msg);
+}
+function renderPenBoard(msg){
+  if(!current) return;
+  const {A,B}=current;
+  const sA=PEN.kA.filter(Boolean).length, sB=PEN.kB.filter(Boolean).length;
+  const dots=arr=>Array.from({length:Math.max(5,arr.length)},(_,i)=>{
+    if(i>=arr.length) return `<span class="pen-dot">·</span>`;
+    return `<span class="pen-dot ${arr[i]?"hit":"miss"}">${arr[i]?"✓":"✕"}</span>`;
+  }).join("");
+  $("#penBoard").innerHTML=`
+    <div><div style="font-family:var(--disp);font-size:24px;font-weight:800;color:var(--volt)">${A.name}</div><div class="pen-kicks">${dots(PEN.kA)}</div></div>
+    <div style="font-family:var(--disp);font-size:48px;font-weight:900;font-style:italic;color:#fff">${sA} – ${sB}</div>
+    <div><div style="font-family:var(--disp);font-size:24px;font-weight:800;color:var(--b)">${B.name}</div><div class="pen-kicks">${dots(PEN.kB)}</div></div>`;
+  $("#penStatus").textContent=msg;
+}
+function penSim1000(){
+  if(!current) return;
+  const {A,B}=current, pA=penConvProb(A), pB=penConvProb(B);
+  let wA=0;
+  for(let k=0;k<1000;k++){
+    let a=0,b=0;
+    for(let r=0;r<5;r++){
+      if(Math.random()<pA) a++;
+      if(a>b+(5-r)||b>a+(4-r)) break;
+      if(Math.random()<pB) b++;
+      if(a>b+(4-r)||b>a+(4-r)) break;
+    }
+    while(a===b){ if(Math.random()<pA) a++; if(Math.random()<pB) b++; }
+    if(a>b) wA++;
+  }
+  $("#penStatus").textContent=`1,000 Shootouts Simulated: ${A.name} won ${pc(wA/1000,1)} (${wA}) vs ${B.name} ${pc((1000-wA)/1000,1)} (${1000-wA}) · Conversion rates ${(pA*100).toFixed(1)}% vs ${(pB*100).toFixed(1)}%`;
+}
+
+/* ---------- 4-NATION ELO ERA COMPARATOR (1990-2026) ---------- */
+function renderEraChart(){
+  const cols=["#D2FF00","#FF5C39","#22D3EE","#C084FC"];
+  const picked=[0,1,2,3].map(i=>TEAM[$("#era"+i).value]).filter(Boolean);
+  if(!picked.length) return;
+  const W=680, H=290, L=52, R=18, T=16, B=34;
+  const allY=picked.flatMap(t=>t.hist.map(p=>p[1]));
+  const lo=Math.floor((Math.min(...allY)-40)/100)*100, hi=Math.ceil((Math.max(...allY)+40)/100)*100;
+  const x0=1990, x1=Number(D.updated.slice(0,4));
+  const x=yr=>L+(W-L-R)*((yr-x0)/Math.max(1,x1-x0)), y=v=>T+(H-T-B)*(1-(v-lo)/Math.max(1,hi-lo));
+  let svg="";
+  for(let v=lo;v<=hi;v+=Math.max(100,Math.round((hi-lo)/5/100)*100))
+    svg+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,0.08)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="11">${v}</text>`;
+  for(let yr=1990;yr<=x1;yr+=5) svg+=`<text x="${x(yr)}" y="${H-10}" text-anchor="middle" font-size="11">${yr}</text>`;
+  picked.forEach((t,idx)=>{
+    const pts=t.hist.map(p=>`${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join(" ");
+    svg+=`<polyline fill="none" stroke="${cols[idx]}" stroke-width="2.6" stroke-linejoin="round" points="${pts}"/>`;
+    const last=t.hist[t.hist.length-1];
+    if(last) svg+=`<circle cx="${x(last[0]).toFixed(1)}" cy="${y(last[1]).toFixed(1)}" r="4.5" fill="${cols[idx]}" stroke="#08090B" stroke-width="1.5"/>`;
+  });
+  $("#eraSvg").innerHTML=svg;
+  $("#eraLegend").innerHTML=picked.map((t,i)=>`<span><i class="sw" style="border-color:${cols[i]}"></i>${t.name} (now ${fmt(t.rating)} · peak ${fmt(t.best[1])} in ${t.best[0].slice(0,4)})</span>`).join("");
 }
 
 /* ---------- WHAT-IF ELO RATING SHIFT CALCULATOR ---------- */
