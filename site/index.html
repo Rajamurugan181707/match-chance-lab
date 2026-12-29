@@ -653,16 +653,16 @@ footer p{max-width:none;color:var(--muted)}
       <span class="brand-sub">Match Chance Lab · 1872–2026</span>
     </a>
     <nav class="nav-links" aria-label="Primary">
-      <a href="#matchday">Live Feed</a>
+      <a href="#matchday">Live</a>
       <a href="#leagues">Leagues</a>
+      <a href="#clublab">Club Lab</a>
+      <a href="#scorers">Golden Boot</a>
       <a href="#predict">Match Lab</a>
       <a href="#h2h">H2H</a>
-      <a href="#pitch">Pitch Map</a>
-      <a href="#live">Live 90'</a>
-      <a href="#group">Group Sim</a>
-      <a href="#bracket">Cup Sim</a>
-      <a href="#shootout">Penalties</a>
-      <a href="#era">Era Compare</a>
+      <a href="#tactics">Tactics</a>
+      <a href="#bracket">WC Sim</a>
+      <a href="#confed">World Map</a>
+      <a href="#game">Game</a>
     </nav>
     <button id="fx-toggle" class="fx-btn" type="button" title="Switch 3D Vanta Background">
       <span>FX:</span><span id="fx-label">3D Net</span>
@@ -834,6 +834,58 @@ footer p{max-width:none;color:var(--muted)}
   </div>
 </section>
 
+<!-- 00C: CLUB-VS-CLUB MATCH PREDICTOR (POWERED BY LIVE 6-LEAGUE STANDINGS) -->
+<section id="clublab" aria-labelledby="clubH">
+  <div class="sec-head">
+    <div><span class="sec-num">00C // LIVE CLUB ENGINE</span><h2 id="clubH">Club-vs-Club Match Predictor</h2></div>
+  </div>
+  <p>Pit any club from the Premier League, La Liga, Serie A, Bundesliga, Ligue 1, or Champions League against another using their live 2026–27 Goals For, Goals Against, and PPG strength.</p>
+  <div class="card reveal-card">
+    <div class="hd"><span class="t">Cross-League Club Matchup</span><span class="hint" id="clubPoolHint">Loading clubs across Europe...</span></div>
+    <div class="bd">
+      <div class="pick">
+        <label class="f">Club A (Volt)<select id="clubA"></select></label>
+        <span class="vs" aria-hidden="true">VS</span>
+        <label class="f">Club B (Coral)<select id="clubB"></select></label>
+      </div>
+      <div class="seg">
+        <button class="btn" data-cven="n" aria-pressed="true" type="button">Neutral</button>
+        <button class="btn" data-cven="a" aria-pressed="false" type="button">Club A Home</button>
+        <button class="btn" data-cven="b" aria-pressed="false" type="button">Club B Home</button>
+        <button class="btn primary" id="clubSimBtn" type="button">Simulate 1,000 Club Matches</button>
+      </div>
+      <div class="bars" id="clubBars"></div>
+      <div class="markets" id="clubMarkets"></div>
+      <div class="sim" id="clubSimOut"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 00D: LIVE GOLDEN BOOT & PLAYMAKER LEADERS -->
+<section id="scorers" aria-labelledby="scH">
+  <div class="sec-head">
+    <div><span class="sec-num">00D // GOLDEN BOOT &amp; PLAYMAKERS</span><h2 id="scH">Live Top Scorers &amp; Assist Leaders</h2></div>
+  </div>
+  <p>Real-time top goalscorers and assist leaders across Europe's major domestic leagues and the UEFA Champions League.</p>
+  <div class="card reveal-card">
+    <div class="hd"><span class="t" id="scTitle">Premier League Leaders</span><span class="hint" id="scHint">Loading leaders...</span></div>
+    <div class="bd">
+      <div class="presets" id="scTabs">
+        <button class="chip" type="button" data-sc="eng.1" style="border-color:var(--volt);color:var(--volt)">Premier League</button>
+        <button class="chip" type="button" data-sc="esp.1">La Liga</button>
+        <button class="chip" type="button" data-sc="ita.1">Serie A</button>
+        <button class="chip" type="button" data-sc="ger.1">Bundesliga</button>
+        <button class="chip" type="button" data-sc="fra.1">Ligue 1</button>
+        <button class="chip" type="button" data-sc="uefa.champions">Champions League</button>
+      </div>
+      <div class="grid2">
+        <div class="scroll"><h3 style="margin-bottom:8px;color:var(--volt)">Top Goalscorers</h3><table id="scGoalsTable"></table></div>
+        <div class="scroll"><h3 style="margin-bottom:8px;color:var(--cyan)">Top Assists</h3><table id="scAssistsTable"></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 01: MATCH CHANCES + EXTENDED PROBABILITY MARKETS -->
 <section id="predict" aria-labelledby="predictH">
   <div class="sec-head">
@@ -854,6 +906,7 @@ footer p{max-width:none;color:var(--muted)}
         <button class="btn" data-venue="b" aria-pressed="false" id="vB">Team B at home</button>
         <button class="btn" id="swap" type="button">Swap teams</button>
         <button class="btn" id="randMatch" type="button">Random Matchup</button>
+        <button class="btn" id="dlPngCard" type="button">Download PNG Card</button>
         <button class="btn" id="copyReport" type="button" style="margin-left:auto">Copy Match Telemetry</button>
       </div>
       <div class="bars" id="bars" aria-live="polite"></div>
@@ -943,6 +996,39 @@ footer p{max-width:none;color:var(--muted)}
   </div>
 </section>
 
+<!-- 03A2: INTERACTIVE TACTICAL FORMATION & PLAYBOOK BOARD -->
+<section id="tactics" aria-labelledby="tacH">
+  <div class="sec-head">
+    <div><span class="sec-num">03B // TACTICAL PLAYBOOK BOARD</span><h2 id="tacH">Formation, Pressing Line &amp; Passing Lanes</h2></div>
+  </div>
+  <p>Switch formations, slide the defensive pressing height from Low Block to High Gegenpress, and adjust attacking width to visualize live passing triangles and pitch occupation.</p>
+  <div class="card reveal-card">
+    <div class="hd"><span class="t" id="tacTitle">Tactical Shape: 4-3-3</span><span class="hint" id="tacMeta">Pressing Height: 58% · Width: 65%</span></div>
+    <div class="bd">
+      <div class="live-controls">
+        <label class="f">Formation
+          <select id="tacForm">
+            <option value="4-3-3">4-3-3 (High Press / Wing Play)</option>
+            <option value="4-2-3-1">4-2-3-1 (Double Pivot Control)</option>
+            <option value="3-5-2">3-5-2 (Wing-Back Overload)</option>
+            <option value="4-4-2">4-4-2 (Classic Two-Striker)</option>
+            <option value="3-4-3">3-4-3 (Box Midfield Attack)</option>
+          </select>
+        </label>
+        <label class="f">Pressing Height: <strong id="tacPressOut" style="color:var(--volt)">58%</strong>
+          <input type="range" id="tacPress" min="20" max="90" value="58">
+        </label>
+        <label class="f">Attacking Width: <strong id="tacWidthOut" style="color:var(--cyan)">65%</strong>
+          <input type="range" id="tacWidth" min="35" max="95" value="65">
+        </label>
+      </div>
+      <div class="pitch-wrap">
+        <svg class="pitch-svg" id="tacPitchSvg" viewBox="0 0 680 440" role="img" aria-label="Interactive tactical formation board"></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 03B: LIVE MINUTE-BY-MINUTE WIN PROBABILITY ENGINE (0' -> 90') -->
 <section id="live" aria-labelledby="liveH">
   <div class="sec-head">
@@ -998,21 +1084,22 @@ footer p{max-width:none;color:var(--muted)}
   </div>
 </section>
 
-<!-- 03D: 8-TEAM KNOCKOUT CUP BRACKET SIMULATOR -->
+<!-- 03D: 8-TEAM & 16-TEAM WORLD CUP KNOCKOUT BRACKET SIMULATOR -->
 <section id="bracket" aria-labelledby="bracketH">
   <div class="sec-head">
-    <div><span class="sec-num">06 // KNOCKOUT TOURNAMENT ENGINE</span><h2 id="bracketH">8-Team Knockout Cup Simulator</h2></div>
+    <div><span class="sec-num">06 // KNOCKOUT TOURNAMENT ENGINE</span><h2 id="bracketH">8-Team &amp; 16-Team World Cup Simulator</h2></div>
   </div>
-  <p>Simulate a full Quarterfinals → Semifinals → Final knockout tournament with Extra Time &amp; Penalty Shootout tiebreakers, or run 1,000 full cups to compute each nation's exact title probability.</p>
+  <p>Simulate an 8-team cup or a full **16-Team World Cup Knockout** (Round of 16 → Quarterfinals → Semifinals → Final) with penalty shootouts on draws, or run 1,000 tournaments for exact title odds.</p>
   <div class="card reveal-card">
-    <div class="hd"><span class="t">Knockout Cup Bracket</span><span class="hint">Neutral-ground knockout · penalties on draw</span></div>
+    <div class="hd"><span class="t" id="cupTitle">Knockout Cup Bracket</span><span class="hint">Neutral-ground knockout · penalties on draw</span></div>
     <div class="bd">
       <div class="seg" style="margin-top:0">
         <button class="btn primary" id="cupRun1" type="button">Simulate 1 Cup</button>
         <button class="btn" id="cupRun1000" type="button">Simulate 1,000 Cups (Title Odds)</button>
+        <button class="btn" id="cupMode16" type="button">16-Team World Cup (R16)</button>
         <button class="btn" id="cupTop8" type="button">Top 8 Elo</button>
         <button class="btn" id="cupGiants" type="button">World Cup Giants</button>
-        <button class="btn" id="cupRandom" type="button">Random 8</button>
+        <button class="btn" id="cupRandom" type="button">Random Draw</button>
       </div>
       <div id="cupOutput"></div>
     </div>
@@ -1063,6 +1150,28 @@ footer p{max-width:none;color:var(--muted)}
       </div>
       <svg class="chart" id="eraSvg" viewBox="0 0 680 290" role="img" aria-label="4-Nation Elo comparison chart"></svg>
       <div class="legend" id="eraLegend"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03G: WORLD ELO MAP & CONFEDERATION POWER BATTLE -->
+<section id="confed" aria-labelledby="confedH">
+  <div class="sec-head">
+    <div><span class="sec-num">09 // GLOBAL POWER MAP</span><h2 id="confedH">World Elo Map &amp; Confederation Battle</h2></div>
+  </div>
+  <p>Compare football dominance across all six FIFA confederations (**UEFA, CONMEBOL, CAF, AFC, CONCACAF, OFC**) by Top-10 average Elo, #1 regional powerhouse, and clickable regional leaderboards.</p>
+  <div class="grid2">
+    <div class="card reveal-card">
+      <div class="hd"><span class="t">Global Confederation Elo Heatmap</span><span class="hint">Click any region to inspect Top 10</span></div>
+      <div class="bd">
+        <svg class="chart" id="worldMapSvg" viewBox="0 0 640 340" role="img" aria-label="Interactive world football confederation Elo map"></svg>
+      </div>
+    </div>
+    <div class="card reveal-card">
+      <div class="hd"><span class="t" id="confedTitle">UEFA Top 10 Nations</span><span class="hint" id="confedAvgHint">Avg Top-10 Elo</span></div>
+      <div class="bd scroll" style="max-height:360px;overflow:auto">
+        <table id="confedTable"></table>
+      </div>
     </div>
   </div>
 </section>
@@ -1506,16 +1615,18 @@ function init(){
   // Live 90' Win Probability bindings
   ["#liveMin","#liveGA","#liveGB"].forEach(s=>$(s).addEventListener("input",renderLive90));
 
-  // 8-Team Knockout Cup Simulator bindings
+  // 8-Team & 16-Team Knockout Cup Simulator bindings
+  $("#cupMode16").addEventListener("click",()=>{ cupTeams=D.teams.slice(0,16).map(t=>t.name); runCup(1); });
   $("#cupTop8").addEventListener("click",()=>{ cupTeams=D.teams.slice(0,8).map(t=>t.name); runCup(1); });
   $("#cupGiants").addEventListener("click",()=>{
     const giants=["Argentina","France","Brazil","Spain","England","Germany","Portugal","Belgium"].filter(n=>TEAM[n]);
     cupTeams=giants.length===8?giants:D.teams.slice(0,8).map(t=>t.name); runCup(1);
   });
   $("#cupRandom").addEventListener("click",()=>{
-    const pool=D.teams.slice(0,48).map(t=>t.name);
+    const sz=cupTeams.length>=16?16:8;
+    const pool=D.teams.slice(0,64).map(t=>t.name);
     for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
-    cupTeams=pool.slice(0,8); runCup(1);
+    cupTeams=pool.slice(0,sz); runCup(1);
   });
   $("#cupRun1").addEventListener("click",()=>runCup(1));
   $("#cupRun1000").addEventListener("click",()=>runCup(1000));
@@ -1579,6 +1690,27 @@ function init(){
     loadLeagueStats(b.dataset.lg);
   }));
   loadLeagueStats("eng.1");
+
+  // Live Golden Boot & Assists bindings
+  $("#scTabs").querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
+    $("#scTabs").querySelectorAll(".chip").forEach(x=>{ x.style.borderColor=""; x.style.color=""; });
+    b.style.borderColor="var(--volt)"; b.style.color="var(--volt)";
+    loadLeagueLeaders(b.dataset.sc);
+  }));
+  loadLeagueLeaders("eng.1");
+
+  // Club-vs-Club Match Predictor bindings
+  initClubPredictor();
+
+  // Tactical Formation Board bindings
+  ["#tacForm","#tacPress","#tacWidth"].forEach(s=>$(s).addEventListener("input",renderTacticsBoard));
+  renderTacticsBoard();
+
+  // Download Shareable PNG Telemetry Card
+  $("#dlPngCard").addEventListener("click",downloadMatchPng);
+
+  // World Confederation Elo Map
+  renderWorldConfed("UEFA");
 
   predict(); rankTable(); showTeam(D.teams[0].name); renderHOF(); runGroup(1); runCup(1); renderEraChart(); learn(); calChart(); evalTable(); gameStart();
   $("#q").addEventListener("input",rankTable);
@@ -1989,22 +2121,45 @@ function playKnockout(nA,nB){
 }
 function runCup(iters){
   if(!cupTeams||cupTeams.length<8) return;
+  const is16=cupTeams.length>=16;
+  $("#cupTitle").textContent=is16?"16-Team World Cup Knockout (R16 → Final)":"8-Team Knockout Cup Bracket";
   const out=$("#cupOutput");
+  const box=m=>`<div class="br-match"><div class="br-row${m.win===m.a?" win":""}"><span>${m.a}</span><span>${m.sA}${m.pen&&m.win===m.a?" (P)":""}</span></div><div class="br-row${m.win===m.b?" win":""}"><span>${m.b}</span><span>${m.sB}${m.pen&&m.win===m.b?" (P)":""}</span></div></div>`;
   if(iters===1){
-    const qf=[[0,7],[3,4],[1,6],[2,5]].map(([i,j])=>playKnockout(cupTeams[i],cupTeams[j]));
-    const sf=[playKnockout(qf[0].win,qf[1].win),playKnockout(qf[2].win,qf[3].win)];
-    const fin=playKnockout(sf[0].win,sf[1].win);
-    const box=m=>`<div class="br-match"><div class="br-row${m.win===m.a?" win":""}"><span>${m.a}</span><span>${m.sA}${m.pen&&m.win===m.a?" (P)":""}</span></div><div class="br-row${m.win===m.b?" win":""}"><span>${m.b}</span><span>${m.sB}${m.pen&&m.win===m.b?" (P)":""}</span></div></div>`;
-    out.innerHTML=`
-      <div class="bracket-grid">
-        <div class="br-col"><div class="br-col-title">Quarterfinals</div>${qf.map(box).join("")}</div>
-        <div class="br-col"><div class="br-col-title">Semifinals</div>${sf.map(box).join("")}</div>
-        <div class="br-col"><div class="br-col-title">Final</div>${box(fin)}<div class="br-champ"><span style="font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.12em">SIMULATED CHAMPION</span><b>${fin.win}</b></div></div>
-      </div>`;
-  } else {
-    const stat={}; cupTeams.forEach(t=>stat[t]={sf:0,fin:0,win:0});
-    for(let k=0;k<iters;k++){
+    if(is16){
+      const r16=[[0,15],[7,8],[3,12],[4,11],[1,14],[6,9],[2,13],[5,10]].map(([i,j])=>playKnockout(cupTeams[i],cupTeams[j]));
+      const qf=[[0,1],[2,3],[4,5],[6,7]].map(([i,j])=>playKnockout(r16[i].win,r16[j].win));
+      const sf=[playKnockout(qf[0].win,qf[1].win),playKnockout(qf[2].win,qf[3].win)];
+      const fin=playKnockout(sf[0].win,sf[1].win);
+      out.innerHTML=`
+        <div class="bracket-grid" style="grid-template-columns:repeat(4,1fr)">
+          <div class="br-col"><div class="br-col-title">Round of 16</div>${r16.map(box).join("")}</div>
+          <div class="br-col"><div class="br-col-title">Quarterfinals</div>${qf.map(box).join("")}</div>
+          <div class="br-col"><div class="br-col-title">Semifinals</div>${sf.map(box).join("")}</div>
+          <div class="br-col"><div class="br-col-title">World Cup Final</div>${box(fin)}<div class="br-champ"><span style="font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.12em">WORLD CHAMPION</span><b>${fin.win}</b></div></div>
+        </div>`;
+    } else {
       const qf=[[0,7],[3,4],[1,6],[2,5]].map(([i,j])=>playKnockout(cupTeams[i],cupTeams[j]));
+      const sf=[playKnockout(qf[0].win,qf[1].win),playKnockout(qf[2].win,qf[3].win)];
+      const fin=playKnockout(sf[0].win,sf[1].win);
+      out.innerHTML=`
+        <div class="bracket-grid">
+          <div class="br-col"><div class="br-col-title">Quarterfinals</div>${qf.map(box).join("")}</div>
+          <div class="br-col"><div class="br-col-title">Semifinals</div>${sf.map(box).join("")}</div>
+          <div class="br-col"><div class="br-col-title">Final</div>${box(fin)}<div class="br-champ"><span style="font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.12em">SIMULATED CHAMPION</span><b>${fin.win}</b></div></div>
+        </div>`;
+    }
+  } else {
+    const stat={}; cupTeams.forEach(t=>stat[t]={qf:0,sf:0,fin:0,win:0});
+    for(let k=0;k<iters;k++){
+      let qf;
+      if(is16){
+        const r16=[[0,15],[7,8],[3,12],[4,11],[1,14],[6,9],[2,13],[5,10]].map(([i,j])=>playKnockout(cupTeams[i],cupTeams[j]));
+        r16.forEach(m=>stat[m.win].qf++);
+        qf=[[0,1],[2,3],[4,5],[6,7]].map(([i,j])=>playKnockout(r16[i].win,r16[j].win));
+      } else {
+        qf=[[0,7],[3,4],[1,6],[2,5]].map(([i,j])=>playKnockout(cupTeams[i],cupTeams[j]));
+      }
       qf.forEach(m=>stat[m.win].sf++);
       const sf=[playKnockout(qf[0].win,qf[1].win),playKnockout(qf[2].win,qf[3].win)];
       sf.forEach(m=>stat[m.win].fin++);
@@ -2012,9 +2167,239 @@ function runCup(iters){
       stat[fin.win].win++;
     }
     const rows=Object.entries(stat).sort((a,b)=>b[1].win-a[1].win);
-    out.innerHTML=`<div class="scroll" style="margin-top:14px"><table><tr><th>#</th><th style="text-align:left">Nation</th><th>Elo</th><th>Reach SF</th><th>Reach Final</th><th style="color:var(--volt)">Win Cup</th></tr>`+
-      rows.map(([t,s],i)=>`<tr><td>${i+1}</td><td style="text-align:left;font-weight:700;color:#fff">${t}</td><td>${fmt(TEAM[t].rating)}</td><td>${pc(s.sf/iters,1)}</td><td>${pc(s.fin/iters,1)}</td><td style="color:var(--volt);font-weight:700">${pc(s.win/iters,1)}</td></tr>`).join("")+`</table></div>`;
+    out.innerHTML=`<div class="scroll" style="margin-top:14px"><table><tr><th>#</th><th style="text-align:left">Nation</th><th>Elo</th>${is16?"<th>Reach QF</th>":""}<th>Reach SF</th><th>Reach Final</th><th style="color:var(--volt)">Win Cup</th></tr>`+
+      rows.map(([t,s],i)=>`<tr><td>${i+1}</td><td style="text-align:left;font-weight:700;color:#fff">${t}</td><td>${fmt(TEAM[t].rating)}</td>${is16?`<td>${pc(s.qf/iters,1)}</td>`:""}<td>${pc(s.sf/iters,1)}</td><td>${pc(s.fin/iters,1)}</td><td style="color:var(--volt);font-weight:700">${pc(s.win/iters,1)}</td></tr>`).join("")+`</table></div>`;
   }
+}
+
+/* ---------- 1. CLUB-VS-CLUB MATCH PREDICTOR (LIVE 6-LEAGUE CLUBS) ---------- */
+let allClubs=[], clubVenue="n";
+async function initClubPredictor(){
+  const codes=["eng.1","esp.1","ita.1","ger.1","fra.1"];
+  const loaded=await Promise.all(codes.map(async c=>{
+    try{
+      const r=await fetch(`/api/league-stats?league=${c}`);
+      if(r.ok){ const j=await r.json(); return (j.table||[]).map(t=>({...t,league:j.league})); }
+    }catch(_){}
+    return [];
+  }));
+  allClubs=loaded.flat().filter(c=>c.played>0);
+  if(!allClubs.length){
+    $("#clubPoolHint").textContent="Standings loading — select a league above first";
+    return;
+  }
+  allClubs.sort((a,b)=>b.ppg-a.ppg||b.gd-a.gd);
+  $("#clubPoolHint").textContent=`${allClubs.length} live European clubs loaded`;
+  const opts=allClubs.map((c,i)=>`<option value="${i}">${c.team} (${c.league} · ${c.ppg} PPG)</option>`).join("");
+  $("#clubA").innerHTML=opts; $("#clubB").innerHTML=opts;
+  $("#clubA").value="0"; $("#clubB").value=String(Math.min(1,allClubs.length-1));
+  ["#clubA","#clubB"].forEach(s=>$(s).addEventListener("change",renderClubMatch));
+  document.querySelectorAll("[data-cven]").forEach(b=>b.addEventListener("click",()=>{
+    clubVenue=b.dataset.cven;
+    document.querySelectorAll("[data-cven]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.cven===clubVenue));
+    renderClubMatch();
+  }));
+  $("#clubSimBtn").addEventListener("click",simClub1000);
+  renderClubMatch();
+}
+function clubModel(cA,cB){
+  const gfA=cA.gf/Math.max(1,cA.played), gaA=cA.ga/Math.max(1,cA.played);
+  const gfB=cB.gf/Math.max(1,cB.played), gaB=cB.ga/Math.max(1,cB.played);
+  let la=Math.max(0.35,Math.min(3.6,(gfA+gaB)/2*(1+(cA.ppg-cB.ppg)*0.12)));
+  let lb=Math.max(0.35,Math.min(3.6,(gfB+gaA)/2*(1+(cB.ppg-cA.ppg)*0.12)));
+  if(clubVenue==="a"){ la*=1.14; lb*=0.90; } else if(clubVenue==="b"){ lb*=1.14; la*=0.90; }
+  const g=[]; let s=0, w=0, d=0, l=0, btts=0, o25=0;
+  for(let i=0;i<=8;i++){ g.push([]); for(let j=0;j<=8;j++){ const v=pois(i,la)*pois(j,lb); g[i].push(v); s+=v; } }
+  for(let i=0;i<=8;i++) for(let j=0;j<=8;j++){
+    const v=g[i][j]/s; g[i][j]=v;
+    if(i>j) w+=v; else if(i===j) d+=v; else l+=v;
+    if(i>0&&j>0) btts+=v;
+    if(i+j>=3) o25+=v;
+  }
+  return {la,lb,w,d,l,btts,o25,g};
+}
+function renderClubMatch(){
+  const cA=allClubs[+$("#clubA").value], cB=allClubs[+$("#clubB").value];
+  if(!cA||!cB) return;
+  const m=clubModel(cA,cB);
+  $("#clubBars").innerHTML=[[cA.team,m.w,"a"],["Draw",m.d,"d"],[cB.team,m.l,"b"]].map(r=>`<div class="bar"><div class="name">${r[0]}${r[2]==="d"?"":" win"}</div><div class="track"><div class="fill ${r[2]}" style="width:${(100*r[1]).toFixed(1)}%"></div></div><div class="pct">${pc(r[1],1)}</div></div>`).join("");
+  $("#clubMarkets").innerHTML=[
+    ["Club xG",`${m.la.toFixed(2)} – ${m.lb.toFixed(2)}`,`${cA.team.slice(0,10)} vs ${cB.team.slice(0,10)}`],
+    ["BTTS %",pc(m.btts,1),"Both clubs score"],
+    ["Over 2.5 Goals",pc(m.o25,1),"Under 2.5: "+pc(1-m.o25,1)],
+    ["Live PPG Edge",(cA.ppg-cB.ppg>=0?"+":"")+(cA.ppg-cB.ppg).toFixed(2),`${cA.ppg} vs ${cB.ppg}`]
+  ].map(x=>`<div class="mkt"><div class="mk">${x[0]}</div><div class="mv">${x[1]}</div><div class="ms">${x[2]}</div></div>`).join("");
+  $("#clubSimOut").innerHTML="";
+}
+function simClub1000(){
+  const cA=allClubs[+$("#clubA").value], cB=allClubs[+$("#clubB").value];
+  if(!cA||!cB) return;
+  const m=clubModel(cA,cB), cnt=[0,0,0];
+  for(let k=0;k<1000;k++){ const [sA,sB]=sampleScore(m.g); cnt[sA>sB?0:sA===sB?1:2]++; }
+  $("#clubSimOut").innerHTML=[[cA.team+" wins",cnt[0]],["Draws",cnt[1]],[cB.team+" wins",cnt[2]]].map(r=>`<div><b>${r[1]}</b><span>${r[0]} (${pc(r[1]/1000,1)})</span></div>`).join("");
+}
+
+/* ---------- 2. LIVE TOP SCORERS & ASSIST LEADERS (GOLDEN BOOT HUB) ---------- */
+const scCache={};
+async function loadLeagueLeaders(code){
+  $("#scHint").textContent="Fetching live leaders...";
+  try{
+    let data=scCache[code];
+    if(!data){
+      const res=await fetch(`/api/league-leaders?league=${encodeURIComponent(code)}`);
+      if(res.ok) data=await res.json();
+      else data={league:code.toUpperCase(),scorers:[],assists:[]};
+      scCache[code]=data;
+    }
+    $("#scTitle").textContent=`${data.league} Golden Boot & Playmakers`;
+    $("#scHint").textContent=`${data.scorers.length} scorers · ${data.assists.length} assist leaders`;
+    const mkTbl=(list,col)=>list.length?`<tr><th>#</th><th style="text-align:left">Player</th><th style="text-align:left">Club</th><th style="color:${col}">Total</th></tr>`+
+      list.map(r=>`<tr><td style="font-weight:700;color:${r.rank<=3?col:"inherit"}">${r.rank}</td><td style="text-align:left;font-weight:700;color:#fff">${r.player}</td><td style="text-align:left">${r.team}</td><td style="color:${col};font-weight:700">${r.display}</td></tr>`).join("")
+      :`<tr><td style="text-align:left;color:var(--muted)">No live leader stats published for this league yet.</td></tr>`;
+    $("#scGoalsTable").innerHTML=mkTbl(data.scorers||[],"var(--volt)");
+    $("#scAssistsTable").innerHTML=mkTbl(data.assists||[],"var(--cyan)");
+  }catch(_){
+    $("#scHint").textContent="Leaders unavailable";
+  }
+}
+
+/* ---------- 3. INTERACTIVE TACTICAL FORMATION & PLAYBOOK BOARD ---------- */
+const FORMATIONS={
+  "4-3-3":[["GK",7,50],["LB",26,16],["LCB",24,39],["RCB",24,61],["RB",26,84],["CDM",44,50],["LCM",56,30],["RCM",56,70],["LW",78,16],["ST",84,50],["RW",78,84]],
+  "4-2-3-1":[["GK",7,50],["LB",26,16],["LCB",24,39],["RCB",24,61],["RB",26,84],["LDM",44,37],["RDM",44,63],["LAM",68,18],["CAM",68,50],["RAM",68,82],["ST",85,50]],
+  "3-5-2":[["GK",7,50],["LCB",24,26],["CCB",22,50],["RCB",24,74],["LWB",52,12],["LCM",50,34],["CDM",42,50],["RCM",50,66],["RWB",52,88],["LS",82,38],["RS",82,62]],
+  "4-4-2":[["GK",7,50],["LB",26,16],["LCB",24,39],["RCB",24,61],["RB",26,84],["LM",54,15],["LCM",52,40],["RCM",52,60],["RM",54,85],["LS",82,38],["RS",82,62]],
+  "3-4-3":[["GK",7,50],["LCB",24,26],["CCB",22,50],["RCB",24,74],["LM",52,14],["LCM",48,39],["RCM",48,61],["RM",52,86],["LW",78,20],["ST",85,50],["RW",78,80]]
+};
+function renderTacticsBoard(){
+  const form=$("#tacForm").value, press=+$("#tacPress").value, width=+$("#tacWidth").value;
+  $("#tacPressOut").textContent=press+"%"; $("#tacWidthOut").textContent=width+"%";
+  $("#tacTitle").textContent=`Tactical Shape: ${form}`;
+  $("#tacMeta").textContent=`Pressing Height: ${press}% (${press>=70?"High Gegenpress":press<=40?"Compact Low Block":"Mid-Block"}) · Width: ${width}%`;
+  const W=680, H=440, P=24, pw=W-2*P, ph=H-2*P;
+  const nodes=(FORMATIONS[form]||FORMATIONS["4-3-3"]).map(([lbl,xp,yp])=>{
+    const adjX=lbl==="GK"?xp:Math.min(93,Math.max(15,xp+(press-55)*0.32));
+    const adjY=50+(yp-50)*(0.55+(width/100)*0.55);
+    return {lbl,x:P+(adjX/100)*pw,y:P+(adjY/100)*ph};
+  });
+  const st="rgba(255,255,255,0.32)";
+  let svg=`<rect x="${P}" y="${P}" width="${pw}" height="${ph}" fill="none" stroke="${st}" stroke-width="2"/>`+
+    `<line x1="${W/2}" y1="${P}" x2="${W/2}" y2="${H-P}" stroke="${st}" stroke-width="1.6"/>`+
+    `<circle cx="${W/2}" cy="${H/2}" r="50" fill="none" stroke="${st}" stroke-width="1.6"/>`+
+    `<rect x="${P}" y="${H/2-104}" width="96" height="208" fill="none" stroke="${st}" stroke-width="1.6"/>`+
+    `<rect x="${W-P-96}" y="${H/2-104}" width="96" height="208" fill="none" stroke="${st}" stroke-width="1.6"/>`;
+  // Pressing line indicator
+  const pressX=P+((22+press*0.65)/100)*pw;
+  svg+=`<line x1="${pressX.toFixed(1)}" y1="${P}" x2="${pressX.toFixed(1)}" y2="${H-P}" stroke="rgba(210,255,0,0.45)" stroke-dasharray="6 6" stroke-width="1.8"/>`;
+  svg+=`<text x="${pressX.toFixed(1)}" y="${P+16}" text-anchor="middle" fill="#D2FF00" font-family="JetBrains Mono" font-size="10.5">PRESSING LINE</text>`;
+  // Passing lane triangles between nearby teammates
+  for(let i=1;i<nodes.length;i++) for(let j=i+1;j<nodes.length;j++){
+    const d=Math.hypot(nodes[i].x-nodes[j].x,nodes[i].y-nodes[j].y);
+    if(d<195) svg+=`<line x1="${nodes[i].x.toFixed(1)}" y1="${nodes[i].y.toFixed(1)}" x2="${nodes[j].x.toFixed(1)}" y2="${nodes[j].y.toFixed(1)}" stroke="rgba(210,255,0,0.22)" stroke-width="1.4"/>`;
+  }
+  // Player nodes
+  nodes.forEach((n,i)=>{
+    const col=i===0?"#22D3EE":"#D2FF00";
+    svg+=`<circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="16" fill="#0B0E14" stroke="${col}" stroke-width="2.4"/>`;
+    svg+=`<text x="${n.x.toFixed(1)}" y="${(n.y+4).toFixed(1)}" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="9.5" font-weight="700">${n.lbl}</text>`;
+  });
+  $("#tacPitchSvg").innerHTML=svg;
+}
+
+/* ---------- 4. WORLD ELO MAP & CONFEDERATION BATTLE ---------- */
+const CONFED_TEAMS={
+  UEFA:["Spain","France","England","Portugal","Netherlands","Germany","Italy","Belgium","Croatia","Switzerland","Denmark","Austria","Ukraine","Norway","Sweden","Poland","Turkey","Serbia","Scotland","Czech Republic"],
+  CONMEBOL:["Argentina","Brazil","Colombia","Uruguay","Ecuador","Chile","Peru","Paraguay","Venezuela","Bolivia"],
+  CAF:["Morocco","Senegal","Egypt","Nigeria","Ivory Coast","Algeria","Tunisia","Cameroon","Mali","South Africa","Ghana","DR Congo"],
+  AFC:["Japan","Iran","South Korea","Australia","Qatar","Saudi Arabia","Iraq","Uzbekistan","Jordan","United Arab Emirates","Oman","Bahrain"],
+  CONCACAF:["United States","Mexico","Canada","Panama","Costa Rica","Jamaica","Honduras","El Salvador","Guatemala","Trinidad and Tobago"],
+  OFC:["New Zealand","Fiji","Tahiti","New Caledonia","Papua New Guinea","Solomon Islands","Vanuatu"]
+};
+const CONFED_POS={
+  CONCACAF:{x:145,y:125,r:48}, CONMEBOL:{x:210,y:245,r:52}, UEFA:{x:345,y:95,r:58},
+  CAF:{x:345,y:215,r:52}, AFC:{x:495,y:135,r:54}, OFC:{x:545,y:255,r:38}
+};
+function renderWorldConfed(activeConf){
+  const stats={};
+  Object.entries(CONFED_TEAMS).forEach(([cf,list])=>{
+    const ts=list.map(n=>TEAM[n]).filter(Boolean).sort((a,b)=>b.rating-a.rating);
+    const top=ts.slice(0,10);
+    const avg=top.length?Math.round(top.reduce((s,t)=>s+t.rating,0)/top.length):1500;
+    stats[cf]={ts,avg,leader:ts[0]};
+  });
+  let svg=`<rect width="640" height="340" fill="rgba(8,10,14,0.65)" rx="10"/>`;
+  // Subtle latitude/longitude grid
+  for(let x=80;x<640;x+=80) svg+=`<line x1="${x}" y1="0" x2="${x}" y2="340" stroke="rgba(255,255,255,0.04)"/>`;
+  for(let y=68;y<340;y+=68) svg+=`<line x1="0" y1="${y}" x2="640" y2="${y}" stroke="rgba(255,255,255,0.04)"/>`;
+  Object.entries(CONFED_POS).forEach(([cf,pos])=>{
+    const st=stats[cf], isAct=cf===activeConf;
+    const inten=Math.min(1,Math.max(0.18,(st.avg-1400)/600));
+    const fill=isAct?"rgba(210,255,0,0.34)":`rgba(210,255,0,${(0.08+inten*0.2).toFixed(2)})`;
+    svg+=`<g class="cf-node" data-cf="${cf}" style="cursor:pointer">
+      <circle cx="${pos.x}" cy="${pos.y}" r="${pos.r}" fill="${fill}" stroke="${isAct?"#D2FF00":"rgba(210,255,0,0.45)"}" stroke-width="${isAct?2.8:1.4}"/>
+      <text x="${pos.x}" y="${pos.y-6}" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">${cf}</text>
+      <text x="${pos.x}" y="${pos.y+12}" text-anchor="middle" fill="#D2FF00" font-size="12" font-weight="700">${st.avg} ELO</text>
+      <text x="${pos.x}" y="${pos.y+26}" text-anchor="middle" fill="#94A3B8" font-size="9.5">#1 ${st.leader?st.leader.name:""}</text>
+    </g>`;
+  });
+  $("#worldMapSvg").innerHTML=svg;
+  $("#worldMapSvg").querySelectorAll(".cf-node").forEach(g=>g.addEventListener("click",()=>renderWorldConfed(g.dataset.cf)));
+  const cur=stats[activeConf];
+  $("#confedTitle").textContent=`${activeConf} Top Nations`;
+  $("#confedAvgHint").textContent=`Top-10 Avg Elo: ${cur.avg}`;
+  $("#confedTable").innerHTML=`<tr><th>#</th><th style="text-align:left">Nation</th><th>World Rank</th><th style="color:var(--volt)">Elo</th><th>GF/m</th></tr>`+
+    cur.ts.slice(0,10).map((t,i)=>`<tr class="click" data-ct="${t.name}"><td>${i+1}</td><td style="text-align:left;font-weight:700;color:#fff">${t.name}</td><td>#${t.rank}</td><td style="color:var(--volt);font-weight:700">${fmt(t.rating)}</td><td>${t.gf_pg}</td></tr>`).join("");
+  $("#confedTable").querySelectorAll("tr[data-ct]").forEach(r=>r.addEventListener("click",()=>{
+    showTeam(r.dataset.ct);
+    if(lenisScroll) lenisScroll.scrollTo("#rank",{offset:-72}); else location.hash="#rank";
+  }));
+}
+
+/* ---------- 5. SHAREABLE MATCH TELEMETRY PNG CARD EXPORT ---------- */
+function downloadMatchPng(){
+  if(!current) return;
+  const {A,B,c}=current;
+  const cv=document.createElement("canvas"); cv.width=1200; cv.height=675;
+  const ctx=cv.getContext("2d");
+  // Dark carbon obsidian backdrop + Acid-Volt telemetry glow
+  ctx.fillStyle="#08090B"; ctx.fillRect(0,0,1200,675);
+  const grd=ctx.createRadialGradient(600,220,40,600,320,620);
+  grd.addColorStop(0,"rgba(210,255,0,0.16)"); grd.addColorStop(1,"rgba(8,9,11,0)");
+  ctx.fillStyle=grd; ctx.fillRect(0,0,1200,675);
+  ctx.strokeStyle="#D2FF00"; ctx.lineWidth=4; ctx.strokeRect(24,24,1152,627);
+  // Header
+  ctx.fillStyle="#D2FF00"; ctx.font="700 20px monospace";
+  ctx.fillText("MATCH CHANCE LAB // 1872–2026 FOOTBALL TELEMETRY",64,78);
+  ctx.fillStyle="#94A3B8"; ctx.font="600 18px monospace";
+  ctx.fillText(venue==="n"?"NEUTRAL GROUND":venue==="a"?`${A.name.toUpperCase()} AT HOME`:`${B.name.toUpperCase()} AT HOME`,64,112);
+  // Teams Headline
+  ctx.fillStyle="#FFFFFF"; ctx.font="italic 900 72px sans-serif";
+  ctx.fillText(`${A.name.toUpperCase()}  VS  ${B.name.toUpperCase()}`,64,215);
+  // Probability Bar
+  const bx=64, by=260, bw=1072, bh=54;
+  ctx.fillStyle="#D2FF00"; ctx.fillRect(bx,by,bw*c.w,bh);
+  ctx.fillStyle="#64748B"; ctx.fillRect(bx+bw*c.w,by,bw*c.d,bh);
+  ctx.fillStyle="#FF5C39"; ctx.fillRect(bx+bw*(c.w+c.d),by,bw*c.l,bh);
+  // Percentages
+  ctx.font="700 34px monospace";
+  ctx.fillStyle="#D2FF00"; ctx.fillText(`${A.name}: ${pc(c.w,1)}`,64,368);
+  ctx.fillStyle="#D4DAE3"; ctx.fillText(`DRAW: ${pc(c.d,1)}`,500,368);
+  ctx.fillStyle="#FF5C39"; ctx.fillText(`${B.name}: ${pc(c.l,1)}`,860,368);
+  // Telemetry Metrics Row
+  ctx.fillStyle="#141820"; ctx.fillRect(64,420,1072,140);
+  ctx.strokeStyle="rgba(255,255,255,0.14)"; ctx.lineWidth=1.5; ctx.strokeRect(64,420,1072,140);
+  ctx.fillStyle="#94A3B8"; ctx.font="600 18px monospace";
+  ctx.fillText("EXPECTED GOALS (xG)",100,468); ctx.fillText("ELO RATINGS",480,468); ctx.fillText("WORLD RANK",860,468);
+  ctx.fillStyle="#FFFFFF"; ctx.font="700 40px monospace";
+  ctx.fillText(`${c.la.toFixed(2)} – ${c.lb.toFixed(2)}`,100,524);
+  ctx.fillText(`${fmt(A.rating)} vs ${fmt(B.rating)}`,480,524);
+  ctx.fillText(`#${A.rank} vs #${B.rank}`,860,524);
+  // Footer
+  ctx.fillStyle="#94A3B8"; ctx.font="600 16px monospace";
+  ctx.fillText("match-chance-lab-raja.netlify.app · Calibrated Elo + Dixon–Coles Poisson · No Betting",64,616);
+  const a=document.createElement("a");
+  a.download=`match-chance-${A.name.toLowerCase()}-vs-${B.name.toLowerCase()}.png`;
+  a.href=cv.toDataURL("image/png"); a.click();
 }
 
 /* ---------- 02: REAL 150-YEAR HEAD-TO-HEAD ---------- */

@@ -11,3 +11,8 @@
   from = "/api/league-stats"
   to = "/.netlify/functions/league-stats"
   status = 200
+
+[[redirects]]
+  from = "/api/league-leaders"
+  to = "/.netlify/functions/league-leaders"
+  status = 200
