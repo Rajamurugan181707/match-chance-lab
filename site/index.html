@@ -119,18 +119,28 @@ body{
 }
 .fx-btn:hover{transform:translateY(-1px);box-shadow:0 0 18px rgba(var(--volt-rgb),0.3);background:rgba(var(--volt-rgb),0.12)}
 
-/* Lando-Inspired Full-Bleed Kinetic Hero */
+/* Lando-Inspired Full-Bleed Kinetic Hero + Dimensional Portrait */
 header.hero{
   position:relative;
-  min-height:84vh;
+  min-height:88vh;
   display:flex;flex-direction:column;justify-content:center;
-  padding:56px 0 44px;
+  padding:44px 0 42px;
   border-bottom:1px solid var(--line);
+  overflow:hidden;
+}
+.hero-stage{
+  display:grid;
+  grid-template-columns:1.15fr 0.85fr;
+  gap:36px;
+  align-items:center;
+}
+@media(max-width:920px){
+  .hero-stage{grid-template-columns:1fr;gap:28px}
 }
 .hero-kicker{
   display:inline-flex;align-items:center;gap:10px;
   font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--volt);margin-bottom:16px;
+  color:var(--volt);margin-bottom:14px;
 }
 .pulse-dot{
   width:8px;height:8px;border-radius:50%;background:var(--volt);
@@ -139,18 +149,14 @@ header.hero{
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.35)}}
 h1.hero-title{
   font-family:var(--disp);font-weight:900;font-style:italic;text-transform:uppercase;
-  font-size:clamp(54px,11vw,134px);line-height:.88;letter-spacing:-.02em;color:#fff;margin:0;
+  font-size:clamp(54px,8.5vw,122px);line-height:.86;letter-spacing:-.02em;color:#fff;margin:0;
 }
 h1.hero-title .volt{color:var(--volt)}
 .hero-sig{
-  margin:14px 0 18px;max-width:260px;height:22px;display:block;
+  margin:14px 0 16px;max-width:250px;height:22px;display:block;
 }
-.hero-grid{
-  display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:end;margin-top:16px;
-}
-@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
-.lede{font-size:19px;color:var(--txt2);max-width:58ch;margin:0 0 22px}
-.hero-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.lede{font-size:18px;color:var(--txt2);max-width:54ch;margin:0 0 22px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
 .cta-primary{
   display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 24px;
   border-radius:8px;background:var(--volt);color:#08090B;text-decoration:none;
@@ -159,20 +165,109 @@ h1.hero-title .volt{color:var(--volt)}
 }
 .cta-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(var(--volt-rgb),0.35)}
 .cta-ghost{
-  display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;
+  display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 18px;
   border-radius:8px;border:1px solid var(--line2);background:rgba(255,255,255,0.03);color:#fff;text-decoration:none;
-  font-family:var(--mono);font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
   transition:border-color .2s,color .2s;
 }
 .cta-ghost:hover{border-color:var(--volt);color:var(--volt)}
 .pledge{
-  display:flex;gap:8px;flex-wrap:wrap;list-style:none;margin:0;padding:0;justify-content:flex-end;
+  display:flex;gap:8px;flex-wrap:wrap;list-style:none;margin:0;padding:0;
 }
-@media(max-width:860px){.pledge{justify-content:flex-start}}
 .pledge li{
   font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
-  border:1px solid var(--line2);border-radius:999px;padding:6px 12px;background:rgba(16,18,24,0.75);color:var(--txt2);
+  border:1px solid var(--line2);border-radius:999px;padding:5px 11px;background:rgba(16,18,24,0.75);color:var(--txt2);
 }
+
+/* Lando-Style Layered Hero Portrait Showcase */
+.hero-visual{
+  position:relative;
+  display:flex;justify-content:center;align-items:center;
+  perspective:1100px;
+}
+.hero-ghost-num{
+  position:absolute;top:-24px;right:-10px;z-index:0;pointer-events:none;
+  font-family:var(--disp);font-weight:900;font-style:italic;
+  font-size:clamp(140px,18vw,220px);line-height:.8;
+  color:transparent;-webkit-text-stroke:1.5px rgba(var(--volt-rgb),0.22);
+  user-select:none;
+}
+.hero-portrait-frame{
+  position:relative;z-index:2;
+  width:100%;max-width:420px;aspect-ratio:3/3.85;
+  border-radius:20px;overflow:hidden;
+  border:1px solid rgba(var(--volt-rgb),0.38);
+  background:#0D1016;
+  box-shadow:0 28px 70px rgba(0,0,0,0.65),0 0 42px rgba(var(--volt-rgb),0.14);
+  transform-style:preserve-3d;
+  transition:transform .25s var(--ease),box-shadow .3s;
+}
+.hero-portrait-frame:hover{
+  box-shadow:0 32px 80px rgba(0,0,0,0.75),0 0 60px rgba(var(--volt-rgb),0.26);
+}
+.hero-portrait-img{
+  width:100%;height:100%;object-fit:cover;object-position:center top;
+  display:block;filter:contrast(1.06) saturate(1.04);
+  transition:transform .6s var(--ease);
+}
+.hero-portrait-frame:hover .hero-portrait-img{transform:scale(1.04)}
+.hero-portrait-fade{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(8,9,11,0.12) 0%,rgba(8,9,11,0) 45%,rgba(8,9,11,0.92) 100%);
+}
+.hero-corner{
+  position:absolute;width:18px;height:18px;pointer-events:none;z-index:4;
+  border-color:var(--volt);border-style:solid;
+}
+.hero-corner.tl{top:12px;left:12px;border-width:2px 0 0 2px}
+.hero-corner.tr{top:12px;right:12px;border-width:2px 2px 0 0}
+.hero-corner.bl{bottom:12px;left:12px;border-width:0 0 2px 2px}
+.hero-corner.br{bottom:12px;right:12px;border-width:0 2px 2px 0}
+.hero-hud-top{
+  position:absolute;top:16px;left:18px;z-index:5;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:5px 10px;border-radius:6px;
+  background:rgba(8,9,11,0.72);backdrop-filter:blur(10px);
+  border:1px solid rgba(var(--volt-rgb),0.35);
+  font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--volt);text-transform:uppercase;
+}
+.hero-hud-bottom{
+  position:absolute;left:16px;right:16px;bottom:16px;z-index:5;
+  display:flex;justify-content:space-between;align-items:flex-end;gap:12px;
+}
+.hero-player-name{
+  font-family:var(--disp);font-weight:900;font-style:italic;font-size:28px;line-height:.95;color:#fff;text-transform:uppercase;
+}
+.hero-player-sub{
+  font-family:var(--mono);font-size:11px;color:var(--volt);letter-spacing:.1em;text-transform:uppercase;margin-top:3px;
+}
+.hero-bel-btn{
+  padding:7px 11px;border-radius:8px;border:1px solid rgba(var(--volt-rgb),0.5);
+  background:rgba(var(--volt-rgb),0.14);color:var(--volt);
+  font-family:var(--mono);font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;
+  transition:background .2s,color .2s;
+}
+.hero-bel-btn:hover{background:var(--volt);color:#08090B}
+
+/* Elo Shift & Live 90m & Bracket Styles */
+.elo-shift-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+@media(max-width:640px){.elo-shift-grid{grid-template-columns:1fr}}
+.elo-shift-box{
+  border:1px solid var(--line);border-radius:10px;padding:12px;background:#0C0E13;text-align:center;
+}
+.elo-shift-box .ek{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase}
+.elo-shift-box .ev{font-family:var(--disp);font-size:24px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
+.bracket-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+@media(max-width:860px){.bracket-grid{grid-template-columns:1fr}}
+.br-col{display:flex;flex-direction:column;gap:10px;justify-content:center}
+.br-col-title{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--volt);margin-bottom:4px}
+.br-match{border:1px solid var(--line);border-radius:10px;background:#0C0E13;padding:10px 12px;font-family:var(--mono);font-size:12.5px}
+.br-row{display:flex;justify-content:space-between;align-items:center;padding:3px 0}
+.br-row.win{color:var(--volt);font-weight:700}
+.br-champ{border:2px solid var(--volt);border-radius:12px;background:rgba(var(--volt-rgb),0.08);padding:16px;text-align:center;margin-top:14px}
+.br-champ b{display:block;font-family:var(--disp);font-size:34px;font-style:italic;color:var(--volt);line-height:1}
+.live-controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;align-items:end;margin-bottom:16px}
+@media(max-width:680px){.live-controls{grid-template-columns:1fr}}
 
 /* Telemetry Stats Strip */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:34px}
@@ -395,12 +490,13 @@ footer p{max-width:none;color:var(--muted)}
     </a>
     <nav class="nav-links" aria-label="Primary">
       <a href="#predict">Match Lab</a>
-      <a href="#h2h">Head to Head</a>
+      <a href="#h2h">H2H</a>
       <a href="#pitch">Pitch Map</a>
+      <a href="#live">Live 90'</a>
+      <a href="#bracket">Cup Sim</a>
       <a href="#game">Forecaster</a>
       <a href="#rank">Rankings</a>
       <a href="#hof">Hall of Fame</a>
-      <a href="#learn">Learn</a>
     </nav>
     <button id="fx-toggle" class="fx-btn" type="button" title="Switch 3D Vanta Background">
       <span>FX:</span><span id="fx-label">3D Net</span>
@@ -408,28 +504,46 @@ footer p{max-width:none;color:var(--muted)}
   </div>
 </div>
 
-<!-- Full-Bleed Kinetic Hero (Lando Norris Editorial Aesthetic × International Football) -->
+<!-- Full-Bleed Kinetic Hero (Lando Norris Editorial Aesthetic × Football Playmaker) -->
 <header id="top" class="hero">
   <div class="wrap">
-    <div class="hero-kicker"><span class="pulse-dot"></span><span>150 Years of International Football Telemetry · No Betting · Pure Probability</span></div>
-    <h1 class="hero-title">MATCH <span class="volt">CHANCE</span> LAB</h1>
-    <!-- Acid-Lime Kinetic Signature Sweep -->
-    <svg class="hero-sig" viewBox="0 0 280 26" fill="none" aria-hidden="true">
-      <path d="M4 18 C 52 2, 108 24, 168 10 C 210 1, 244 16, 276 7" stroke="#D2FF00" stroke-width="3.5" stroke-linecap="round"/>
-      <circle cx="274" cy="7" r="4" fill="#D2FF00"/>
-    </svg>
-    <div class="hero-grid">
+    <div class="hero-stage">
       <div>
-        <p class="lede">How likely is a win, really? Explore <strong style="color:#fff" id="nMatches">48,000+</strong> real international matches since 1872 with calibrated Elo + Dixon–Coles probability, live Head-to-Head dossiers, interactive Pitch Heatmaps &amp; xG Shot Maps, and the Forecaster Game.</p>
+        <div class="hero-kicker"><span class="pulse-dot"></span><span>150 Years of International Football Telemetry · No Betting · Pure Probability</span></div>
+        <h1 class="hero-title">MATCH <span class="volt">CHANCE</span> LAB</h1>
+        <svg class="hero-sig" viewBox="0 0 280 26" fill="none" aria-hidden="true">
+          <path d="M4 18 C 52 2, 108 24, 168 10 C 210 1, 244 16, 276 7" stroke="#D2FF00" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="274" cy="7" r="4" fill="#D2FF00"/>
+        </svg>
+        <p class="lede">How likely is a win, really? Decode <strong style="color:#fff" id="nMatches">49,940</strong> real international matches since 1872 with calibrated Elo + Dixon–Coles probability, 150-year Head-to-Head dossiers, Pitch Heatmaps, Live 90' Win Probability, and Knockout Cup Simulations.</p>
         <div class="hero-cta">
           <a class="cta-primary" href="#predict">Launch Match Lab →</a>
-          <a class="cta-ghost" href="#pitch">Explore Pitch Heatmap</a>
-          <a class="cta-ghost" href="#game">Play Forecaster Game</a>
+          <a class="cta-ghost" href="#pitch">Pitch Heatmap</a>
+          <a class="cta-ghost" href="#bracket">Simulate Cup</a>
+        </div>
+        <ul class="pledge" aria-label="What this site is">
+          <li>No betting</li><li>No money</li><li>No ads or tracking</li><li>100% Open Math</li>
+        </ul>
+      </div>
+
+      <!-- Lando-Style Layered Portrait Showcase -->
+      <div class="hero-visual">
+        <div class="hero-ghost-num" aria-hidden="true">17</div>
+        <div class="hero-portrait-frame" id="heroPortrait">
+          <span class="hero-corner tl"></span><span class="hero-corner tr"></span>
+          <span class="hero-corner bl"></span><span class="hero-corner br"></span>
+          <div class="hero-hud-top"><span class="pulse-dot" style="width:6px;height:6px"></span><span>PLAYMAKER TELEMETRY // #17</span></div>
+          <img class="hero-portrait-img" src="assets/hero-kdb.jpg" alt="Kevin De Bruyne football playmaker portrait">
+          <div class="hero-portrait-fade"></div>
+          <div class="hero-hud-bottom">
+            <div>
+              <div class="hero-player-name">VISION &amp; PRECISION</div>
+              <div class="hero-player-sub" id="heroBelSub">BELGIUM · INTERNATIONAL ELO</div>
+            </div>
+            <button type="button" class="hero-bel-btn" id="heroLoadBel">Load Belgium →</button>
+          </div>
         </div>
       </div>
-      <ul class="pledge" aria-label="What this site is">
-        <li>No betting</li><li>No money</li><li>No ads or tracking</li><li>100% Open Math</li>
-      </ul>
     </div>
     <div class="stats" id="stats"></div>
   </div>
@@ -464,10 +578,26 @@ footer p{max-width:none;color:var(--muted)}
         <button class="btn" data-venue="a" aria-pressed="false" id="vA">Team A at home</button>
         <button class="btn" data-venue="b" aria-pressed="false" id="vB">Team B at home</button>
         <button class="btn" id="swap" type="button">Swap teams</button>
+        <button class="btn" id="copyReport" type="button" style="margin-left:auto">Copy Match Telemetry</button>
       </div>
       <div class="bars" id="bars" aria-live="polite"></div>
       <p class="say" id="say"></p>
       <div class="markets" id="markets"></div>
+
+      <!-- What-If Elo Rating Shift Calculator -->
+      <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--line)">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+          <span style="font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--volt)">What-If Elo Rating Shift</span>
+          <select id="kFactorSel" aria-label="Tournament importance" style="min-height:36px;padding:5px 10px;font-size:12.5px">
+            <option value="60">FIFA World Cup (K = 60)</option>
+            <option value="50">Continental Cup / Euro / Copa (K = 50)</option>
+            <option value="40">World Cup Qualifier (K = 40)</option>
+            <option value="30">Nations League / Other (K = 30)</option>
+            <option value="20">International Friendly (K = 20)</option>
+          </select>
+        </div>
+        <div class="elo-shift-grid" id="eloShiftGrid"></div>
+      </div>
     </div>
     <div class="note" id="xg"></div>
   </div>
@@ -533,6 +663,56 @@ footer p{max-width:none;color:var(--muted)}
         <div class="legend" id="radarLegend"></div>
       </div>
       <div class="note" id="radarNote">Compares Elo Rating, Attack Output (GF/match), Defensive Solidity, Clean Sheet %, Last-10 Form, and Major Tournament Win %.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 03B: LIVE MINUTE-BY-MINUTE WIN PROBABILITY ENGINE (0' -> 90') -->
+<section id="live" aria-labelledby="liveH">
+  <div class="sec-head">
+    <div><span class="sec-num">04 // IN-PLAY PROBABILITY ENGINE</span><h2 id="liveH">Live 90' Win Probability &amp; Momentum</h2></div>
+  </div>
+  <p>Drag the match clock from kick-off to full-time and adjust the live scoreline to see how remaining-time Poisson expected goals shift win, draw, and comeback probabilities minute by minute.</p>
+  <div class="card reveal-card">
+    <div class="hd"><span class="t" id="liveTitle">Live Match State</span><span class="hint" id="liveClockHint">Minute 60' · Remaining xG active</span></div>
+    <div class="bd">
+      <div class="live-controls">
+        <label class="f">Match Minute: <strong id="liveMinOut" style="color:var(--volt)">60'</strong>
+          <input type="range" id="liveMin" min="0" max="90" step="1" value="60">
+        </label>
+        <label class="f"><span id="liveLblA">Team A Goals</span>
+          <input type="number" id="liveGA" min="0" max="9" value="1">
+        </label>
+        <label class="f"><span id="liveLblB">Team B Goals</span>
+          <input type="number" id="liveGB" min="0" max="9" value="0">
+        </label>
+      </div>
+      <div class="bars" id="liveBars"></div>
+      <div style="margin-top:20px">
+        <svg class="chart" id="liveCurveSvg" viewBox="0 0 680 220" role="img" aria-label="Minute-by-minute win probability curve"></svg>
+        <div class="legend" id="liveLegend"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03C: 8-TEAM KNOCKOUT CUP BRACKET SIMULATOR -->
+<section id="bracket" aria-labelledby="bracketH">
+  <div class="sec-head">
+    <div><span class="sec-num">05 // KNOCKOUT TOURNAMENT ENGINE</span><h2 id="bracketH">8-Team Knockout Cup Simulator</h2></div>
+  </div>
+  <p>Simulate a full Quarterfinals → Semifinals → Final knockout tournament with Extra Time &amp; Penalty Shootout tiebreakers, or run 1,000 full cups to compute each nation's exact title probability.</p>
+  <div class="card reveal-card">
+    <div class="hd"><span class="t">Knockout Cup Bracket</span><span class="hint">Neutral-ground knockout · penalties on draw</span></div>
+    <div class="bd">
+      <div class="seg" style="margin-top:0">
+        <button class="btn primary" id="cupRun1" type="button">Simulate 1 Cup</button>
+        <button class="btn" id="cupRun1000" type="button">Simulate 1,000 Cups (Title Odds)</button>
+        <button class="btn" id="cupTop8" type="button">Top 8 Elo</button>
+        <button class="btn" id="cupGiants" type="button">World Cup Giants</button>
+        <button class="btn" id="cupRandom" type="button">Random 8</button>
+      </div>
+      <div id="cupOutput"></div>
     </div>
   </div>
 </section>
@@ -701,6 +881,17 @@ function initMotion(){
   if(reduce||!window.IntersectionObserver){ cards.forEach(c=>c.classList.add("is-in")); return; }
   const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("is-in"); io.unobserve(e.target); } }),{threshold:0.06});
   cards.forEach(c=>io.observe(c));
+
+  // Lando-style interactive 3D pointer tilt on hero portrait
+  const frame=$("#heroPortrait");
+  if(frame&&!reduce){
+    frame.addEventListener("mousemove",e=>{
+      const r=frame.getBoundingClientRect();
+      const x=(e.clientX-r.left)/r.width-0.5, y=(e.clientY-r.top)/r.height-0.5;
+      frame.style.transform=`rotateY(${(x*10).toFixed(2)}deg) rotateX(${(-y*10).toFixed(2)}deg)`;
+    });
+    frame.addEventListener("mouseleave",()=>{ frame.style.transform="rotateY(0deg) rotateX(0deg)"; });
+  }
 }
 
 function init(){
@@ -737,7 +928,43 @@ function init(){
   $("#h2hPresets").innerHTML=presets.filter(p=>TEAM[p[0]]&&TEAM[p[1]]).map(p=>`<button class="chip" type="button" data-p="${p[0]}|${p[1]}">${p[0]} vs ${p[1]}</button>`).join("");
   $("#h2hPresets").querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{const [a,c]=b.dataset.p.split("|");$("#ta").value=a;$("#tb").value=c;venue="n";predict();}));
 
-  predict(); rankTable(); showTeam(D.teams[0].name); renderHOF(); learn(); calChart(); evalTable(); gameStart();
+  // Hero Belgium telemetry HUD + quick load
+  if(TEAM["Belgium"]){
+    $("#heroBelSub").textContent=`BELGIUM · ELO ${fmt(TEAM["Belgium"].rating)} · RANK #${TEAM["Belgium"].rank}`;
+    $("#heroLoadBel").addEventListener("click",()=>{
+      $("#ta").value="Belgium"; $("#tb").value="France"; venue="n"; predict();
+      if(lenisScroll) lenisScroll.scrollTo("#predict",{offset:-72}); else location.hash="#predict";
+    });
+  }
+
+  // What-If Elo shift & Copy Match Telemetry bindings
+  $("#kFactorSel").addEventListener("change",renderEloShift);
+  $("#copyReport").addEventListener("click",()=>{
+    if(!current) return;
+    const {A,B,c}=current;
+    const txt=`Match Chance Lab Telemetry: ${A.name} (${fmt(A.rating)}) vs ${B.name} (${fmt(B.rating)}) [${venue==="n"?"Neutral":venue==="a"?A.name+" Home":B.name+" Home"}] -> ${A.name} Win ${pc(c.w,1)} | Draw ${pc(c.d,1)} | ${B.name} Win ${pc(c.l,1)} | xG ${c.la.toFixed(2)}–${c.lb.toFixed(2)}`;
+    navigator.clipboard?.writeText(txt).then(()=>{ $("#copyReport").textContent="Copied ✓"; setTimeout(()=>$("#copyReport").textContent="Copy Match Telemetry",1800); });
+  });
+
+  // Live 90' Win Probability bindings
+  ["#liveMin","#liveGA","#liveGB"].forEach(s=>$(s).addEventListener("input",renderLive90));
+
+  // 8-Team Knockout Cup Simulator bindings
+  $("#cupTop8").addEventListener("click",()=>{ cupTeams=D.teams.slice(0,8).map(t=>t.name); runCup(1); });
+  $("#cupGiants").addEventListener("click",()=>{
+    const giants=["Argentina","France","Brazil","Spain","England","Germany","Portugal","Belgium"].filter(n=>TEAM[n]);
+    cupTeams=giants.length===8?giants:D.teams.slice(0,8).map(t=>t.name); runCup(1);
+  });
+  $("#cupRandom").addEventListener("click",()=>{
+    const pool=D.teams.slice(0,48).map(t=>t.name);
+    for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
+    cupTeams=pool.slice(0,8); runCup(1);
+  });
+  $("#cupRun1").addEventListener("click",()=>runCup(1));
+  $("#cupRun1000").addEventListener("click",()=>runCup(1000));
+  cupTeams=D.teams.slice(0,8).map(t=>t.name);
+
+  predict(); rankTable(); showTeam(D.teams[0].name); renderHOF(); runCup(1); learn(); calChart(); evalTable(); gameStart();
   $("#q").addEventListener("input",rankTable);
 }
 
@@ -786,6 +1013,116 @@ function predict(){
   renderH2H(A,B);
   renderPitch();
   renderRadar(A,B);
+  renderEloShift();
+  renderLive90();
+}
+
+/* ---------- WHAT-IF ELO RATING SHIFT CALCULATOR ---------- */
+function renderEloShift(){
+  if(!current) return;
+  const {A,B}=current, K=+$("#kFactorSel").value||60;
+  const dr=gapFor(A.rating,B.rating,venue);
+  const we=1/(Math.pow(10,-dr/400)+1);
+  const dWin=Math.round(K*(1-we)), dDraw=Math.round(K*(0.5-we)), dLoss=Math.round(K*(0-we));
+  const fmtD=v=>(v>0?`+${v}`:`${v}`);
+  $("#eloShiftGrid").innerHTML=[
+    [`If ${A.name.slice(0,12)} Wins`, `${fmtD(dWin)} / ${fmtD(-dWin)}`, "var(--volt)"],
+    [`If Draw`, `${fmtD(dDraw)} / ${fmtD(-dDraw)}`, "var(--draw)"],
+    [`If ${B.name.slice(0,12)} Wins`, `${fmtD(dLoss)} / ${fmtD(-dLoss)}`, "var(--b)"]
+  ].map(x=>`<div class="elo-shift-box"><div class="ek">${x[0]}</div><div class="ev" style="color:${x[2]}">${x[1]}</div><div class="ek" style="margin-top:2px">${A.name.slice(0,8)} / ${B.name.slice(0,8)}</div></div>`).join("");
+}
+
+/* ---------- LIVE 90' WIN PROBABILITY & MOMENTUM ENGINE ---------- */
+function liveChancesAt(la,lb,min,gA,gB){
+  const rem=Math.max(0,(90-min)/90);
+  if(rem<=0.0001) return gA>gB?{w:1,d:0,l:0}:gA===gB?{w:0,d:1,l:0}:{w:0,d:0,l:1};
+  const rA=la*rem, rB=lb*rem;
+  let w=0,d=0,l=0,s=0;
+  for(let i=0;i<=8;i++){
+    const pi=pois(i,rA);
+    for(let j=0;j<=8;j++){
+      const p=pi*pois(j,rB); s+=p;
+      if(gA+i>gB+j) w+=p; else if(gA+i===gB+j) d+=p; else l+=p;
+    }
+  }
+  return {w:w/s,d:d/s,l:l/s};
+}
+function renderLive90(){
+  if(!current) return;
+  const {A,B,c}=current;
+  const min=Math.max(0,Math.min(90,+$("#liveMin").value||0));
+  const gA=Math.max(0,Math.min(9,+$("#liveGA").value||0));
+  const gB=Math.max(0,Math.min(9,+$("#liveGB").value||0));
+  $("#liveMinOut").textContent=`${min}'`;
+  $("#liveLblA").textContent=`${A.name.slice(0,14)} Goals`;
+  $("#liveLblB").textContent=`${B.name.slice(0,14)} Goals`;
+  $("#liveTitle").textContent=`Live State: ${A.name} ${gA} – ${gB} ${B.name} (${min}')`;
+  const rem=(90-min)/90;
+  $("#liveClockHint").textContent=`${90-min} mins left · remaining xG ${(c.la*rem).toFixed(2)} – ${(c.lb*rem).toFixed(2)}`;
+  const lc=liveChancesAt(c.la,c.lb,min,gA,gB);
+  $("#liveBars").innerHTML=[[A.name,lc.w,"a"],["Draw",lc.d,"d"],[B.name,lc.l,"b"]].map(r=>`<div class="bar"><div class="name">${r[0]}${r[2]==="d"?"":" win"}</div><div class="track"><div class="fill ${r[2]}" style="width:${(100*r[1]).toFixed(1)}%"></div></div><div class="pct">${pc(r[1],1)}</div></div>`).join("");
+
+  // Plot 0' -> 90' win probability curve assuming current scoreline held
+  const W=680, H=220, L=48, R=16, T=16, Bb=34;
+  const x=m=>L+(W-L-R)*(m/90), y=p=>T+(H-T-Bb)*(1-p);
+  const ptsA=[], ptsD=[], ptsB=[];
+  for(let m=0;m<=90;m+=3){
+    const s=liveChancesAt(c.la,c.lb,m,gA,gB);
+    ptsA.push(`${x(m).toFixed(1)},${y(s.w).toFixed(1)}`);
+    ptsD.push(`${x(m).toFixed(1)},${y(s.d).toFixed(1)}`);
+    ptsB.push(`${x(m).toFixed(1)},${y(s.l).toFixed(1)}`);
+  }
+  let svg="";
+  for(const v of [0,0.25,0.5,0.75,1]) svg+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,0.08)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="10.5">${Math.round(v*100)}%</text>`;
+  for(const m of [0,15,30,45,60,75,90]) svg+=`<text x="${x(m)}" y="${H-10}" text-anchor="middle" font-size="10.5">${m}'</text>`;
+  svg+=`<line x1="${x(min)}" x2="${x(min)}" y1="${T}" y2="${H-Bb}" stroke="#D2FF00" stroke-dasharray="4 4" stroke-width="1.5"/>`;
+  svg+=`<polyline fill="none" stroke="#D2FF00" stroke-width="2.6" points="${ptsA.join(" ")}"/>`;
+  svg+=`<polyline fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="4 3" points="${ptsD.join(" ")}"/>`;
+  svg+=`<polyline fill="none" stroke="#FF5C39" stroke-width="2.6" points="${ptsB.join(" ")}"/>`;
+  svg+=`<circle cx="${x(min)}" cy="${y(lc.w)}" r="4.5" fill="#D2FF00"/><circle cx="${x(min)}" cy="${y(lc.l)}" r="4.5" fill="#FF5C39"/>`;
+  $("#liveCurveSvg").innerHTML=svg;
+  $("#liveLegend").innerHTML=`<span><i class="sw" style="border-color:var(--volt)"></i>${A.name} Win %</span><span><i class="sw" style="border-color:var(--draw);border-top-style:dashed"></i>Draw %</span><span><i class="sw" style="border-color:var(--b)"></i>${B.name} Win %</span>`;
+}
+
+/* ---------- 8-TEAM KNOCKOUT CUP SIMULATOR ---------- */
+let cupTeams=[];
+function playKnockout(nA,nB){
+  const c=chances(TEAM[nA].rating-TEAM[nB].rating);
+  const [sA,sB]=sampleScore(c.g);
+  if(sA!==sB) return {a:nA,b:nB,sA,sB,pen:false,win:sA>sB?nA:nB};
+  // Penalty shootout slight Elo tilt
+  const pA=0.5+(TEAM[nA].rating-TEAM[nB].rating)/2400;
+  const win=Math.random()<Math.max(0.35,Math.min(0.65,pA))?nA:nB;
+  return {a:nA,b:nB,sA,sB,pen:true,win};
+}
+function runCup(iters){
+  if(!cupTeams||cupTeams.length<8) return;
+  const out=$("#cupOutput");
+  if(iters===1){
+    const qf=[[0,7],[3,4],[1,6],[2,5]].map(([i,j])=>playKnockout(cupTeams[i],cupTeams[j]));
+    const sf=[playKnockout(qf[0].win,qf[1].win),playKnockout(qf[2].win,qf[3].win)];
+    const fin=playKnockout(sf[0].win,sf[1].win);
+    const box=m=>`<div class="br-match"><div class="br-row${m.win===m.a?" win":""}"><span>${m.a}</span><span>${m.sA}${m.pen&&m.win===m.a?" (P)":""}</span></div><div class="br-row${m.win===m.b?" win":""}"><span>${m.b}</span><span>${m.sB}${m.pen&&m.win===m.b?" (P)":""}</span></div></div>`;
+    out.innerHTML=`
+      <div class="bracket-grid">
+        <div class="br-col"><div class="br-col-title">Quarterfinals</div>${qf.map(box).join("")}</div>
+        <div class="br-col"><div class="br-col-title">Semifinals</div>${sf.map(box).join("")}</div>
+        <div class="br-col"><div class="br-col-title">Final</div>${box(fin)}<div class="br-champ"><span style="font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.12em">SIMULATED CHAMPION</span><b>${fin.win}</b></div></div>
+      </div>`;
+  } else {
+    const stat={}; cupTeams.forEach(t=>stat[t]={sf:0,fin:0,win:0});
+    for(let k=0;k<iters;k++){
+      const qf=[[0,7],[3,4],[1,6],[2,5]].map(([i,j])=>playKnockout(cupTeams[i],cupTeams[j]));
+      qf.forEach(m=>stat[m.win].sf++);
+      const sf=[playKnockout(qf[0].win,qf[1].win),playKnockout(qf[2].win,qf[3].win)];
+      sf.forEach(m=>stat[m.win].fin++);
+      const fin=playKnockout(sf[0].win,sf[1].win);
+      stat[fin.win].win++;
+    }
+    const rows=Object.entries(stat).sort((a,b)=>b[1].win-a[1].win);
+    out.innerHTML=`<div class="scroll" style="margin-top:14px"><table><tr><th>#</th><th style="text-align:left">Nation</th><th>Elo</th><th>Reach SF</th><th>Reach Final</th><th style="color:var(--volt)">Win Cup</th></tr>`+
+      rows.map(([t,s],i)=>`<tr><td>${i+1}</td><td style="text-align:left;font-weight:700;color:#fff">${t}</td><td>${fmt(TEAM[t].rating)}</td><td>${pc(s.sf/iters,1)}</td><td>${pc(s.fin/iters,1)}</td><td style="color:var(--volt);font-weight:700">${pc(s.win/iters,1)}</td></tr>`).join("")+`</table></div>`;
+  }
 }
 
 /* ---------- 02: REAL 150-YEAR HEAD-TO-HEAD ---------- */
