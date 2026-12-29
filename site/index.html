@@ -120,79 +120,74 @@ body{
 .fx-btn:hover{transform:translateY(-1px);box-shadow:0 0 18px rgba(var(--volt-rgb),0.3);background:rgba(var(--volt-rgb),0.12)}
 
 /* ============================================================================
-   EXACT LANDONORRIS.COM INSPIRED 100VH CINEMATIC HERO + FOOTBALL ANIMATIONS
+   EXACT LANDONORRIS.COM PINNED 220VH SCROLL-SCRUBBED FOOTBALL HERO
    ============================================================================ */
-header.hero{
+.hero-scroll-stage{
   position:relative;
-  min-height:100vh;
+  height:210vh;
+  background:#06080E;
+}
+header.hero{
+  position:sticky;
+  top:0;
+  height:100vh;
+  min-height:660px;
   display:flex;flex-direction:column;justify-content:space-between;
-  padding:86px 0 28px;
-  background:radial-gradient(ellipse 80% 70% at 50% 42%,rgba(44,50,36,0.48) 0%,rgba(8,9,11,0.92) 72%);
+  padding:74px 0 22px;
+  background:radial-gradient(ellipse 72% 72% at 50% 44%,rgba(14,48,96,0.42) 0%,rgba(6,8,14,0.96) 72%);
   border-bottom:1px solid var(--line);
   overflow:hidden;
 }
 
-/* Animated Football Passing Lines & Shot Arcs SVG Layer behind portrait */
+/* Scroll-Scrubbed Football Pitch & Flying Ball SVG Layer */
 .hero-pitch-fx{
-  position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.7;
+  position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;
 }
-.pass-arc{
-  stroke-dasharray:8 10;
-  animation:dashFlow 18s linear infinite;
+.hero-scroll-ball{
+  transform-box:fill-box;
+  transform-origin:center;
+  filter:drop-shadow(0 0 18px rgba(210,255,0,0.95));
 }
-.pass-arc-solid{
-  stroke-dasharray:600;
-  stroke-dashoffset:600;
-  animation:drawArc 5.5s var(--ease) infinite alternate;
-}
-@keyframes dashFlow{to{stroke-dashoffset:-360}}
-@keyframes drawArc{0%{stroke-dashoffset:600;opacity:.15}60%{stroke-dashoffset:0;opacity:.85}100%{stroke-dashoffset:0;opacity:.4}}
-.radar-spin{
-  transform-origin:720px 410px;
-  animation:spinSlow 36s linear infinite;
-}
-@keyframes spinSlow{to{transform:rotate(360deg)}}
 
-/* Giant Edge-to-Edge Stacked Background Typography (Lando Norris Style) */
+/* Giant Edge-to-Edge Stacked Background Typography (Splits Horizontally on Scroll!) */
 .hero-bg-type{
   position:absolute;inset:0;z-index:2;
   display:flex;flex-direction:column;justify-content:center;align-items:center;
-  pointer-events:none;user-select:none;padding-top:20px;
-  will-change:transform;
+  pointer-events:none;user-select:none;padding-top:16px;
 }
 .hero-bg-word{
   font-family:var(--disp);font-weight:900;font-style:italic;text-transform:uppercase;
   font-size:clamp(84px,17.5vw,255px);line-height:.80;letter-spacing:-.03em;
-  color:rgba(255,255,255,0.08);white-space:nowrap;
+  color:rgba(255,255,255,0.09);white-space:nowrap;
+  will-change:transform;
 }
 .hero-bg-word.stroke{
-  color:transparent;-webkit-text-stroke:1.5px rgba(var(--volt-rgb),0.32);
+  color:transparent;-webkit-text-stroke:1.6px rgba(var(--volt-rgb),0.36);
 }
 
-/* Centered Towering Portrait Stage (Exact Lando Hero Silhouette) */
+/* Centered Towering Full-Body Neon Portrait (Scales & Glides on Scroll!) */
 .hero-center-stage{
   position:relative;z-index:4;
   flex:1;display:flex;align-items:flex-end;justify-content:center;
-  min-height:66vh;
+  min-height:68vh;
 }
 .hero-portrait-wrap{
   position:relative;
-  width:min(500px,86vw);
-  height:min(74vh,640px);
+  width:min(460px,84vw);
+  height:min(82vh,740px);
   display:flex;align-items:flex-end;justify-content:center;
   cursor:crosshair;
   will-change:transform;
-  transition:transform .2s var(--ease);
 }
 .hero-portrait-wrap img{
-  width:100%;height:100%;object-fit:cover;object-position:center top;
-  border-radius:260px 260px 0 0;
-  filter:contrast(1.08) saturate(1.04);
-  mask-image:linear-gradient(180deg,#000 0%,#000 68%,transparent 100%);
-  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 68%,transparent 100%);
-  box-shadow:0 0 90px rgba(var(--volt-rgb),0.14);
+  width:100%;height:100%;object-fit:cover;object-position:center 16%;
+  border-radius:230px 230px 0 0;
+  filter:contrast(1.08) saturate(1.08);
+  mask-image:radial-gradient(ellipse 84% 92% at 50% 42%,#000 58%,transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 84% 92% at 50% 42%,#000 58%,transparent 100%);
+  box-shadow:0 0 110px rgba(34,211,238,0.16);
 }
-/* Interactive Cursor-Following Football Vision Scan Ring (Lando hover reveal!) */
+/* Interactive Cursor-Following Football Vision Scan Ring */
 .vision-lens{
   position:absolute;width:154px;height:154px;border-radius:50%;
   pointer-events:none;z-index:6;opacity:0;
@@ -214,8 +209,8 @@ header.hero{
 
 /* Lando-style Left / Right Side Telemetry Annotations */
 .hero-side{
-  position:absolute;top:50%;transform:translateY(-50%);z-index:5;
-  display:flex;flex-direction:column;gap:10px;
+  position:absolute;top:50%;transform:translateY(-50%);z-index:6;
+  display:flex;flex-direction:column;gap:10px;will-change:transform,opacity;
 }
 .hero-side.left{left:28px;align-items:flex-start}
 .hero-side.right{right:28px;align-items:flex-end;text-align:right}
@@ -235,9 +230,9 @@ header.hero{
 
 /* Center-Bottom Hero Overlay (Signature + Name + Scroll Cue) */
 .hero-bottom-bar{
-  position:relative;z-index:6;
+  position:relative;z-index:7;
   display:flex;flex-direction:column;align-items:center;text-align:center;
-  margin-top:-78px;padding:0 16px;
+  margin-top:-92px;padding:0 16px;will-change:transform,opacity;
 }
 .hero-sig{
   width:210px;height:34px;display:block;margin-bottom:4px;
@@ -251,10 +246,10 @@ header.hero{
 h1.hero-title{
   font-family:var(--disp);font-weight:900;font-style:italic;text-transform:uppercase;
   font-size:clamp(44px,7vw,92px);line-height:.9;letter-spacing:-.02em;color:#fff;margin:0;
-  text-shadow:0 8px 32px rgba(0,0,0,0.8);
+  text-shadow:0 8px 32px rgba(0,0,0,0.9);
 }
 h1.hero-title .volt{color:var(--volt)}
-.hero-cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
 .cta-primary{
   display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:10px 24px;
   border-radius:999px;background:var(--volt);color:#08090B;text-decoration:none;
@@ -270,14 +265,26 @@ h1.hero-title .volt{color:var(--volt)}
 }
 .cta-ghost:hover{border-color:var(--volt);color:var(--volt)}
 .scroll-cue{
-  margin-top:16px;font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--muted);display:inline-flex;align-items:center;gap:8px;
+  margin-top:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--volt);display:inline-flex;align-items:center;gap:8px;
 }
 .scroll-cue i{
   display:inline-block;width:6px;height:6px;border-right:1.5px solid var(--volt);border-bottom:1.5px solid var(--volt);
   transform:rotate(45deg);animation:bounceDown 1.6s infinite;
 }
 @keyframes bounceDown{0%,100%{transform:translateY(0) rotate(45deg)}50%{transform:translateY(4px) rotate(45deg)}}
+
+/* Manifesto Word-by-Word Scroll Illumination */
+.m-word{
+  display:inline-block;
+  opacity:.16;
+  transform:translateY(6px);
+  transition:opacity .25s ease,transform .25s var(--ease);
+}
+.m-word.lit{
+  opacity:1;
+  transform:translateY(0);
+}
 
 /* Animated Football Ticker Strip (Lando Kinetic Marquee) */
 .ticker{
@@ -594,49 +601,57 @@ footer p{max-width:none;color:var(--muted)}
   </div>
 </div>
 
-<!-- EXACT LANDONORRIS.COM 100VH HERO REIMAGINED FOR FOOTBALL -->
+<!-- EXACT LANDONORRIS.COM PINNED 210VH SCROLL-SCRUBBED FOOTBALL HERO -->
+<div class="hero-scroll-stage" id="heroScrollStage">
 <header id="top" class="hero">
-  <!-- Animated Football Pitch Tactical Passing Lines & Shot Arcs -->
+  <!-- Scroll-Scrubbed Football Pitch Lines + Curved Free-Kick Arc + Spinning Football -->
   <svg class="hero-pitch-fx" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
-    <!-- Subtle football pitch center circle & halfway line -->
-    <line x1="0" y1="410" x2="1440" y2="410" stroke="rgba(210,255,0,0.08)" stroke-width="1"/>
-    <circle cx="720" cy="410" r="190" stroke="rgba(210,255,0,0.12)" stroke-width="1.2" stroke-dasharray="6 8" class="radar-spin"/>
-    <circle cx="720" cy="410" r="310" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
-    <!-- Animated curved through-ball & free-kick trajectory arcs -->
-    <path id="arc1" class="pass-arc" d="M 110 660 Q 430 180 720 390 T 1330 210" stroke="rgba(210,255,0,0.45)" stroke-width="1.8"/>
-    <path id="arc2" class="pass-arc-solid" d="M 180 220 Q 520 560 920 260 T 1320 620" stroke="rgba(210,255,0,0.32)" stroke-width="1.5"/>
-    <path id="arc3" class="pass-arc" d="M 60 460 Q 460 320 720 410 T 1380 420" stroke="rgba(34,211,238,0.22)" stroke-width="1.2"/>
-    <!-- Animated glowing footballs traveling along passing arcs -->
-    <circle r="5" fill="#D2FF00">
-      <animateMotion dur="7s" repeatCount="indefinite"><mpath href="#arc1"/></animateMotion>
-    </circle>
-    <circle r="4" fill="#22D3EE">
-      <animateMotion dur="9s" repeatCount="indefinite"><mpath href="#arc2"/></animateMotion>
-    </circle>
+    <!-- Pitch Center Circle & Halfway Line (draws as you scroll!) -->
+    <line id="scrollHalfLine" x1="0" y1="410" x2="1440" y2="410" stroke="rgba(210,255,0,0.16)" stroke-width="1.2"/>
+    <circle id="scrollCenterRing" cx="720" cy="410" r="200" stroke="rgba(210,255,0,0.28)" stroke-width="1.5" stroke-dasharray="1260" stroke-dashoffset="1260"/>
+    <circle cx="720" cy="410" r="320" stroke="rgba(34,211,238,0.10)" stroke-width="1"/>
+    <!-- Scroll-Scrubbed Curved Free-Kick Trajectory Path -->
+    <path id="scrollKickGhost" d="M 90 740 C 340 240, 660 150, 920 340 S 1260 220, 1370 110" stroke="rgba(210,255,0,0.16)" stroke-width="2" stroke-dasharray="8 10"/>
+    <path id="scrollKickTrail" d="M 90 740 C 340 240, 660 150, 920 340 S 1260 220, 1370 110" stroke="#D2FF00" stroke-width="3.2" stroke-linecap="round"/>
+    <!-- Top-Bins Target Reticle -->
+    <g opacity="0.65">
+      <circle cx="1370" cy="110" r="22" stroke="#D2FF00" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <circle cx="1370" cy="110" r="5" fill="#D2FF00"/>
+    </g>
+    <!-- Scroll-Scrubbed Spinning Football (moves & rotates with your scroll!) -->
+    <g id="scrollBall" class="hero-scroll-ball" transform="translate(90,740)">
+      <circle cx="0" cy="0" r="20" fill="#0B0E14" stroke="#D2FF00" stroke-width="2.5"/>
+      <polygon points="0,-10 9.5,-3 6,8 -6,8 -9.5,-3" fill="#D2FF00"/>
+      <line x1="0" y1="-10" x2="0" y2="-20" stroke="#D2FF00" stroke-width="1.8"/>
+      <line x1="9.5" y1="-3" x2="19" y2="-6" stroke="#D2FF00" stroke-width="1.8"/>
+      <line x1="-9.5" y1="-3" x2="-19" y2="-6" stroke="#D2FF00" stroke-width="1.8"/>
+      <line x1="6" y1="8" x2="13" y2="16" stroke="#D2FF00" stroke-width="1.8"/>
+      <line x1="-6" y1="8" x2="-13" y2="16" stroke="#D2FF00" stroke-width="1.8"/>
+    </g>
   </svg>
 
-  <!-- Giant Edge-to-Edge Stacked Background Typography -->
+  <!-- Giant Edge-to-Edge Stacked Background Typography (Splits Left & Right on Scroll) -->
   <div class="hero-bg-type" id="heroBgType" aria-hidden="true">
-    <div class="hero-bg-word">MATCH CHANCE</div>
-    <div class="hero-bg-word stroke">FOOTBALL LAB</div>
+    <div class="hero-bg-word" id="bgWord1">MATCH CHANCE</div>
+    <div class="hero-bg-word stroke" id="bgWord2">FOOTBALL LAB</div>
   </div>
 
   <!-- Left & Right Lando-Style Side Telemetry -->
-  <div class="hero-side left">
+  <div class="hero-side left" id="heroSideL">
     <span class="side-tag">INTERNATIONAL ARCHIVE</span>
     <span class="side-big"><b id="nMatches">49,940</b> MATCHES</span>
-    <span class="side-tag">1872 — 2026 · 237 NATIONS</span>
+    <span class="side-tag" id="scrollPctTag">SCROLL TELEMETRY · 0%</span>
   </div>
-  <div class="hero-side right">
+  <div class="hero-side right" id="heroSideR">
     <span class="side-tag">PLAYMAKER VISION // #17</span>
     <span class="side-big" id="heroBelSub">BELGIUM <b>ELO</b></span>
     <button type="button" class="lock-pill" id="heroLoadBel">TAP TO LOAD BELGIUM →</button>
   </div>
 
-  <!-- Center Towering Portrait (Kevin De Bruyne) + Interactive Vision Scan Lens -->
+  <!-- Center Towering Full-Body Portrait + Interactive Vision Scan Lens -->
   <div class="hero-center-stage">
     <div class="hero-portrait-wrap" id="heroPortrait" title="Move cursor to scan playmaker vision · Click to lock">
-      <img src="assets/hero-kdb.jpg" alt="Kevin De Bruyne centered football hero portrait">
+      <img src="assets/hero-kdb.jpg" alt="Kevin De Bruyne full-body neon football hero portrait">
       <div class="vision-lens" id="visionLens">
         <span>VISION #17</span>
         <span id="lensCoord" style="font-size:9px;color:#fff;margin-top:2px">xG SCAN · LIVE</span>
@@ -645,7 +660,7 @@ footer p{max-width:none;color:var(--muted)}
   </div>
 
   <!-- Center-Bottom Signature + Headline + CTAs + Scroll Cue -->
-  <div class="hero-bottom-bar">
+  <div class="hero-bottom-bar" id="heroBottomBar">
     <svg class="hero-sig" viewBox="0 0 240 40" fill="none" aria-hidden="true">
       <path d="M10 30 C 44 6, 78 36, 124 14 C 154 2, 186 28, 228 10" stroke="#D2FF00" stroke-width="3.2" stroke-linecap="round"/>
     </svg>
@@ -655,9 +670,10 @@ footer p{max-width:none;color:var(--muted)}
       <a class="cta-ghost" href="#pitch">Pitch Heatmap</a>
       <a class="cta-ghost" href="#bracket">Cup Simulator</a>
     </div>
-    <div class="scroll-cue"><span>Scroll to explore</span><i></i></div>
+    <div class="scroll-cue"><span>Scroll to launch free-kick</span><i></i></div>
   </div>
 </header>
+</div>
 
 <!-- Animated Football Telemetry Ticker -->
 <div class="ticker" aria-hidden="true">
@@ -678,10 +694,10 @@ footer p{max-width:none;color:var(--muted)}
 </div>
 
 <!-- EXACT LANDO NORRIS SECTION 2: BONE-WHITE EDITORIAL MANIFESTO BAND -->
-<div class="manifesto">
+<div class="manifesto" id="manifestoSection">
   <div class="wrap">
     <div class="manifesto-tag">MESSAGE FROM THE LAB // INTERNATIONAL FOOTBALL SINCE 1872</div>
-    <p class="manifesto-text">Redefining <em>probability</em>, decoding <em>49,940 matches</em>, bringing <em>150 years</em> of football intelligence onto the pitch.</p>
+    <p class="manifesto-text" id="manifestoText">Redefining <em>probability</em>, decoding <em>49,940 matches</em>, bringing <em>150 years</em> of football intelligence onto the pitch.</p>
     <div class="manifesto-sub">
       <span>NO BETTING · NO MONEY · NO ADS · 100% CALIBRATED OPEN MATH</span>
       <span id="manifestoTop">LOADING LIVE ELO TELEMETRY...</span>
@@ -1019,14 +1035,64 @@ function initMotion(){
     startVanta(mode);
   });
   const bar=$("#scroll-progress");
-  const syncProg=()=>{
+  // Wrap manifesto words for Lando-style scroll word-by-word illumination
+  const mfText=$("#manifestoText");
+  if(mfText&&!reduce){
+    mfText.innerHTML=mfText.innerHTML.replace(/(<em>.*?<\/em>|\S+)/g,'<span class="m-word">$1</span>');
+  }
+  const mWords=document.querySelectorAll(".m-word");
+  const stage=$("#heroScrollStage"), kickPath=$("#scrollKickTrail"), ballEl=$("#scrollBall"), ringEl=$("#scrollCenterRing");
+  const w1=$("#bgWord1"), w2=$("#bgWord2"), pWrap=$("#heroPortrait"), bBar=$("#heroBottomBar"), sL=$("#heroSideL"), sR=$("#heroSideR"), pctTag=$("#scrollPctTag");
+  const kickLen=kickPath?kickPath.getTotalLength():0;
+  if(kickPath&&kickLen){ kickPath.style.strokeDasharray=kickLen; kickPath.style.strokeDashoffset=kickLen; }
+
+  const updateScrollFX=()=>{
+    const sy=window.scrollY;
     const h=document.documentElement.scrollHeight-window.innerHeight;
-    if(bar) bar.style.width=(h>0?Math.min(100,window.scrollY/h*100):0).toFixed(1)+"%";
+    if(bar) bar.style.width=(h>0?Math.min(100,sy/h*100):0).toFixed(1)+"%";
+    if(reduce) return;
+
+    // 1. Pinned Hero Scroll-Scrubbed Football Choreography (0 -> 1 across 210vh stage)
+    if(stage){
+      const maxS=Math.max(1,stage.offsetHeight-window.innerHeight);
+      const p=Math.max(0,Math.min(1,sy/maxS));
+      if(pctTag) pctTag.textContent=`SCROLL TELEMETRY · ${Math.round(p*100)}%`;
+      // Split background typography in opposite directions
+      if(w1) w1.style.transform=`translate3d(${(-p*220).toFixed(1)}px,0,0)`;
+      if(w2) w2.style.transform=`translate3d(${(p*220).toFixed(1)}px,0,0)`;
+      // Zoom & elevate portrait gently
+      if(pWrap) pWrap.style.transform=`scale(${(1+p*0.14).toFixed(3)}) translate3d(0,${(-p*28).toFixed(1)}px,0)`;
+      if(bBar){ bBar.style.opacity=(1-p*0.85).toFixed(2); bBar.style.transform=`translate3d(0,${(p*26).toFixed(1)}px,0)`; }
+      if(sL) sL.style.transform=`translateY(calc(-50% + ${(p*-45).toFixed(1)}px))`;
+      if(sR) sR.style.transform=`translateY(calc(-50% + ${(p*45).toFixed(1)}px))`;
+      // Draw center pitch circle & curved free-kick path + fly & spin the football along the curve!
+      if(ringEl) ringEl.style.strokeDashoffset=(1260*(1-p)).toFixed(1);
+      if(kickPath&&kickLen){
+        kickPath.style.strokeDashoffset=(kickLen*(1-p)).toFixed(1);
+        if(ballEl){
+          const pt=kickPath.getPointAtLength(kickLen*p);
+          const rot=(p*900).toFixed(1);
+          const sc=(0.85+Math.sin(p*Math.PI)*0.45).toFixed(2);
+          ballEl.setAttribute("transform",`translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)}) rotate(${rot}) scale(${sc})`);
+        }
+      }
+    }
+
+    // 2. Manifesto Word-by-Word Scroll Illumination
+    const mfSec=$("#manifestoSection");
+    if(mfSec&&mWords.length){
+      const r=mfSec.getBoundingClientRect();
+      const prog=Math.max(0,Math.min(1,(window.innerHeight*0.82-r.top)/(r.height*0.85)));
+      const litCount=Math.floor(prog*(mWords.length+1));
+      mWords.forEach((w,i)=>w.classList.toggle("lit",i<litCount));
+    }
   };
-  window.addEventListener("scroll",syncProg,{passive:true});
+  window.addEventListener("scroll",updateScrollFX,{passive:true});
+  updateScrollFX();
+
   if(!reduce&&window.Lenis){
-    lenisScroll=new window.Lenis({duration:1.15,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)),smoothWheel:true});
-    lenisScroll.on("scroll",syncProg);
+    lenisScroll=new window.Lenis({duration:1.2,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)),smoothWheel:true});
+    lenisScroll.on("scroll",updateScrollFX);
     const raf=t=>{ lenisScroll.raf(t); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
     document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{
@@ -1039,23 +1105,17 @@ function initMotion(){
   const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("is-in"); io.unobserve(e.target); } }),{threshold:0.06});
   cards.forEach(c=>io.observe(c));
 
-  // Lando-style interactive cursor Vision Scan Lens + background parallax
-  const frame=$("#heroPortrait"), lens=$("#visionLens"), coord=$("#lensCoord"), bgType=$("#heroBgType");
+  // Interactive cursor Vision Scan Lens over portrait
+  const frame=$("#heroPortrait"), lens=$("#visionLens"), coord=$("#lensCoord");
   if(frame&&!reduce){
     frame.addEventListener("mousemove",e=>{
       const r=frame.getBoundingClientRect();
       const px=e.clientX-r.left, py=e.clientY-r.top;
-      const nx=px/r.width-0.5, ny=py/r.height-0.5;
-      frame.style.transform=`translate3d(${(nx*-12).toFixed(1)}px,${(ny*-8).toFixed(1)}px,0)`;
-      if(bgType) bgType.style.transform=`translate3d(${(nx*24).toFixed(1)}px,${(ny*14).toFixed(1)}px,0)`;
+      const nx=px/r.width-0.5;
       if(lens){
         lens.style.left=px+"px"; lens.style.top=py+"px";
         if(coord) coord.textContent=`ZONE ${Math.round((px/r.width)*105)}M · xG ${(0.12+Math.abs(nx)*0.45).toFixed(2)}`;
       }
-    });
-    frame.addEventListener("mouseleave",()=>{
-      if(!frame.classList.contains("locked")) frame.style.transform="translate3d(0,0,0)";
-      if(bgType) bgType.style.transform="translate3d(0,0,0)";
     });
     frame.addEventListener("click",()=>{ frame.classList.toggle("locked"); });
   }
