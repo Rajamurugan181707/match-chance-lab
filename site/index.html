@@ -574,6 +574,25 @@ input[type=range]{width:100%;accent-color:var(--volt);height:28px}
 .score-row b{display:block;font-family:var(--disp);font-size:26px;color:var(--volt)}
 .score-row span{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
 
+/* Live Matchday Center Cards */
+.md-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:14px}
+.md-card{
+  border:1px solid var(--line);border-radius:12px;padding:14px;background:#0C0E13;
+  display:flex;flex-direction:column;gap:8px;transition:border-color .2s,transform .2s var(--ease);
+}
+.md-card:hover{border-color:var(--volt);transform:translateY(-2px)}
+.md-card.is-live{border-color:rgba(var(--volt-rgb),0.55);box-shadow:0 0 22px rgba(var(--volt-rgb),0.09)}
+.md-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.md-live-pill{display:inline-flex;align-items:center;gap:5px;color:var(--volt);font-weight:700}
+.md-teams{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;font-family:var(--disp);font-size:20px;font-weight:800;color:#fff}
+.md-score{font-family:var(--mono);font-size:17px;font-weight:700;color:var(--volt);padding:2px 8px;border-radius:6px;background:rgba(255,255,255,0.04)}
+.md-btn{
+  margin-top:4px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:7px 10px;border-radius:7px;border:1px solid var(--line2);background:var(--raise);color:var(--volt);
+  cursor:pointer;text-align:center;transition:background .2s,color .2s;
+}
+.md-btn:hover{background:var(--volt);color:#08090B}
+
 /* Group Stage & Penalty Shootout Lab Styles */
 .pen-board{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;margin:16px 0;text-align:center}
 @media(max-width:640px){.pen-board{grid-template-columns:1fr}}
@@ -634,6 +653,7 @@ footer p{max-width:none;color:var(--muted)}
       <span class="brand-sub">Match Chance Lab · 1872–2026</span>
     </a>
     <nav class="nav-links" aria-label="Primary">
+      <a href="#matchday">Live Feed</a>
       <a href="#predict">Match Lab</a>
       <a href="#h2h">H2H</a>
       <a href="#pitch">Pitch Map</a>
@@ -643,7 +663,6 @@ footer p{max-width:none;color:var(--muted)}
       <a href="#shootout">Penalties</a>
       <a href="#era">Era Compare</a>
       <a href="#game">Game</a>
-      <a href="#rank">Rankings</a>
     </nav>
     <button id="fx-toggle" class="fx-btn" type="button" title="Switch 3D Vanta Background">
       <span>FX:</span><span id="fx-label">3D Net</span>
@@ -765,6 +784,30 @@ footer p{max-width:none;color:var(--muted)}
 </div>
 
 <main id="main" class="wrap">
+
+<!-- 00: REAL-TIME LIVE MATCHDAY CENTER (CONNECTED TO LIVE 90' ENGINE) -->
+<section id="matchday" aria-labelledby="mdH">
+  <div class="sec-head">
+    <div><span class="sec-num">00 // REAL-TIME MATCHDAY FEED</span><h2 id="mdH">Live &amp; Today's Football Matches</h2></div>
+    <button class="btn" id="mdRefresh" type="button" style="min-height:38px;font-size:13px">Refresh Live Scores</button>
+  </div>
+  <p>Real-time scores and upcoming fixtures across International, Champions League, Premier League, La Liga, and Serie A — updated automatically every 60 seconds. Click any fixture to load its exact live minute and score into the Live 90' Win Probability Engine.</p>
+  <div class="card reveal-card">
+    <div class="hd"><span class="t" id="mdCount">Live Matchday Center</span><span class="hint" id="mdUpdated">Connecting to live scoreboard...</span></div>
+    <div class="bd">
+      <div class="presets" id="mdFilters">
+        <button class="chip" type="button" data-mf="all" style="border-color:var(--volt);color:var(--volt)">All Matches</button>
+        <button class="chip" type="button" data-mf="live">Live Now</button>
+        <button class="chip" type="button" data-mf="intl">International</button>
+        <button class="chip" type="button" data-mf="Champions League">Champions League</button>
+        <button class="chip" type="button" data-mf="Premier League">Premier League</button>
+        <button class="chip" type="button" data-mf="La Liga">La Liga</button>
+        <button class="chip" type="button" data-mf="Serie A">Serie A</button>
+      </div>
+      <div class="md-grid" id="mdGrid"><p style="color:var(--muted);font-family:var(--mono);font-size:13px">Loading live fixtures...</p></div>
+    </div>
+  </div>
+</section>
 
 <!-- 01: MATCH CHANCES + EXTENDED PROBABILITY MARKETS -->
 <section id="predict" aria-labelledby="predictH">
@@ -1493,12 +1536,24 @@ function init(){
     renderEraChart();
   }));
 
+  // Live Matchday Center bindings + auto-refresh every 60s
+  $("#mdRefresh").addEventListener("click",loadLiveMatches);
+  $("#mdFilters").querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
+    mdFilter=b.dataset.mf;
+    $("#mdFilters").querySelectorAll(".chip").forEach(x=>{ x.style.borderColor=""; x.style.color=""; });
+    b.style.borderColor="var(--volt)"; b.style.color="var(--volt)";
+    renderLiveMatches();
+  }));
+  loadLiveMatches();
+  setInterval(loadLiveMatches,60000);
+
   predict(); rankTable(); showTeam(D.teams[0].name); renderHOF(); runGroup(1); runCup(1); renderEraChart(); learn(); calChart(); evalTable(); gameStart();
   $("#q").addEventListener("input",rankTable);
 }
 
 let current=null, simTimer=null;
 function predict(){
+  customLiveOverride=null;
   const A=TEAM[$("#ta").value], B=TEAM[$("#tb").value];
   document.querySelectorAll("[data-venue]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.venue===venue));
   $("#vA").textContent=A.name+" at home"; $("#vB").textContent=B.name+" at home";
@@ -1545,6 +1600,83 @@ function predict(){
   renderEloShift();
   renderLive90();
   penReset();
+}
+
+/* ---------- REAL-TIME LIVE MATCHDAY CENTER ---------- */
+let mdMatches=[], mdFilter="all", customLiveOverride=null;
+async function loadLiveMatches(){
+  $("#mdUpdated").textContent="Fetching live scores...";
+  try{
+    let res=await fetch("/api/live-matches");
+    if(!res.ok) throw new Error("fn unavailable");
+    const data=await res.json();
+    mdMatches=data.matches||[];
+    $("#mdUpdated").textContent=`Updated ${new Date(data.updated_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"})} · auto-refresh 60s`;
+    $("#mdCount").textContent=`Live Matchday Center (${data.live_count||0} Live · ${mdMatches.length} Fixtures)`;
+    renderLiveMatches();
+  }catch(_){
+    // Fallback: direct public ESPN scoreboard fetch when opened locally without Netlify Functions
+    try{
+      const codes=[["eng.1","Premier League",false],["uefa.champions","Champions League",false],["esp.1","La Liga",false],["ita.1","Serie A",false],["fifa.friendly","International Friendly",true]];
+      const chunks=await Promise.all(codes.map(async([c,lbl,intl])=>{
+        const r=await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${c}/scoreboard`);
+        if(!r.ok) return [];
+        const j=await r.json();
+        return (j.events||[]).map(ev=>{
+          const comp=ev.competitions?.[0]||{}, ts=comp.competitors||[];
+          const h=ts.find(t=>t.homeAway==="home")||ts[0]||{}, a=ts.find(t=>t.homeAway==="away")||ts[1]||{};
+          const st=ev.status||{}, tp=st.type||{}, state=tp.state||"pre";
+          const mm=String(st.displayClock||"0").match(/\d+/);
+          return {id:ev.id,league:lbl,isInternational:intl,state,statusText:tp.shortDetail||"Scheduled",minute:state==="post"?90:state==="pre"?0:(mm?Math.min(90,+mm[0]):45),date:ev.date||"",home:h.team?.shortDisplayName||"Home",away:a.team?.shortDisplayName||"Away",homeScore:+h.score||0,awayScore:+a.score||0};
+        });
+      }));
+      mdMatches=chunks.flat().slice(0,30);
+      $("#mdUpdated").textContent=`Live feed connected (${new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})})`;
+      $("#mdCount").textContent=`Live Matchday Center (${mdMatches.filter(m=>m.state==="in").length} Live · ${mdMatches.length} Fixtures)`;
+      renderLiveMatches();
+    }catch(__){
+      $("#mdUpdated").textContent="Live scoreboard offline";
+      $("#mdGrid").innerHTML=`<p style="color:var(--muted);font-family:var(--mono);font-size:13px">Could not reach live scoreboard right now. Click Refresh to try again.</p>`;
+    }
+  }
+}
+function renderLiveMatches(){
+  const grid=$("#mdGrid");
+  const list=mdMatches.filter(m=>{
+    if(mdFilter==="live") return m.state==="in";
+    if(mdFilter==="intl") return m.isInternational;
+    if(mdFilter!=="all") return m.league===mdFilter;
+    return true;
+  });
+  if(!list.length){
+    grid.innerHTML=`<p style="color:var(--muted);font-family:var(--mono);font-size:13px">No fixtures match this filter right now. Try "All Matches" or check back on matchday!</p>`;
+    return;
+  }
+  grid.innerHTML=list.slice(0,12).map((m,idx)=>`
+    <div class="md-card${m.state==="in"?" is-live":""}">
+      <div class="md-top">
+        <span>${m.league}</span>
+        ${m.state==="in"?`<span class="md-live-pill"><span class="pulse-dot" style="width:6px;height:6px"></span>${m.statusText}</span>`:`<span>${m.statusText}</span>`}
+      </div>
+      <div class="md-teams">
+        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${m.home}</span>
+        <span class="md-score">${m.state==="pre"?"vs":`${m.homeScore} – ${m.awayScore}`}</span>
+        <span style="text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${m.away}</span>
+      </div>
+      <button class="md-btn" type="button" data-mdidx="${mdMatches.indexOf(m)}">Load into Live 90' Engine →</button>
+    </div>`).join("");
+  grid.querySelectorAll(".md-btn").forEach(btn=>btn.addEventListener("click",()=>{
+    const m=mdMatches[+btn.dataset.mdidx]; if(!m) return;
+    if(TEAM[m.home]&&TEAM[m.away]){
+      customLiveOverride=null;
+      $("#ta").value=m.home; $("#tb").value=m.away; venue="a"; predict();
+    } else {
+      customLiveOverride={nameA:m.home,nameB:m.away,la:1.45,lb:1.18};
+    }
+    $("#liveMin").value=m.minute; $("#liveGA").value=m.homeScore; $("#liveGB").value=m.awayScore;
+    renderLive90();
+    if(lenisScroll) lenisScroll.scrollTo("#live",{offset:-72}); else location.hash="#live";
+  }));
 }
 
 /* ---------- 4-TEAM WORLD CUP GROUP STAGE SIMULATOR ---------- */
@@ -1728,8 +1860,10 @@ function liveChancesAt(la,lb,min,gA,gB){
   return {w:w/s,d:d/s,l:l/s};
 }
 function renderLive90(){
-  if(!current) return;
-  const {A,B,c}=current;
+  if(!current&&!customLiveOverride) return;
+  const A=customLiveOverride?{name:customLiveOverride.nameA}:current.A;
+  const B=customLiveOverride?{name:customLiveOverride.nameB}:current.B;
+  const c=customLiveOverride?{la:customLiveOverride.la,lb:customLiveOverride.lb}:current.c;
   const min=Math.max(0,Math.min(90,+$("#liveMin").value||0));
   const gA=Math.max(0,Math.min(9,+$("#liveGA").value||0));
   const gB=Math.max(0,Math.min(9,+$("#liveGB").value||0));

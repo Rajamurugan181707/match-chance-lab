@@ -1,0 +1,8 @@
+[build]
+  publish = "site"
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/live-matches"
+  to = "/.netlify/functions/live-matches"
+  status = 200
