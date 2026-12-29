@@ -80,10 +80,15 @@ body{
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;background:var(--volt);padding:8px 14px;z-index:999;color:#08090B!important;font-weight:700}
 
-/* Sticky Lando-Style Telemetry Navigation */
+/* Floating Transparent Lando-Style Telemetry Navigation (Overlays Full-Screen Hero!) */
 .topbar{
-  position:sticky;top:0;z-index:100;
-  background:rgba(8,9,11,0.78);
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  background:linear-gradient(180deg,rgba(5,7,13,0.72) 0%,rgba(5,7,13,0) 100%);
+  border-bottom:1px solid transparent;
+  transition:background .3s ease,backdrop-filter .3s ease,border-color .3s ease;
+}
+.topbar.scrolled{
+  background:rgba(8,9,11,0.84);
   backdrop-filter:blur(20px);
   border-bottom:1px solid var(--line);
 }
@@ -144,20 +149,21 @@ body{
   margin-top:10px;color:#1D2212;
 }
 
-/* 2. Pinned 300vh FULL-SCREEN Scroll-Scrubbed Stage (Full-Bleed KDB -> Expanding Portal Reveals Trophy Stadium!) */
+/* 2. Pinned 360vh TRUE FULL-SCREEN 100DVH Hero Stage (EXACT landonorris.com scale!) */
 .hero-scroll-stage{
   position:relative;
-  height:300vh;
+  height:360vh;
   background:#05070D;
 }
 header.hero{
   position:sticky;
   top:0;
-  width:100vw;
+  width:100%;
   height:100vh;
-  min-height:660px;
+  height:100dvh;
+  min-height:100vh;
   display:flex;flex-direction:column;justify-content:space-between;
-  padding:82px 0 26px;
+  padding:88px 0 34px;
   background:#05070D;
   border-bottom:1px solid var(--line);
   overflow:hidden;
@@ -168,8 +174,8 @@ header.hero{
   position:absolute;inset:0;z-index:1;overflow:hidden;cursor:crosshair;
 }
 .hero-fs-base img{
-  width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;
-  filter:contrast(1.08) saturate(1.08) brightness(0.82);
+  width:100%;height:100%;object-fit:cover;object-position:center 14%;display:block;
+  filter:contrast(1.08) saturate(1.08) brightness(0.86);
   will-change:transform,filter;
 }
 .hero-fs-vignette{
@@ -200,7 +206,7 @@ header.hero{
 .stream-line{
   display:flex;width:max-content;white-space:nowrap;
   font-family:var(--disp);font-weight:900;font-style:italic;text-transform:uppercase;
-  font-size:clamp(80px,14vw,200px);line-height:.84;letter-spacing:-.02em;
+  font-size:clamp(110px,19vw,280px);line-height:.82;letter-spacing:-.03em;
   color:rgba(255,255,255,0.09);will-change:transform;
 }
 .stream-line.lime{
@@ -256,8 +262,8 @@ header.hero{
 }
 h1.hero-title{
   font-family:var(--disp);font-weight:900;font-style:italic;text-transform:uppercase;
-  font-size:clamp(38px,5.6vw,74px);line-height:.92;letter-spacing:-.02em;color:#fff;margin:0;
-  text-shadow:0 8px 32px rgba(0,0,0,0.9);
+  font-size:clamp(56px,9.5vw,138px);line-height:.86;letter-spacing:-.02em;color:#fff;margin:0;
+  text-shadow:0 12px 42px rgba(0,0,0,0.92);
 }
 h1.hero-title .volt{color:var(--volt)}
 .hero-cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
@@ -1081,8 +1087,8 @@ function initMotion(){
       const x=e.clientX-r.left, y=e.clientY-r.top;
       mouseGlobalX=x; mouseGlobalY=y;
       lastInteract=performance.now();
-      trails.push({x,y,r:72,life:1});
-      if(trails.length>34) trails.shift();
+      trails.push({x,y,r:96,life:1});
+      if(trails.length>36) trails.shift();
     });
   }
   const wipeBtn=$("#wipeTrigger");
@@ -1195,11 +1201,12 @@ function initMotion(){
   requestAnimationFrame(animLoop);
 
   // 4. Scroll-Scrubbed Driver (updates scrollProgress for the organic liquid wave + signature draw!)
-  const trophyHud=$("#trophyHud");
+  const trophyHud=$("#trophyHud"), topbarEl=$(".topbar");
   const splitPanels=document.querySelectorAll(".split-panel");
   const updateScrollFX=()=>{
     const sy=window.scrollY;
     scrollVel=sy-lastSy; lastSy=sy;
+    if(topbarEl) topbarEl.classList.toggle("scrolled",sy>80);
     const h=document.documentElement.scrollHeight-window.innerHeight;
     if(bar) bar.style.width=(h>0?Math.min(100,sy/h*100):0).toFixed(1)+"%";
     if(reduce) return;
