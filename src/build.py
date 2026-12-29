@@ -171,6 +171,29 @@ def main():
     lastplay = played.groupby("t").date.max()
     nplay = played.groupby("t").size()
     teams = sorted([t for t in R if lastplay[t] >= active_cut and nplay[t] >= 30], key=lambda t: -R[t])
+    # Load penalty shootouts for H2H & team stats
+    so_path = RAW / "shootouts.csv"
+    shootouts = pd.read_csv(so_path, parse_dates=["date"]) if so_path.exists() else pd.DataFrame(columns=["date", "home_team", "away_team", "winner"])
+    so_wins: dict[str, int] = {}
+    so_losses: dict[str, int] = {}
+    so_pair: dict[tuple[str, str], list[int]] = {}
+    for r in shootouts.itertuples(index=False):
+        sh, sa, sw = r.home_team, r.away_team, r.winner
+        if pd.isna(sw):
+            continue
+        loser = sa if sw == sh else sh
+        so_wins[sw] = so_wins.get(sw, 0) + 1
+        so_losses[loser] = so_losses.get(loser, 0) + 1
+        t1, t2 = (sh, sa) if sh < sa else (sa, sh)
+        rec = so_pair.setdefault((t1, t2), [0, 0])
+        if sw == t1:
+            rec[0] += 1
+        elif sw == t2:
+            rec[1] += 1
+
+    major_tours = {"fifa world cup", "uefa euro", "copa américa", "african cup of nations", "afc asian cup", "gold cup"}
+    modern = df[df.date >= "2018-01-01"]
+
     team_out = []
     for rank, t in enumerate(teams, 1):
         h = hist[t]
@@ -183,13 +206,104 @@ def main():
         yearly.sort()
         m = df[(df.home_team == t) | (df.away_team == t)].tail(10)
         form = []
+        pts10 = 0
         for r in m.itertuples(index=False):
             home = r.home_team == t
             gf, ga = (r.home_score, r.away_score) if home else (r.away_score, r.home_score)
+            pts10 += 3 if gf > ga else (1 if gf == ga else 0)
             form.append([r.date.strftime("%Y-%m-%d"), r.away_team if home else r.home_team, int(gf), int(ga), r.tournament])
         best = max(h, key=lambda p: p[1])
-        team_out.append({"name": t, "rating": round(R[t], 1), "rank": rank, "played": int(nplay[t]),
-                         "best": [best[0], round(best[1])], "hist": yearly, "form": form})
+
+        # Modern tactical metrics (2018+) for 6-axis radar & pitch heatmap
+        mt = modern[(modern.home_team == t) | (modern.away_team == t)]
+        if len(mt) > 0:
+            is_h = mt.home_team == t
+            gf_s = np.where(is_h, mt.home_score, mt.away_score)
+            ga_s = np.where(is_h, mt.away_score, mt.home_score)
+            gf_pg = round(float(gf_s.mean()), 2)
+            ga_pg = round(float(ga_s.mean()), 2)
+            cs_pct = round(float((ga_s == 0).mean() * 100), 1)
+        else:
+            gf_pg, ga_pg, cs_pct = 1.2, 1.2, 25.0
+
+        # Major tournament win rate (all-time)
+        mj = df[((df.home_team == t) | (df.away_team == t)) & df.tournament.str.lower().isin(major_tours)]
+        if len(mj) > 0:
+            is_h = mj.home_team == t
+            mj_w = np.where(is_h, mj.home_score > mj.away_score, mj.away_score > mj.home_score).mean()
+            major_wr = round(float(mj_w * 100), 1)
+        else:
+            major_wr = 35.0
+
+        team_out.append({
+            "name": t, "rating": round(R[t], 1), "rank": rank, "played": int(nplay[t]),
+            "best": [best[0], round(best[1])], "hist": yearly, "form": form,
+            "gf_pg": gf_pg, "ga_pg": ga_pg, "cs_pct": cs_pct,
+            "form_pts": round(pts10 / max(len(form), 1), 2),
+            "major_wr": major_wr,
+            "pen": [so_wins.get(t, 0), so_losses.get(t, 0)],
+        })
+
+    # Head-to-Head compact index for all active team pairs
+    active_set = set(teams)
+    top70_set = set(teams[:70])
+    h2h_raw: dict[str, dict] = {}
+    for r in df.itertuples(index=False):
+        ht, at = r.home_team, r.away_team
+        if ht not in active_set or at not in active_set:
+            continue
+        if ht < at:
+            t1, t2, s1, s2 = ht, at, int(r.home_score), int(r.away_score)
+        else:
+            t1, t2, s1, s2 = at, ht, int(r.away_score), int(r.home_score)
+        key = f"{t1}|{t2}"
+        rec = h2h_raw.get(key)
+        if rec is None:
+            rec = {"n": 0, "w1": 0, "d": 0, "w2": 0, "g1": 0, "g2": 0, "b1": [0, ""], "b2": [0, ""], "recent": []}
+            h2h_raw[key] = rec
+        rec["n"] += 1
+        rec["g1"] += s1
+        rec["g2"] += s2
+        if s1 > s2:
+            rec["w1"] += 1
+            if (s1 - s2) > rec["b1"][0]:
+                rec["b1"] = [s1 - s2, f"{s1}-{s2} ({r.date.strftime('%Y')})"]
+        elif s2 > s1:
+            rec["w2"] += 1
+            if (s2 - s1) > rec["b2"][0]:
+                rec["b2"] = [s2 - s1, f"{s2}-{s1} ({r.date.strftime('%Y')})"]
+        else:
+            rec["d"] += 1
+        if t1 in top70_set and t2 in top70_set:
+            rec["recent"].append([r.date.strftime("%Y-%m-%d"), s1, s2, r.tournament, bool(r.neutral)])
+            if len(rec["recent"]) > 5:
+                rec["recent"].pop(0)
+
+    h2h_out = {}
+    for key, rec in h2h_raw.items():
+        t1, t2 = key.split("|")
+        p1, p2 = so_pair.get((t1, t2), [0, 0])
+        # Compact list: [n, w1, d, w2, g1, g2, pen1, pen2, big1, big2, recent]
+        h2h_out[key] = [rec["n"], rec["w1"], rec["d"], rec["w2"], rec["g1"], rec["g2"], p1, p2, rec["b1"][1], rec["b2"][1], rec["recent"]]
+
+    # Hall of Fame: Peak Elo ratings in 150 years + Biggest Competitive Upsets since 2010
+    peak_elo = sorted(
+        [{"team": t, "rating": round(max(h, key=lambda p: p[1])[1]), "date": max(h, key=lambda p: p[1])[0]}
+         for t, h in hist.items() if t in active_set and len(h) >= 40],
+        key=lambda x: -x["rating"]
+    )[:8]
+
+    comp_modern = test[test.home_team.isin(active_set) & test.away_team.isin(active_set) & (test.tournament != "Friendly")].copy()
+    comp_modern["ph"], comp_modern["pd"], comp_modern["pa"] = probs(comp_modern.gap.to_numpy(), a, b, rho).T
+    upset_rows = []
+    for r in comp_modern.itertuples(index=False):
+        if r.home_score > r.away_score and r.ph < 0.16:
+            upset_rows.append({"date": r.date.strftime("%Y-%m-%d"), "winner": r.home_team, "loser": r.away_team,
+                               "score": f"{int(r.home_score)}-{int(r.away_score)}", "chance": round(float(r.ph * 100), 1), "tour": r.tournament})
+        elif r.away_score > r.home_score and r.pa < 0.16:
+            upset_rows.append({"date": r.date.strftime("%Y-%m-%d"), "winner": r.away_team, "loser": r.home_team,
+                               "score": f"{int(r.away_score)}-{int(r.home_score)}", "chance": round(float(r.pa * 100), 1), "tour": r.tournament})
+    biggest_upsets = sorted(upset_rows, key=lambda x: x["chance"])[:8]
 
     # forecaster game: real test-period matches between active teams, with the model's honest pre-match forecast
     g = test[test.home_team.isin(teams) & test.away_team.isin(teams)].copy()
@@ -207,7 +321,8 @@ def main():
         "eval": {"n_test": int(len(test)), "metrics": res, "calibration": calib,
                  "big_favourite_share": float(big.mean()), "big_favourite_miss_rate": upset_rate,
                  "outcome_share_test": (np.bincount(yte, minlength=3) / len(yte)).tolist()},
-        "teams": team_out, "game": game,
+        "teams": team_out, "game": game, "h2h": h2h_out,
+        "hall_of_fame": {"peak_elo": peak_elo, "biggest_upsets": biggest_upsets},
     }
     (ROOT / "site").mkdir(exist_ok=True)
     (ROOT / "site" / "data.json").write_text(json.dumps(data, separators=(",", ":")))

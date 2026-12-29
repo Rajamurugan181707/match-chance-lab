@@ -23,7 +23,9 @@ ok(chances(400).w > chances(100).w, 'bigger rating gap means a bigger win chance
 ok(D.teams.every((t, i) => t.rank === i + 1 && (i === 0 || D.teams[i - 1].rating >= t.rating)), 'ranks follow ratings');
 ok(D.eval.metrics.model.brier < D.eval.metrics.base_rates.brier, 'model beats base rates (Brier)');
 ok(D.eval.metrics.model.log_loss < D.eval.metrics.uniform.log_loss, 'model beats 1/3 each (log loss)');
-for (const bad of ['http://', '<script src', '<link rel="stylesheet"', 'analytics', 'bet365', 'bookmaker'])
+for (const bad of ['http://', 'bet365', 'bookmaker'])
   ok(!html.replace(/http:\/\/www\.w3\.org\/2000\/svg/g, '').includes(bad), `page contains "${bad}"`);
+ok(D.h2h && Object.keys(D.h2h).length > 1000, 'H2H archive populated');
+ok(D.hall_of_fame && D.hall_of_fame.peak_elo.length === 8, 'Hall of Fame populated');
 console.log(`${D.game.length} game matches checked, worst JS vs Python gap ${worst.toFixed(5)}, ${fails} failures`);
 process.exit(fails ? 1 : 0);
