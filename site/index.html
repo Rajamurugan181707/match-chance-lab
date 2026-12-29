@@ -144,83 +144,110 @@ body{
   margin-top:10px;color:#1D2212;
 }
 
-/* 2. Pinned 260vh Scroll-Scrubbed Stage (Hero -> Shrinks into Olive Editorial Card!) */
+/* 2. Pinned 300vh FULL-SCREEN Scroll-Scrubbed Stage (Full-Bleed KDB -> Expanding Portal Reveals Trophy Stadium!) */
 .hero-scroll-stage{
   position:relative;
-  height:260vh;
-  background:#0A0C0E;
+  height:300vh;
+  background:#05070D;
 }
 header.hero{
   position:sticky;
   top:0;
+  width:100vw;
   height:100vh;
   min-height:660px;
   display:flex;flex-direction:column;justify-content:space-between;
-  padding:74px 0 22px;
-  background:#0A0C0E;
+  padding:82px 0 26px;
+  background:#05070D;
   border-bottom:1px solid var(--line);
   overflow:hidden;
-  transition:background-color .12s linear;
 }
 
-/* Background Topographic / Football Contour Field Canvas (ripples with cursor!) */
+/* Full-Screen Edge-to-Edge Layer 1: KDB Neon Studio Hero */
+.hero-fs-base{
+  position:absolute;inset:0;z-index:1;overflow:hidden;cursor:crosshair;
+}
+.hero-fs-base img{
+  width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;
+  filter:contrast(1.08) saturate(1.08) brightness(0.82);
+  will-change:transform,filter;
+}
+.hero-fs-vignette{
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:radial-gradient(ellipse 75% 75% at 50% 45%,rgba(5,7,13,0.12) 0%,rgba(5,7,13,0.82) 100%);
+}
+
+/* Full-Screen Edge-to-Edge Layer 2: HIDDEN Trophy Stadium (Revealed by Scroll-Scrubbed Iris Portal!) */
+.hero-trophy-layer{
+  position:absolute;inset:0;z-index:4;overflow:hidden;pointer-events:none;
+  clip-path:circle(0% at 50% 52%);
+  -webkit-clip-path:circle(0% at 50% 52%);
+  will-change:clip-path;
+}
+.hero-trophy-layer img{
+  width:100%;height:100%;object-fit:cover;object-position:center 55%;display:block;
+  transform:scale(1.28);
+  filter:contrast(1.1) saturate(1.12);
+  will-change:transform;
+}
+.hero-trophy-layer::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(5,7,13,0.45) 0%,rgba(5,7,13,0.1) 45%,rgba(5,7,13,0.86) 100%);
+}
+
+/* Glowing Acid-Volt Portal Ring synced to the exact expanding clip-path radius! */
+#portalRing{
+  position:absolute;left:50%;top:52%;z-index:5;pointer-events:none;
+  width:0px;height:0px;border-radius:50%;
+  transform:translate(-50%,-50%);
+  border:3px solid #D2FF00;
+  box-shadow:0 0 38px rgba(210,255,0,0.9),inset 0 0 28px rgba(210,255,0,0.45);
+  opacity:0;
+  will-change:width,height,opacity;
+}
+
+/* Background Topographic / Football Contour Field Canvas */
 #contourCanvas{
-  position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.85;
+  position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:.65;
 }
 
-/* Two Velocity-Reactive Streaming Type Lines Behind Shrinking Card (EXACT Lando!) */
+/* Liquid Football Tactical Overlay Canvas (full-screen over KDB!) */
+#liquidCanvas{
+  position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;
+}
+
+/* Two Velocity-Reactive Streaming Typography Lines */
 .hero-stream-wrap{
-  position:absolute;inset:0;z-index:2;
-  display:flex;flex-direction:column;justify-content:center;gap:14px;
+  position:absolute;inset:0;z-index:6;
+  display:flex;flex-direction:column;justify-content:center;gap:10px;
   pointer-events:none;user-select:none;overflow:hidden;
 }
 .stream-line{
   display:flex;width:max-content;white-space:nowrap;
   font-family:var(--disp);font-weight:900;font-style:italic;text-transform:uppercase;
-  font-size:clamp(74px,13vw,185px);line-height:.86;letter-spacing:-.02em;
-  color:rgba(255,255,255,0.08);will-change:transform;
+  font-size:clamp(80px,14vw,200px);line-height:.84;letter-spacing:-.02em;
+  color:rgba(255,255,255,0.09);will-change:transform;
 }
 .stream-line.lime{
-  color:transparent;-webkit-text-stroke:1.5px rgba(var(--volt-rgb),0.34);
+  color:transparent;-webkit-text-stroke:1.6px rgba(var(--volt-rgb),0.4);
 }
 
-/* Centered Portrait that Shrinks into a Framed Olive Card on Scroll + Liquid Canvas Reveal! */
-.hero-center-stage{
-  position:relative;z-index:4;
-  flex:1;display:flex;align-items:center;justify-content:center;
+/* Center Scroll-Scrubbed Trophy Crown + Neon Signature Overlay */
+.hero-trophy-hud{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  z-index:7;pointer-events:none;text-align:center;width:min(540px,90vw);
+  opacity:0;will-change:opacity,transform;
 }
-.hero-portrait-wrap{
-  position:relative;
-  width:min(470px,86vw);
-  height:min(78vh,680px);
-  border-radius:16px;
-  overflow:hidden;
-  cursor:crosshair;
-  will-change:transform,border-radius,filter;
-  box-shadow:0 32px 90px rgba(0,0,0,0.72),0 0 0 1px rgba(210,255,0,0.18);
-  background:#090C12;
+.trophy-kicker{
+  display:inline-block;font-family:var(--mono);font-size:11.5px;font-weight:700;
+  letter-spacing:.22em;text-transform:uppercase;color:#D2FF00;
+  background:rgba(5,7,13,0.72);backdrop-filter:blur(10px);
+  padding:6px 16px;border-radius:999px;border:1px solid rgba(210,255,0,0.5);
+  margin-bottom:14px;
 }
-.hero-portrait-wrap img.base-photo{
-  width:100%;height:100%;object-fit:cover;object-position:center 16%;display:block;
-  filter:contrast(1.06) saturate(1.06);
-  transition:filter .25s ease;
-}
-/* Liquid Football Tactical Overlay Canvas (revealed by cursor trails + S-curve auto-sweep!) */
-#liquidCanvas{
-  position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;
-}
-/* Scroll-Scrubbed Neon-Green Signature Across the Shrunk Card (EXACT Lando!) */
 .card-sig-overlay{
-  position:absolute;left:50%;bottom:16%;transform:translateX(-50%);
-  width:84%;max-width:320px;z-index:7;pointer-events:none;
-  filter:drop-shadow(0 0 14px rgba(210,255,0,0.85));
-}
-.card-label-top{
-  position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:7;
-  font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--volt);background:rgba(10,12,8,0.72);backdrop-filter:blur(8px);
-  padding:5px 12px;border-radius:999px;border:1px solid rgba(210,255,0,0.4);
-  opacity:0;transition:opacity .25s ease;white-space:nowrap;
+  width:82%;max-width:340px;display:block;margin:0 auto;
+  filter:drop-shadow(0 0 18px rgba(210,255,0,0.95));
 }
 
 /* Lando-style Left / Right Side Telemetry Annotations */
@@ -624,13 +651,27 @@ footer p{max-width:none;color:var(--muted)}
   </div>
 </div>
 
-<!-- EXACT LANDONORRIS.COM 260VH SCROLL-SCRUBBED STAGE (HERO -> SHRINKS INTO OLIVE CARD) -->
+<!-- FULL-SCREEN 300VH SCROLL-SCRUBBED STAGE (FULL-BLEED KDB -> EXPANDING PORTAL REVEALS TROPHY STADIUM!) -->
 <div class="hero-scroll-stage" id="heroScrollStage">
 <header id="top" class="hero">
-  <!-- Interactive Topographic Pitch Contour Canvas (ripples outward from cursor) -->
-  <canvas id="contourCanvas" aria-hidden="true"></canvas>
+  <!-- Full-Screen Base Image (Kevin De Bruyne) -->
+  <div class="hero-fs-base" id="heroPortrait" title="Move cursor to stir tactical vision · Scroll to reveal the Champions Trophy">
+    <img id="heroImg" src="assets/hero-kdb.jpg" alt="Kevin De Bruyne full-screen neon football hero">
+    <div class="hero-fs-vignette"></div>
+  </div>
 
-  <!-- Two Velocity-Reactive Streaming Typography Lines Behind the Shrinking Card -->
+  <!-- Interactive Topographic Pitch Contour Canvas & Liquid Football Tactical Trail -->
+  <canvas id="contourCanvas" aria-hidden="true"></canvas>
+  <canvas id="liquidCanvas" aria-hidden="true"></canvas>
+
+  <!-- HIDDEN Trophy Stadium Image — Revealed Dynamically by Scroll-Scrubbed Portal! -->
+  <div class="hero-trophy-layer" id="trophyLayer" aria-hidden="true">
+    <img id="trophyImg" src="assets/hero-trophy.jpg" alt="Champions Trophy illuminated inside stadium with fireworks">
+  </div>
+  <!-- Glowing Acid-Volt Portal Ring expanding in sync with the scrub reveal -->
+  <div id="portalRing" aria-hidden="true"></div>
+
+  <!-- Two Velocity-Reactive Streaming Typography Lines -->
   <div class="hero-stream-wrap" aria-hidden="true">
     <div class="stream-line" id="streamLine1">150 YEARS OF FOOTBALL · 49,940 REAL MATCHES · ELO + DIXON–COLES · 150 YEARS OF FOOTBALL · 49,940 REAL MATCHES · </div>
     <div class="stream-line lime" id="streamLine2">PITCH HEATMAPS · HEAD TO HEAD · xG TELEMETRY · ZERO BETTING · PITCH HEATMAPS · HEAD TO HEAD · xG TELEMETRY · </div>
@@ -649,28 +690,23 @@ footer p{max-width:none;color:var(--muted)}
     <button type="button" class="wipe-trigger" id="heroLoadBel">TAP TO LOAD BELGIUM →</button>
   </div>
 
-  <!-- Centered Portrait + Liquid Football Trail Canvas + Scroll-Scrubbed Neon Signature -->
-  <div class="hero-center-stage">
-    <div class="hero-portrait-wrap" id="heroPortrait" title="Move cursor across portrait to stir the football tactical trail">
-      <div class="card-label-top" id="cardLabelTop">MESSAGE FROM THE LAB // 1872–2026</div>
-      <img class="base-photo" id="heroImg" src="assets/hero-kdb.jpg" alt="Kevin De Bruyne full-body neon football hero portrait">
-      <canvas id="liquidCanvas" aria-hidden="true"></canvas>
-      <!-- Neon-Lime Signature Scrubbed Stroke-by-Stroke by Scroll (EXACT Lando!) -->
-      <svg class="card-sig-overlay" viewBox="0 0 320 64" fill="none" aria-hidden="true">
-        <path id="scrollSigPath" d="M 14 48 C 46 12, 74 54, 114 22 C 142 2, 166 52, 206 18 C 236 -2, 266 44, 306 14" stroke="#D2FF00" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </div>
+  <!-- Center Trophy Reveal HUD + Scroll-Scrubbed Neon Signature -->
+  <div class="hero-trophy-hud" id="trophyHud">
+    <div class="trophy-kicker">CHAMPIONS NIGHT // 150 YEARS OF FOOTBALL GLORY</div>
+    <svg class="card-sig-overlay" viewBox="0 0 320 64" fill="none" aria-hidden="true">
+      <path id="scrollSigPath" d="M 14 48 C 46 12, 74 54, 114 22 C 142 2, 166 52, 206 18 C 236 -2, 266 44, 306 14" stroke="#D2FF00" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
   </div>
 
   <!-- Center-Bottom Headline + CTAs + Scroll Cue -->
-  <div class="hero-bottom-bar" id="heroBottomBar">
+  <div class="hero-bottom-bar" id="heroBottomBar" style="margin-top:auto">
     <h1 class="hero-title">MATCH <span class="volt">CHANCE</span> LAB</h1>
     <div class="hero-cta">
       <a class="cta-primary" href="#predict">Enter Match Lab →</a>
       <a class="cta-ghost" href="#pitch">Pitch Heatmap</a>
       <a class="cta-ghost" href="#bracket">Cup Simulator</a>
     </div>
-    <div class="scroll-cue"><span>Scroll to scrub portrait &amp; signature</span><i></i></div>
+    <div class="scroll-cue"><span>Scroll down to reveal the trophy stage</span><i></i></div>
   </div>
 </header>
 </div>
@@ -1172,7 +1208,8 @@ function initMotion(){
   };
   requestAnimationFrame(animLoop);
 
-  // 4. Exact Lando Scroll-Scrubbed Hero -> Olive Card Shrink + Signature Draw + Split Panel Slide!
+  // 4. Full-Screen Scroll-Scrubbed Portal Reveal: Hidden Trophy Stadium Expands Edge-to-Edge on Scroll!
+  const trophyLayer=$("#trophyLayer"), trophyImg=$("#trophyImg"), portalRing=$("#portalRing"), trophyHud=$("#trophyHud");
   const splitPanels=document.querySelectorAll(".split-panel");
   const updateScrollFX=()=>{
     const sy=window.scrollY;
@@ -1184,35 +1221,52 @@ function initMotion(){
     if(stage&&heroEl){
       const maxS=Math.max(1,stage.offsetHeight-window.innerHeight);
       const p=Math.max(0,Math.min(1,sy/maxS));
-      if(pctTag) pctTag.textContent=`SCROLL SCRUB · ${Math.round(p*100)}%`;
+      if(pctTag) pctTag.textContent=`TROPHY REVEAL · ${Math.round(p*100)}%`;
 
-      // Smoothly shift hero background from carbon black (#0A0C0E) -> Lando Dark Olive (#191E12)
-      const rCol=Math.round(10+p*16), gCol=Math.round(12+p*19), bCol=Math.round(14+p*4);
-      heroEl.style.backgroundColor=`rgb(${rCol},${gCol},${bCol})`;
-
-      // Shrink opening portrait smoothly into framed olive-tinted card (EXACT Lando!)
-      if(pWrap){
-        const sc=(1-p*0.36).toFixed(3);
-        const rad=Math.round(16+p*14);
-        const tiltX=((cursorY-0.5)*-6*(1-p)).toFixed(2), tiltY=((cursorX-0.5)*6*(1-p)).toFixed(2);
-        pWrap.style.transform=`perspective(900px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale(${sc})`;
-        pWrap.style.borderRadius=`${rad}px`;
-      }
+      // Base full-screen KDB image zooms slightly & dims as portal opens
       if(heroImg){
-        // Fade subtly toward olive-grey tint as it shrinks into the Message card
-        heroImg.style.filter=`contrast(${(1.06-p*0.08).toFixed(2)}) saturate(${(1.06-p*0.62).toFixed(2)}) sepia(${(p*0.28).toFixed(2)}) hue-rotate(${Math.round(p*42)}deg)`;
+        const kScale=(1+p*0.16).toFixed(3);
+        const kBright=(0.82-p*0.38).toFixed(2);
+        heroImg.style.transform=`scale(${kScale})`;
+        heroImg.style.filter=`contrast(1.08) saturate(1.08) brightness(${kBright})`;
       }
-      if(cardLbl) cardLbl.style.opacity=p>0.42?Math.min(1,(p-0.42)/0.25).toFixed(2):"0";
 
-      // Scrub neon-lime signature stroke-by-stroke across second half of the stage!
+      // HIDDEN Trophy Stadium Image expands from 0% -> 130% circle via scroll scrub!
+      const revealP=Math.max(0,Math.min(1,p/0.78));
+      const easedReveal=revealP<0.5?2*revealP*revealP:1-Math.pow(-2*revealP+2,2)/2;
+      const radiusPct=(easedReveal*132).toFixed(2);
+      if(trophyLayer){
+        trophyLayer.style.clipPath=`circle(${radiusPct}% at 50% 52%)`;
+        trophyLayer.style.webkitClipPath=`circle(${radiusPct}% at 50% 52%)`;
+      }
+      if(trophyImg){
+        // Dramatic IMAX camera pull-back zoom (1.28 -> 1.0) as the trophy becomes visible
+        const tScale=(1.28-easedReveal*0.28).toFixed(3);
+        trophyImg.style.transform=`scale(${tScale})`;
+      }
+      // Glowing Acid-Volt Portal Ring synced to exact expanding circle diameter
+      if(portalRing){
+        const diag=Math.hypot(window.innerWidth,window.innerHeight);
+        const diam=easedReveal*diag*1.32;
+        portalRing.style.width=`${diam.toFixed(0)}px`;
+        portalRing.style.height=`${diam.toFixed(0)}px`;
+        portalRing.style.opacity=(p>0.01&&p<0.78)?Math.min(1,Math.sin(revealP*Math.PI)*1.25).toFixed(2):"0";
+      }
+
+      // Trophy HUD + Neon-Lime Signature draws stroke-by-stroke once trophy is visible (50% -> 96%)
+      if(trophyHud){
+        const hudOp=Math.max(0,Math.min(1,(p-0.46)/0.22));
+        trophyHud.style.opacity=hudOp.toFixed(2);
+        trophyHud.style.transform=`translate(-50%,calc(-50% + ${((1-hudOp)*22).toFixed(1)}px))`;
+      }
       if(sigPath&&sigLen){
-        const sp=Math.max(0,Math.min(1,(p-0.32)/0.62));
+        const sp=Math.max(0,Math.min(1,(p-0.50)/0.44));
         sigPath.style.strokeDashoffset=(sigLen*(1-sp)).toFixed(1);
       }
 
-      if(bBar){ bBar.style.opacity=Math.max(0,1-p*1.45).toFixed(2); bBar.style.transform=`translate3d(0,${(p*36).toFixed(1)}px,0)`; }
-      if(sL) sL.style.opacity=Math.max(0.25,1-p*0.9).toFixed(2);
-      if(sR) sR.style.opacity=Math.max(0.25,1-p*0.9).toFixed(2);
+      if(bBar){ bBar.style.opacity=Math.max(0,1-p*2.1).toFixed(2); bBar.style.transform=`translate3d(0,${(p*42).toFixed(1)}px,0)`; }
+      if(sL) sL.style.opacity=Math.max(0.2,1-p*1.1).toFixed(2);
+      if(sR) sR.style.opacity=Math.max(0.2,1-p*1.1).toFixed(2);
     }
 
     // Lando Split Showcase: Left slides from left, Right slides from right on scroll!
