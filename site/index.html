@@ -1968,14 +1968,16 @@ function runGroup(iters){
       else { tbl[i].d++; tbl[j].d++; tbl[i].pts++; tbl[j].pts++; }
     });
     tbl.sort((a,b)=>(b.pts-a.pts)||((b.gf-b.ga)-(a.gf-a.ga))||(b.gf-a.gf));
+    const escH=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     out.innerHTML=`
       <div class="grid2">
         <div class="scroll"><table><tr><th>Pos</th><th style="text-align:left">Nation</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr>`+
-          tbl.map((r,idx)=>`<tr${idx<2?' style="background:rgba(210,255,0,0.06)"':""}><td>${idx+1}</td><td style="text-align:left;font-weight:700;color:#fff">${r.n}${idx<2?'<span class="qual-badge">Q</span>':""}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.gf-r.ga>=0?"+":""}${r.gf-r.ga}</td><td style="color:var(--volt);font-weight:700">${r.pts}</td></tr>`).join("")+`</table></div>
+          tbl.map((r,idx)=>`<tr${idx<2?' style="background:rgba(210,255,0,0.06)"':""}><td>${idx+1}</td><td style="text-align:left;font-weight:700;color:#fff">${escH(r.n)}${idx<2?'<span class="qual-badge">Q</span>':""}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.gf-r.ga>=0?"+":""}${r.gf-r.ga}</td><td style="color:var(--volt);font-weight:700">${r.pts}</td></tr>`).join("")+`</table></div>
         <div class="scroll"><table><tr><th style="text-align:left">Group Fixtures</th><th>Score</th></tr>`+
-          fix.map(f=>`<tr><td style="text-align:left">${f[0]} vs ${f[3]}</td><td style="color:var(--volt);font-weight:700">${f[1]} – ${f[2]}</td></tr>`).join("")+`</table></div>
+          fix.map(f=>`<tr><td style="text-align:left">${escH(f[0])} vs ${escH(f[3])}</td><td style="color:var(--volt);font-weight:700">${f[1]} – ${f[2]}</td></tr>`).join("")+`</table></div>
       </div>`;
   } else {
+    const escH=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const stat=names.map(n=>({n,first:0,qual:0,pts:0}));
     for(let k=0;k<iters;k++){
       const pts=[0,0,0,0], gd=[0,0,0,0], gf=[0,0,0,0];
@@ -1990,7 +1992,7 @@ function runGroup(iters){
     }
     stat.sort((a,b)=>b.qual-a.qual);
     out.innerHTML=`<div class="scroll"><table><tr><th>#</th><th style="text-align:left">Nation</th><th>Elo</th><th>Avg Pts</th><th>Win Group</th><th style="color:var(--volt)">Qualify (Top 2)</th></tr>`+
-      stat.map((s,i)=>`<tr><td>${i+1}</td><td style="text-align:left;font-weight:700;color:#fff">${s.n}</td><td>${fmt(TEAM[s.n].rating)}</td><td>${(s.pts/iters).toFixed(2)}</td><td>${pc(s.first/iters,1)}</td><td style="color:var(--volt);font-weight:700">${pc(s.qual/iters,1)}</td></tr>`).join("")+`</table></div>`;
+      stat.map((s,i)=>`<tr><td>${i+1}</td><td style="text-align:left;font-weight:700;color:#fff">${escH(s.n)}</td><td>${fmt(TEAM[s.n].rating)}</td><td>${(s.pts/iters).toFixed(2)}</td><td>${pc(s.first/iters,1)}</td><td style="color:var(--volt);font-weight:700">${pc(s.qual/iters,1)}</td></tr>`).join("")+`</table></div>`;
   }
 }
 
